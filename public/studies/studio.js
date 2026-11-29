@@ -1,3 +1,5 @@
+import { CHECK_IN_SECONDS, checkInAt } from './check-in.js';
+
 const $ = (id) => document.getElementById(id);
 const disc = $('disc');
 const tile = $('tile');
@@ -149,23 +151,22 @@ function play() {
   const start = performance.now();
   let previous = -1;
   function animate(time) {
-    const t = reducedMotion.matches ? 1 : Math.min(1, (time - start) / 4300);
-    const phase = t < 0.3 ? 0 : t < 0.7 ? 1 : 2;
+    const seconds = reducedMotion.matches ? CHECK_IN_SECONDS : (time - start) / 1000;
+    const { phase, travel, returned } = checkInAt(seconds);
     if (phase !== previous) {
       $('status').textContent = reducedMotion.matches ? messages.join(' ') : messages[phase];
       $('story').dataset.step = String(phase + 1);
       gap.style.opacity = phase === 0 ? '1' : '.65';
       previous = phase;
     }
-    const progress = Math.max(0, Math.min(1, (t - 0.3) / 0.4));
     pulse.hidden = phase !== 1;
     bridge.style.opacity = phase === 1 ? '1' : '.4';
     pulse.style.transform =
-      'translate3d(0,' + (16 - progress * 32) + 'px,' + (-10 + progress * 23) + 'px)';
+      'translate3d(0,' + (16 - travel * 32) + 'px,' + (-10 + travel * 23) + 'px)';
     laterSessions.forEach((stroke, i) => {
-      stroke.style.opacity = t >= 0.7 + i * 0.08 ? '1' : '.08';
+      stroke.style.opacity = i < returned ? '1' : '.08';
     });
-    if (t < 1) frame = requestAnimationFrame(animate);
+    if (seconds < CHECK_IN_SECONDS) frame = requestAnimationFrame(animate);
   }
   frame = requestAnimationFrame(animate);
 }

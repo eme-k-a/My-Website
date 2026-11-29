@@ -1,0 +1,1 @@
+../../src/museum/exhibits/klarup/check-in.js

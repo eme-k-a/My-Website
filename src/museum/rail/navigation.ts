@@ -206,6 +206,7 @@ export function exitWing(opts: TravelOptions = {}): Promise<void> {
   const track = useMuseum.getState().track;
   if (exiting) return exiting;
   if (track === 'main') return Promise.resolve();
+  if (exitWaiters.length) return new Promise((resolve) => exitWaiters.push(resolve));
   const op = transitions.exitWing(readHere(), track);
   if (op.type !== 'back') {
     applyHistoryOp(op);
@@ -283,6 +284,13 @@ export async function travelTo(id: StopId, opts: TravelOptions = {}): Promise<vo
   }
   window.scrollTo({ top: stopScrollY(index), behavior: behaviorFor(instant) });
   syncTarget(instant);
+}
+
+/** Advance in gallery order, crossing back through the door after the last wing exhibit. */
+export function nextWingStop(wing: WingId, from: StopId): StopId {
+  const stops = trackStops(wing);
+  const aisle = trackStops('main');
+  return stops[stops.indexOf(from) + 1] ?? aisle[aisle.indexOf(doorId(wing)) + 1]!;
 }
 
 /**

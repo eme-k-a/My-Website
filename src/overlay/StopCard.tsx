@@ -14,10 +14,10 @@ import {
   type DoorCard,
   type ExhibitCard,
 } from '../content/selectors';
-import { enterWing, travelTo } from '../museum/rail/navigation';
+import { enterWing, jumpTo, nextWingStop, travelTo } from '../museum/rail/navigation';
 import { Icon } from './icons';
 import { Intro } from './Intro';
-import { cardOf, PDF_PATH, paperOf } from './model';
+import { cardOf, PDF_PATH, paperOf, railLabel } from './model';
 import { canInspect } from './inspection';
 import { openStory } from './story';
 import styles from './StopCard.module.css';
@@ -45,6 +45,7 @@ function StoryLink({ id, href, children }: { id: ExhibitId; href: string; childr
 }
 
 function ExhibitPlacard({ card }: { card: ExhibitCard }) {
+  const next = card.track === 'main' ? undefined : nextWingStop(card.track, card.id);
   const installing = useMuseum((s) => s.placeholders.includes(card.id));
   return (
     <article
@@ -107,6 +108,24 @@ function ExhibitPlacard({ card }: { card: ExhibitCard }) {
             onClick={(e) => openStory(card.id, { inspect: true, opener: e.currentTarget })}
           >
             Inspect object
+          </button>
+        )}
+        {next && (
+          <button
+            type="button"
+            className={ui.paperPrimary}
+            aria-label={`Next: ${railLabel(next)}`}
+            onClick={() => {
+              void jumpTo(next)
+                .then(() => {
+                  document
+                    .querySelector<HTMLElement>(`#stop-${next} h2 a, #stop-${next} button`)
+                    ?.focus({ preventScroll: true });
+                })
+                .catch(ignore);
+            }}
+          >
+            Next →
           </button>
         )}
       </div>

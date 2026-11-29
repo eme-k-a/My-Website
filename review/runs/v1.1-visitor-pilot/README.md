@@ -1,35 +1,32 @@
 # First visit to the museum
 
-Use the same preview for the whole session. Record its PR number, the phone model, browser, orientation and input method. Start at the entrance with the ordinary preview URL. Save debug mode and deep links for the separate performance check.
+Start at the entrance on the November 29 preview. Record the preview number, device, browser and input method. Give one prompt at a time. Let the visitor choose their route and use their own words. [Open preview #38](https://pr-38--emeka-nduka-nwagbo.netlify.app/?mode=museum)
 
-## Prompts for the visitor
+## KlarUp and Verafin
 
-Give one prompt at a time. Let the visitor choose their route. If they get stuck, record where they expected to go before helping.
+1. **KlarUp.** “Find KlarUp in the Projects wing. Watch the disc for one complete cycle. What do you think happened?” Record the first answer before asking the visitor to inspect the object or read its story.
+2. “Open the object and play the sequence. What, if anything, would you change about your first explanation?” Record the visual detail or wording they point to.
+3. **Wayfinding.** “Return to the gallery and continue through Projects to the next stop in the main aisle.” Ask where they expect to arrive before they leave the final case. Record their destination and any help given.
+4. **Verafin.** “Find Verafin. Turn the object edge-on, then look at its back. What do you think it is?” Let them operate the blue module and turn back to the front. “What changed?”
+5. “Find the résumé you would send to a colleague.” Record whether they reach the PDF.
 
-1. Find the Round Table. Before opening its story, what does the arrangement suggest to you?
-2. Show me the underside of the table, then look down on the laptops. Read the story and tell me whether it changes your interpretation.
-3. Return to the place you left. Find the AWS credential and show me the reverse of its medal. Look at the whole cabinet again.
-4. On the phone, start one vertical swipe on the medal and another on the text beside it. What moved each time? Did either gesture surprise you?
-5. Get back to the gallery and find the résumé you would send to a colleague.
+## Moderator notes
 
-## Record one session
+Keep these notes out of view until the visitor has answered.
 
-| Observation | Notes |
-|---|---|
-| Preview, device, browser and orientation | |
-| Found the table independently, with help, or stopped | |
-| Meaning of the laptops before and after reading | |
-| Viewed the underside and overhead angle | |
-| Place expected and place reached after returning | |
-| Found the named medal, saw its reverse and restored the cabinet | |
-| What moved during each swipe | |
-| Opened the résumé PDF | |
-| First wrong turn, exact words and help given | |
+| Observation | What to record |
+| --- | --- |
+| KlarUp before and after inspection | Quote each explanation separately. Did the visitor identify a missed practice session, a partner responding, and a return to practice? Did they notice the gap remains? |
+| Projects exit | Compare expected and actual destination. The route goes from KlarUp to Finance Tracker, through the Projects door and on to Mysa. Record the first wrong turn. |
+| Verafin | Record what the edge suggested about the object's thickness. Did they connect releasing the blue module with the change to the activity chart? |
+| Résumé | Record the route and whether the PDF opened. |
 
-For a keyboard session, repeat the navigation and inspection tasks using Tab, Enter, the arrow keys and Escape. Record the control that receives focus on return. For the hardware frame-rate check, use the debug instructions under roadmap item 06 after the unassisted visit.
+For each task, record whether the visitor finished independently, needed a hint, or stopped. Capture their exact words before interpreting them. If a visitor struggles, record the exhibit, viewing angle and first point of confusion so the next design change addresses that moment.
+
+## Round Table and Medal Cabinet
+
+For the inspection pilot, ask a visitor to find the Round Table, explain what its arrangement suggests, and look underneath and down at the laptops. Ask them to find the AWS medal, read its reverse, restore the whole cabinet, and return to their previous place. Record the expected and actual return stop. For a keyboard session also record where focus lands.
 
 ## Evidence so far
 
-Emeka reported that rotating an artifact on his phone also scrolled the page. Device and browser details are pending. Retest on the phone that showed the problem. Record whether releasing a finger restores normal scrolling and whether rotating near the edge moves the surrounding page.
-
-The rollout decision stays open until observations establish that visitors can read the controls, manipulate the artifact and return to the expected stop. Record the observed failure, its fix and the repeat visit before closing a failed task.
+Emeka confirmed on November 29 that rotating an artifact and scrolling beside it worked on his phone. First-time visitor interpretations are pending. The hardware frame-rate measurement is a separate observation under roadmap item 06.

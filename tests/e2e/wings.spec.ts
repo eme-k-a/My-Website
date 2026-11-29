@@ -90,6 +90,29 @@ test.describe('wings', () => {
   });
 
   for (const { wing, door, first } of WINGS) {
+    test(`${wing}: Next visits each case and continues past the door`, async ({
+      page,
+      hasTouch,
+    }) => {
+      await openAtDoor(page, door);
+      await stepInside(page, wing, hasTouch);
+      const items = wingTrack(content, wing).slice(1);
+      for (const id of items) {
+        await settledAt(page, id);
+        const next = page.getByTestId(TEST_IDS.card(id)).getByRole('button', { name: /^Next:/ });
+        if (hasTouch) await next.tap();
+        else await next.click();
+      }
+      const following = MAIN[MAIN.indexOf(door) + 1]!;
+      await settledAt(page, following);
+      expect((await where(page)).track).toBe('main');
+      expect(
+        await page
+          .getByTestId(TEST_IDS.card(following))
+          .evaluate((el) => el.contains(document.activeElement)),
+      ).toBe(true);
+    });
+
     test(`${wing}: step inside lands on ${first}, Esc returns to ${door}`, async ({
       page,
       hasTouch,

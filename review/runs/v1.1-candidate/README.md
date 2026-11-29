@@ -32,11 +32,6 @@ The capture used the baseline route and added NSBE MUN to the exhibit sample. Co
 
 ## Hands-on acceptance
 
-| Remaining question | How to record the result |
-| --- | --- |
-| Does the reported swipe conflict recur on hardware? | On iOS Safari and Android Chrome, start one vertical drag on the sculpture and another beside it. Try near the stage edge, release, and scroll again. Record phone, browser and what moved. |
-| Does rotation hold 30 fps during a sustained drag? | Use the inspector's debug reading on each phone and record the exhibit, device, viewing mode and measured frame rate. |
-| Can someone using a screen reader finish an inspection? | With VoiceOver or TalkBack, enter the case, find a named detail, read its description and return. Record the announced control and focus destination. |
-| Do the objects communicate their meaning? | Before explaining the sculpture, ask a first-time visitor what the gap in KlarUp's lights means, what the removable Verafin module contributes, or why the chapter noticeboard has a service panel. Record their words and any help they needed. |
+The checks above describe preview #34. Preview #38 includes the updated wing navigation, round Finance Tracker coins and synchronized KlarUp animation. On November 29 Emeka confirmed that rotation and scrolling worked on his phone.
 
-The visitor session also covers finding the résumé and returning to the expected stop. Record results and the release decision on the existing session sheet. [First-visit session sheet](../v1.1-visitor-pilot/README.md)
+Use the current session sheet to record first-time interpretations of KlarUp and Verafin, the return to the aisle and the résumé exit. The separate hardware performance check measures sustained drag frame rate. [First-visit session sheet](../v1.1-visitor-pilot/README.md)

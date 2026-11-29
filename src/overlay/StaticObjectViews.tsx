@@ -22,7 +22,7 @@ const financeViews = [
   [
     'top',
     'Above',
-    'Round brass, square graphite and hexagonal glass profiles identify income, expenses and budget.',
+    'Three circular stacks span the tray. Brass income coins are widest, graphite expenses narrowest, and glass budget coins in between.',
   ],
   [
     'front',
@@ -43,7 +43,7 @@ const financeViews = [
   [
     'underside',
     'Below',
-    'The rectangular stand and the projecting lip of the tray are visible from below.',
+    'The oval graphite pedestal sits inside the wider walnut rim when seen from below.',
   ],
 ] as const;
 const directions = [

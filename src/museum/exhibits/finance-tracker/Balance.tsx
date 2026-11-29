@@ -4,7 +4,6 @@
 // new seeded set of counts, always Expenses <= Budget <= Income, driven only by useExhibitClock().
 // Under reduced motion and ?test=1 the stacks hold set 0 (20, 14, 17). Measurements live in
 // ./counts.
-import { RoundedBox } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { DynamicDrawUsage, type InstancedMesh } from 'three';
@@ -36,31 +35,25 @@ export default function Balance({ runtime }: ExhibitProps) {
     driver.apply([income.current, expenses.current, budget.current], clock.current, reducedMotion);
   });
 
-  const coin = (sides: number) => (
-    <cylinderGeometry args={[COIN.radius, COIN.radius, COIN.height, sides]} />
+  const coin = (radius: number) => (
+    <cylinderGeometry args={[radius, radius * 0.96, COIN.height * 0.92, COIN.segments]} />
   );
 
   return (
     <group name="balance">
-      <mesh name="stand" position={STAND.center} material={walnut}>
-        <boxGeometry args={STAND.size} />
+      <mesh name="stand" position={STAND.center} scale={STAND.size} material={graphite}>
+        <cylinderGeometry args={[0.5, 0.46, 1, 64]} />
       </mesh>
-      <RoundedBox
-        name="tray"
-        args={TRAY.size}
-        radius={TRAY.radius}
-        smoothness={TRAY.smoothness}
-        bevelSegments={TRAY.bevelSegments}
-        position={TRAY.center}
-        material={walnut}
-      />
+      <mesh name="tray" position={TRAY.center} scale={TRAY.size} material={walnut}>
+        <cylinderGeometry args={[0.5, 0.485, 1, 64]} />
+      </mesh>
       <instancedMesh
         ref={income}
         name="income"
         args={[undefined, undefined, MAX_COINS]}
         material={brass}
       >
-        {coin(COIN.segments)}
+        {coin(COIN.radius)}
       </instancedMesh>
       <instancedMesh
         ref={expenses}
@@ -68,7 +61,7 @@ export default function Balance({ runtime }: ExhibitProps) {
         args={[undefined, undefined, MAX_COINS]}
         material={graphite}
       >
-        {coin(4)}
+        {coin(COIN.radius * 0.76)}
       </instancedMesh>
       <instancedMesh
         ref={budget}
@@ -76,7 +69,7 @@ export default function Balance({ runtime }: ExhibitProps) {
         args={[undefined, undefined, MAX_COINS]}
         material={frostedGlass}
       >
-        {coin(6)}
+        {coin(COIN.radius * 0.88)}
       </instancedMesh>
     </group>
   );

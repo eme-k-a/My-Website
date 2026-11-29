@@ -133,8 +133,8 @@ export default function ObjectInspector({ id }: { id: Inspectable }) {
       )}
       {id === 'finance-tracker' && (
         <p>
-          Look down on the tray to identify the stacks: round for income, square for expenses, and
-          six-sided for budget.
+          From left to right in the opening view: brass income, graphite expenses, and glass budget.
+          Compare their diameters from above.
         </p>
       )}
       {detailView && <p>{detailView.detail}</p>}

@@ -315,7 +315,7 @@ export const resume = {
           },
         ],
         object: {
-          text: 'Round brass coins represent income, square graphite coins expenses, and six-sided glass coins the budget. The stacks rise and fall together on a ledger tray.',
+          text: 'Three stacks of round coins sit side by side: wide brass for income, narrow graphite for expenses, and frosted glass for the budget. The stacks rise and fall together on a ledger tray.',
         },
         tags: ['React', 'Node.js', 'MongoDB', 'ChatGPT API', 'Express'],
       },

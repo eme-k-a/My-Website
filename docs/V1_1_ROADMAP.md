@@ -41,6 +41,8 @@ Each art PR must include aisle and inspection views, a meaningful initial angle,
 
 ## Phase D: wayfinding, polish and release candidate
 
+[Lighting plan and visual acceptance criteria](V1_1_LIGHTING.md)
+
 On November 29 Emeka confirmed that artifact rotation and page scrolling worked on his phone. The separate screen-reader walkthrough is deferred at his request. In both wings, Next follows the cases in display order and continues through the door to the following aisle stop.
 
 - [x] **12. Make wings and revisits legible** (UI/3D; after 02). Give Projects a P1/P2 directory that matches arrival order even when the visitor sees P2 through the door. Show both Volunteer exhibits by name. Make the mobile progress indicator open a keyboard-accessible list of stops with current location and wing context. **Done when:** a visitor can go directly to a named project or volunteer exhibit and return to the correct door without losing place.

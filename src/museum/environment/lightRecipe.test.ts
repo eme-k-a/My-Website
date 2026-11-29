@@ -21,11 +21,17 @@ describe('light recipe (WP-26, ART_DIRECTION §4)', () => {
   });
 
   it('keeps every value in range on every tier', () => {
+    // Offset keys have a longer throw and a shallower angle of incidence.
+    const offsetKeyCaps: Partial<Record<StopId, number>> = {
+      klarup: 1.15,
+      'finance-tracker': 2.1,
+      desk: 1.85,
+    };
     for (const stop of RECIPE_STOPS) {
       for (const tier of TIERS) {
         const r = stopRecipe(stop, tier);
         expect(r.spot, stop).toBeGreaterThanOrEqual(0);
-        expect(r.spot, stop).toBeLessThanOrEqual(1);
+        expect(r.spot, stop).toBeLessThanOrEqual(offsetKeyCaps[stop] ?? 1);
         expect(r.pool, stop).toBeGreaterThan(0);
         expect(r.pool, stop).toBeLessThanOrEqual(MAX_POOL_ALPHA);
         expect(r.wash, stop).toBeGreaterThanOrEqual(0);

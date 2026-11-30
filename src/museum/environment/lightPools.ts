@@ -2,7 +2,7 @@
 // to three real lights, so the gallery's warmth is painted once at boot.
 // - Floor pools: one lightmap per floor zone (room). Per light target a warm radial pool (radius
 //   1.6 m, 0.3 m from the plinth toward the aisle center, peak alpha 0.85, smoothstep falloff,
-//   color by age); per door a threshold pool on the aisle floor (1.2 m, alpha 0.35, light-0); under
+//   color by age); per door a threshold pool (light-0), reaching into the Projects wing; under
 //   every plinth and the desk a soft contact patch (footprint plus a 0.25 m edge, darkness 0.55).
 // - Wall wash: two 256 px tiles. The shell's tile carries the base level and a panel seam at each
 //   side (seams every 2 m); the shell samples only its plain bottom rows. The bay tile is the
@@ -34,8 +34,11 @@ export const POOL_PX_PER_M = 32;
 export const MAX_LIGHTMAP_SIZE = 2048;
 /** Floor lightmap level outside the pools (linear, light-0 tinted). */
 export const FLOOR_BASE = 0.05;
-/** The door pool's center sits this far into the aisle from the door line. */
+/** The circular aisle-side threshold pool sits this far inward from the door line. */
 export const DOOR_POOL_INSET = 0.6;
+// The Projects threshold spans two adjacent floor maps. Its 1.2 m crosswise radius
+// fits between the jambs; its long axis fades out 3.6 m into the 8 m wing.
+const PROJECTS_THRESHOLD = { centerDepth: 0.8, depthRadius: 2.8 } as const;
 /**
  * The arch threshold pool on the lobby floor (F-032): centered ARCH_POOL_DZ in front of the arch,
  * light-0. From the lobby stop on a phone it lands in the lower part of the first viewport, under
@@ -70,6 +73,8 @@ export interface PoolSpec {
   for: string;
   center: [number, number];
   radius: number;
+  /** Extent across the aisle wall for a pool that continues through a doorway. */
+  radiusX?: number;
   alpha: number;
   color: string;
 }
@@ -101,10 +106,15 @@ export function floorPaint(layout: Layout, tier: QualityTier = 'high'): FloorPai
   }));
   for (const door of layout.doors) {
     const s = door.side === 'left' ? -1 : 1;
+    const intoWing = door.wing === 'projects';
     pools.push({
       kind: 'door',
       for: `${door.wing}-door`,
-      center: [s * (AISLE_HALF - DOOR_POOL_INSET), door.z],
+      center: [
+        s * (AISLE_HALF + (intoWing ? PROJECTS_THRESHOLD.centerDepth : -DOOR_POOL_INSET)),
+        door.z,
+      ],
+      radiusX: intoWing ? PROJECTS_THRESHOLD.depthRadius : undefined,
       radius: light.doorPoolRadius,
       alpha: stopRecipe(doorId(door.wing), tier).pool,
       color: rampColor(0),
@@ -268,20 +278,22 @@ export function paintZone(
 
   const colOf = (x: number) => (x - room.min[0]) / sx - 0.5;
   const rowOf = (z: number) => (z - room.min[1]) / sz - 0.5;
-  const span = (cx: number, cz: number, r: number) => ({
-    c0: Math.max(0, Math.floor(colOf(cx - r))),
-    c1: Math.min(width - 1, Math.ceil(colOf(cx + r))),
-    r0: Math.max(0, Math.floor(rowOf(cz - r))),
-    r1: Math.min(height - 1, Math.ceil(rowOf(cz + r))),
+  const span = (cx: number, cz: number, rx: number, rz = rx) => ({
+    c0: Math.max(0, Math.floor(colOf(cx - rx))),
+    c1: Math.min(width - 1, Math.ceil(colOf(cx + rx))),
+    r0: Math.max(0, Math.floor(rowOf(cz - rz))),
+    r1: Math.min(height - 1, Math.ceil(rowOf(cz + rz))),
   });
 
   for (const pool of paint.pools) {
     const color = hexToLinear(pool.color);
-    const { c0, c1, r0, r1 } = span(pool.center[0], pool.center[1], pool.radius);
+    const radiusX = pool.radiusX ?? pool.radius;
+    const scaleX = pool.radius / radiusX;
+    const { c0, c1, r0, r1 } = span(pool.center[0], pool.center[1], radiusX, pool.radius);
     for (let row = r0; row <= r1; row++) {
       for (let col = c0; col <= c1; col++) {
         const [x, z] = zonePixelToWorld(room, size, col, row);
-        const r = Math.hypot(x - pool.center[0], z - pool.center[1]);
+        const r = Math.hypot((x - pool.center[0]) * scaleX, z - pool.center[1]);
         if (r >= pool.radius) continue;
         const a = pool.alpha * (1 - smoothstep(0, pool.radius, r));
         const i = (row * width + col) * 3;

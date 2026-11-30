@@ -203,6 +203,9 @@ function slotMount(layout: Layout, slot: Slot, aim: Vec3): Vec3 {
   if (slot.track === 'main') return [aim[0], y, aim[2] + SPOT_OFFSET];
   // Wing plinths: toward the door side of the wing, at the plinth z.
   const toAisle = -Math.sign(slot.position[0]);
+  // Side-light the coin rims across their stack and graze the glass disc from its edge.
+  if (slot.id === 'finance-tracker') return [aim[0] + toAisle * 1.8, y, aim[2] + 1.25];
+  if (slot.id === 'klarup') return [aim[0] + toAisle * 0.9, y, aim[2] - 1.15];
   return [slot.position[0] + toAisle * SPOT_OFFSET, y, aim[2]];
 }
 
@@ -311,8 +314,9 @@ export function lightTargets(layout: Layout): LightTarget[] {
     targets.push({
       id: 'desk',
       stop: 'desk',
-      mount: [x, Math.min(room.ceiling - SPOT_CEILING_GAP, SPOT_MAX_Y), z + SPOT_OFFSET],
-      aim: [x, DESK_TOP_Y, z],
+      // Aim across the visitor-facing edge so the warm key also reaches the walnut front.
+      mount: [x - 0.8, Math.min(room.ceiling - SPOT_CEILING_GAP, SPOT_MAX_Y), z + 1.95],
+      aim: [x, DESK_TOP_Y - 0.08, z + 0.3],
       color: targetColor(layout, 'desk'),
       pool: [x, z + POOL_SHIFT],
       wash: washBehind(room, x, z, [0, -1]),

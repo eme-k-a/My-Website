@@ -13,3 +13,9 @@ Visitors should see where a wing leads, what each object is made of, and where t
 | 5. Deliver | Run verification, the production build, visual and browser checks. Inspect the deployed PR preview, then merge into v1.1. | Reviewers can see before/after images and visit the candidate. Production release remains a separate decision. |
 
 Tune individual cases and reuse the existing spotlights and baked pools. Review the pilot before carrying its treatment to additional stops. Physical-phone visibility in daylight needs a device observation.
+
+## Visual comparison
+
+Each sheet pairs the previous gallery on the left with the revised gallery on the right. The rows show the Projects threshold, Finance Tracker, KlarUp and the front desk at matching camera stops.
+
+[Desktop comparison](../review/runs/gallery-lighting/desktop-medium-comparison.jpg) · [Portrait phone comparison](../review/runs/gallery-lighting/phone-medium-comparison.jpg)

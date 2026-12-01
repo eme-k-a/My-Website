@@ -338,3 +338,45 @@ noscript img {
   width: 100%;
   height: auto;
 }
+
+/* In a daylight exhibit room the room supplies its own heading and navigation. */
+:host {
+  display: block;
+  color: #24251f;
+  font: inherit;
+}
+:host main {
+  max-width: none;
+  padding: 0;
+}
+:host header,
+:host #intro,
+:host h1 {
+  display: none;
+}
+:host #stage {
+  height: clamp(240px, 45vw, 420px);
+  border-radius: 0;
+}
+:host .hint,
+:host #story li {
+  color: #504b42;
+}
+:host #story li {
+  border-color: #b6afa2;
+}
+:host #story[data-step='1'] li:first-child,
+:host #story[data-step='2'] li:nth-child(2),
+:host #story[data-step='3'] li:last-child {
+  color: #923520;
+  border-color: currentColor;
+}
+:host button {
+  border-radius: 0;
+  background: #f7f5ef;
+  color: #24251f;
+}
+:host #action {
+  background: #a53b25;
+  color: white;
+}

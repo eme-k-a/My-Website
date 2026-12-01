@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import ts from 'typescript';
+import { roomAt } from './src/atelier/rooms';
 import { defineConfig, type Plugin } from 'vite';
 
 // Same rule as src/content/temporal.ts (WP-02): BUILD_DATE wins, else today in UTC.
@@ -85,7 +86,19 @@ function inlineBootScript(): Plugin {
 
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
-  plugins: [react(), inlineBootScript()],
+  plugins: [
+    react(),
+    inlineBootScript(),
+    {
+      name: 'daylight-room-dev-entry',
+      configureServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          if (req.url && roomAt(req.url.split('?')[0]!)) req.url = '/museum/index.html';
+          next();
+        });
+      },
+    },
+  ],
   define: {
     __BUILD_DATE__: JSON.stringify(buildDate),
   },
@@ -94,6 +107,7 @@ export default defineConfig({
     rolldownOptions: {
       input: {
         main: 'index.html',
+        museum: 'museum/index.html',
         classic: 'src/classic/classic.css',
       },
     },

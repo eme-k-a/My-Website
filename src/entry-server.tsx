@@ -4,6 +4,9 @@
 // §11.1). The gallery markup is hydratable (renderToString); the static story of an exhibit page,
 // the classic resume and the 404 page are never hydrated (renderToStaticMarkup).
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
+import { ExhibitRoom } from './atelier/ExhibitRoom';
+import { entryById } from './content/selectors';
+import { Atelier } from './atelier/Atelier';
 import { App } from './app/App';
 import { parsePath } from './app/routes';
 import { ClassicResume } from './classic/ClassicResume';
@@ -17,6 +20,16 @@ import { headTags as metaHeadTags, type MetaRoute } from './seo/meta';
 import { robotsTxt, sitemapPaths, sitemapXml } from './seo/sitemap';
 
 export type { MetaRoute };
+
+export function renderAtelier(id?: ExhibitId): string {
+  return renderToString(id ? <ExhibitRoom id={id} /> : <Atelier />);
+}
+
+export function atelierRoomTitle(id: ExhibitId): string {
+  return renderToStaticMarkup(
+    <title>{entryById(content, id).exhibit.title + ' · The Engineering Museum'}</title>,
+  );
+}
 
 /** The gallery app, minus the canvas (MuseumGate renders nothing on the server), for `/`. */
 export function renderApp(path: string): string {

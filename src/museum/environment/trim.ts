@@ -1,11 +1,19 @@
 // Brass trim (EXPERIENCE §2.3): 4 cm reveals lining the lobby arch and the wing doors, the thin
-// frame around the lobby portrait, and the year-strip inlays (§6.9). Pure boxes in world meters;
+// frame around the desk portrait, and the year-strip inlays (§6.9). Pure boxes in world meters;
 // Scene draws all of one kind as one instanced mesh of the shared `brass` material.
 import { Matrix4 } from 'three';
 import type { Layout, Vec3 } from '../rail/layout';
 import { FLOOR_INLAY_Y } from './labels3d';
-import { PORTRAIT_CENTER, PORTRAIT_SIZE } from './lightPlan';
 import { openings, wallSpans, WALL_THICKNESS, type Opening } from './shell';
+
+/** The portrait and the frame share the same desk-wall anchor as the gallery grows. */
+export function deskPortraitCenter(layout: Layout): Vec3 {
+  const desk = layout.rooms.find((room) => room.id === 'desk');
+  if (!desk) throw new Error('The gallery layout has no front desk');
+  return [0, 1.46, desk.min[1] + 0.055];
+}
+
+export const PORTRAIT_SIZE = [1.125, 1.5] as const;
 
 /** Visible width of a door or arch reveal. */
 export const REVEAL_WIDTH = 0.04;
@@ -62,9 +70,9 @@ export function revealBoxes(layout: Layout, opening: Opening): TrimBox[] {
   ];
 }
 
-/** The four bars of the portrait frame, just in front of the lobby back wall. */
-export function portraitFrameBoxes(): TrimBox[] {
-  const [cx, cy, cz] = PORTRAIT_CENTER;
+/** The four bars of the portrait frame, just in front of the desk end wall. */
+export function portraitFrameBoxes(layout: Layout): TrimBox[] {
+  const [cx, cy, cz] = deskPortraitCenter(layout);
   const [w, h] = PORTRAIT_SIZE;
   const b = FRAME_BAR;
   const z = cz - 0.01;
@@ -83,7 +91,7 @@ export function portraitFrameBoxes(): TrimBox[] {
 /** Reveals for the arch and every wing door, plus the portrait frame. */
 export function brassTrimBoxes(layout: Layout): TrimBox[] {
   const lined = openings(layout).filter((o) => o.name === 'arch' || o.name.endsWith('-door'));
-  return [...lined.flatMap((o) => revealBoxes(layout, o)), ...portraitFrameBoxes()];
+  return [...lined.flatMap((o) => revealBoxes(layout, o)), ...portraitFrameBoxes(layout)];
 }
 
 /** One brass inlay per `layout.yearMarks` entry. */

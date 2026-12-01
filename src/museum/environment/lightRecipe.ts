@@ -68,7 +68,6 @@ const door = (over: Partial<LightRecipe> = {}): LightRecipe => ({
 
 /**
  * The high-tier recipe per stop (ART_DIRECTION §4 table). Reasons, in short:
- * - lobby: the portrait's wash and cone are a dim warm halo, not a grey wedge behind it (G3 D1);
  * - verafin: its pool and wash are what the lobby sees through the arch, so they read a step up;
  * - mysa, cfia: the left half of the desktop frame is their own aisle wall, so a fuller wash;
  * - certifications: a dim spot and a soft wash around the walnut panel (F-043), so the vitrine and

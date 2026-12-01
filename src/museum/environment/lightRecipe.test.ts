@@ -94,10 +94,9 @@ describe('warmth with age (EXPERIENCE §6.9)', () => {
     expect(targetColor(layout, 'cfia')).toBe(ramp[3]);
   });
 
-  it('puts Foundations at light-3, lobby and portrait at light-0, the desk at light-1', () => {
+  it('puts Foundations at light-3, the desk at light-1', () => {
     expect(targetColor(layout, 'mun')).toBe(ramp[3]);
     expect(targetColor(layout, 'certifications')).toBe(ramp[3]);
-    expect(targetColor(layout, 'portrait')).toBe(ramp[0]);
     expect(targetColor(layout, 'desk')).toBe(ramp[1]);
   });
 

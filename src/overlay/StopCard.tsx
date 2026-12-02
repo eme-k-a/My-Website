@@ -18,7 +18,8 @@ import { enterWing, jumpTo, nextWingStop, travelTo } from '../museum/rail/naviga
 import { Icon } from './icons';
 import { Intro } from './Intro';
 import { cardOf, PDF_PATH, paperOf, railLabel } from './model';
-import { canInspect } from './inspection';
+import { AddressTileControl } from './AddressTileControl';
+import { canInspect, useInspection } from './inspection';
 import { openStory } from './story';
 import styles from './StopCard.module.css';
 import ui from './ui.module.css';
@@ -46,6 +47,9 @@ function StoryLink({ id, href, children }: { id: ExhibitId; href: string; childr
 
 function ExhibitPlacard({ card }: { card: ExhibitCard }) {
   const next = card.track === 'main' ? undefined : nextWingStop(card.track, card.id);
+  const addressReady = useInspection(
+    (state) => card.id === 'nsbe-mun' && !!state.starts['nsbe-mun'] && !state.objectView,
+  );
   const installing = useMuseum((s) => s.placeholders.includes(card.id));
   return (
     <article
@@ -99,6 +103,7 @@ function ExhibitPlacard({ card }: { card: ExhibitCard }) {
             Inspect object
           </a>
         )}
+        {addressReady && <AddressTileControl className={ui.paperPrimary} />}
         {canInspect(card.id) && (
           <button
             type="button"

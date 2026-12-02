@@ -11,13 +11,13 @@ export const detailViews = {
       'The chip sits inside five scaffold tiers. Brass marks study still ahead and glass marks completed tiers.',
   },
   'nsbe-mun': {
-    title: 'The Chapter Noticeboard',
+    title: 'The Chapter Address',
     label: 'Rear service panel',
     yaw: 156,
     elevation: 13,
     zoom: 1.26,
     detail:
-      'The clipped page represents the website Emeka built and launched at nsbe-mun.ca. Turn the board over to see the hinged panel representing his ongoing maintenance.',
+      'Insert the nsbe-mun.ca tile to reveal the chapter homepage. Rotate to the rear service panel to explore the maintenance side.',
   },
   mysa: {
     title: 'Warm Start',

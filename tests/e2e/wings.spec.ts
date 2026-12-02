@@ -172,7 +172,7 @@ test.describe('wings', () => {
     else await open.click();
     const dialog = page.getByTestId(TEST_IDS.dialog);
     await expect(
-      dialog.getByRole('heading', { level: 2, name: 'The Chapter Noticeboard' }),
+      dialog.getByRole('heading', { level: 2, name: 'The Chapter Address' }),
     ).toBeVisible();
     await expect(page).toHaveURL(/\/exhibit\/nsbe-mun\//);
     await page.getByTestId(TEST_IDS.dialogOlder).click();

@@ -1,0 +1,183 @@
+body:has(.walk-dialog[open]) {
+  overflow: hidden;
+}
+.walk-dialog[open] {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #e9e3d6;
+  color: #292e27;
+  overscroll-behavior: contain;
+}
+.walk-dialog::backdrop {
+  background: #232720;
+}
+.walk-dialog button,
+.walk-dialog select {
+  font: inherit;
+  color: inherit;
+}
+.walk-head,
+.walk-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: #f7f5ef;
+  padding: 0.8rem max(1.25rem, env(safe-area-inset-left));
+  z-index: 1;
+}
+.walk-head {
+  border-bottom: 1px solid #c5bcae;
+}
+.walk-head i {
+  color: #a59b8b;
+  padding: 0 0.35rem;
+}
+.walk-head button,
+.walk-actions button {
+  border: 1px solid #bab6a9;
+  background: transparent;
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+}
+.walk-view {
+  min-height: 0;
+  position: relative;
+  touch-action: none;
+  cursor: grab;
+  outline-offset: -3px;
+}
+.walk-view:active {
+  cursor: grabbing;
+}
+.walk-loading,
+.walk-fallback {
+  padding: 2rem;
+}
+.walk-foot {
+  border-top: 1px solid #bdb7aa;
+  padding-bottom: max(0.8rem, env(safe-area-inset-bottom));
+}
+.walk-caption,
+.walk-move {
+  display: grid;
+  gap: 0.2rem;
+}
+.walk-caption select {
+  max-width: 100%;
+  min-width: 0;
+  background: #f7f5ef;
+  border: 0;
+  border-bottom: 1px solid #a29988;
+  border-radius: 0;
+  font-family: var(--atelier-serif);
+  font-size: clamp(1.2rem, 2.3vw, 1.85rem);
+  cursor: pointer;
+}
+.walk-caption label,
+.walk-move small,
+.walk-caption small {
+  font-size: 0.78rem;
+  color: #505749;
+}
+.walk-move div,
+.walk-actions {
+  display: flex;
+  gap: 0.3rem;
+}
+.walk-move button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #c0b9a9;
+  background: #fffdf7;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+.walk-move button:active {
+  background: #c9d7c8;
+}
+.walk-actions {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.atelier .walk-actions a,
+.atelier .walk-fallback a {
+  padding: 0.7rem 1rem;
+  color: white;
+  background: #304c3f;
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (max-width: 660px) {
+  .walk-head,
+  .walk-foot {
+    padding-inline: 0.8rem;
+  }
+  .walk-head {
+    font-size: 0.85rem;
+  }
+  .walk-foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.55rem;
+  }
+  .walk-caption {
+    grid-column: 1/-1;
+  }
+  .walk-caption select {
+    width: 100%;
+  }
+  .walk-move button {
+    width: 40px;
+  }
+  .walk-actions {
+    justify-content: flex-end;
+  }
+  .atelier .walk-actions a,
+  .walk-actions button {
+    font-size: 0.82rem;
+    padding: 0.5rem;
+  }
+  .walk-move small {
+    font-size: 0.7rem;
+  }
+}
+@media (max-height: 485px) {
+  .walk-caption small,
+  .walk-move small,
+  .walk-caption label {
+    display: none;
+  }
+  .walk-head,
+  .walk-foot {
+    padding-block: 0.3rem;
+  }
+  .walk-foot {
+    display: flex;
+  }
+  .walk-caption {
+    max-width: 40%;
+  }
+}
+@media (max-width: 660px) {
+  .walk-actions {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .walk-move button {
+    width: clamp(35px, 10vw, 44px);
+    height: 44px;
+  }
+}

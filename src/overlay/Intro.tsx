@@ -149,7 +149,7 @@ export function Intro({ card }: { card: LobbyCard }) {
           <span>Scroll, or press</span>
         ) : (
           <>
-            <span className={styles.fine}>Scroll to walk through my work</span>
+            <span className={styles.fine}>Scroll to walk · Drag to look around</span>
             <span className={styles.coarse}>Swipe up to walk</span>
           </>
         )}

@@ -314,7 +314,7 @@ test.describe('camera feel', () => {
     const hint = page.getByTestId(TEST_IDS.onboardingHint);
     await expect(hint).toBeVisible();
     if (project() === 'desktop') {
-      await expect(hint.getByText('Scroll to walk through my work')).toBeVisible();
+      await expect(hint.getByText('Scroll to walk · Drag to look around')).toBeVisible();
       await expect(hint.getByText('Swipe up to walk')).toBeHidden();
       await expect(hint).toHaveAttribute('data-variant', 'fine');
     } else {
@@ -388,4 +388,36 @@ test.describe('camera feel: the phone desk (F-020)', () => {
       await expectDeskAboveCard(page);
     });
   });
+});
+
+test('dragging a settled exhibit turns the POV until scrolling resumes', async ({ page }) => {
+  only('desktop');
+  await openGallery(page);
+  await goToStop(page, 'verafin');
+  const before = (await stats(page)).camera;
+  const start = await screenPosOf(page, 'verafin');
+  if (!start) throw new Error('Expected the exhibit to be in view');
+  const scroll = await page.evaluate(() => scrollY);
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.down();
+  await page.mouse.move(start.x + 90, start.y + 40, { steps: 5 });
+  await page.mouse.up();
+  await expect
+    .poll(async () =>
+      new Vector3(...(await stats(page)).camera.target).distanceTo(new Vector3(...before.target)),
+    )
+    .toBeGreaterThan(0.1);
+  expect((await stats(page)).camera.position).toEqual(before.position);
+  expect(await page.evaluate(() => scrollY)).toBe(scroll);
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await page.mouse.wheel(0, await page.evaluate(() => innerHeight));
+  await settledAt(page, 'projects-door');
+  await goToStop(page, 'verafin');
+  await expect
+    .poll(async () =>
+      new Vector3(...(await stats(page)).camera.target).distanceTo(new Vector3(...before.target)),
+    )
+    .toBeLessThan(0.01);
+  await page.mouse.click(start.x, start.y);
+  await expect(page.getByRole('dialog')).toBeVisible();
 });

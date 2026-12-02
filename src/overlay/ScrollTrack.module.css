@@ -88,3 +88,9 @@
 :global(html[data-mode='museum']) .fade[data-fade='out'] {
   opacity: 1;
 }
+
+:global(html[data-drag-looking]),
+:global(html[data-drag-looking] *) {
+  cursor: grabbing !important;
+  user-select: none;
+}

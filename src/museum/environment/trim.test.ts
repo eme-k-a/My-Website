@@ -2,10 +2,12 @@ import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { content } from '../../content/index';
 import { computeLayout } from '../rail/layout';
-import { PORTRAIT_CENTER, PORTRAIT_SIZE } from './lightPlan';
+
 import { openings } from './shell';
 import {
   brassTrimBoxes,
+  deskPortraitCenter,
+  PORTRAIT_SIZE,
   portraitFrameBoxes,
   REVEAL_WIDTH,
   trimMatrix,
@@ -32,19 +34,16 @@ describe('brass trim (EXPERIENCE §2.3, §6.9)', () => {
     }
   });
 
-  it('frames the 0.8 x 1.0 m portrait with four thin bars', () => {
-    const bars = portraitFrameBoxes();
+  it('frames the portrait above the desk with four thin bars', () => {
+    const bars = portraitFrameBoxes(layout);
+    const center = deskPortraitCenter(layout);
+    expect(center[0]).toBe(0);
+    expect(center[2]).toBeCloseTo(layout.rooms.find((r) => r.id === 'desk')!.min[1] + 0.055);
     expect(bars).toHaveLength(4);
     const top = bars.find((b) => b.name === 'frame-top')!;
-    expect(top.center[1] - top.size[1] / 2).toBeCloseTo(
-      PORTRAIT_CENTER[1] + PORTRAIT_SIZE[1] / 2,
-      9,
-    );
+    expect(top.center[1] - top.size[1] / 2).toBeCloseTo(center[1] + PORTRAIT_SIZE[1] / 2, 9);
     const left = bars.find((b) => b.name === 'frame-left')!;
-    expect(left.center[0] + left.size[0] / 2).toBeCloseTo(
-      PORTRAIT_CENTER[0] - PORTRAIT_SIZE[0] / 2,
-      9,
-    );
+    expect(left.center[0] + left.size[0] / 2).toBeCloseTo(center[0] - PORTRAIT_SIZE[0] / 2, 9);
   });
 
   it('lays one 3 cm brass inlay across x -3.3 to 3.3 at every year mark', () => {

@@ -175,22 +175,13 @@ test.describe('front desk card', { tag: '@dom' }, () => {
 });
 
 test.describe('no-WebGL fallback', { tag: '@dom' }, () => {
-  test('/ lands on /resume/#why-no-webgl2 with the banner and the classic content', async ({
-    page,
-  }) => {
+  test('the daylight collection opens without WebGL', async ({ page }) => {
     await noWebglPage(page);
     await page.goto('/');
-    await page.waitForURL('**/resume/#why-no-webgl2');
-    const url = new URL(page.url());
-    expect(url.pathname).toBe('/resume/');
-    expect(url.hash).toBe('#why-no-webgl2');
-    await expect(page.locator('#why-no-webgl2')).toBeVisible();
-    await expect(page.locator('#why-no-webgl2')).toHaveText(
-      "The gallery needs WebGL2, so you're seeing the classic resume.",
-    );
-    await expect(page.getByTestId(TEST_IDS.classicView)).toContainText('Nasdaq Verafin');
-    // "Try the gallery" cannot work here, so it is hidden.
-    await expect(page.getByRole('link', { name: 'Try the gallery' })).toBeHidden();
+    await page.waitForURL('**/museum/');
+    await expect(page.getByRole('heading', { name: 'The Engineering Museum' })).toBeVisible();
+    await page.getByRole('button', { name: 'Projects', exact: true }).click();
+    await expect(page.getByRole('list', { name: 'Exhibits' }).getByRole('listitem')).toHaveCount(2);
   });
 
   test('asking for the museum still lands on the classic resume', async ({ page }) => {
@@ -241,7 +232,7 @@ test.describe('accessibility', { tag: '@a11y' }, () => {
 
   test('the no-WebGL landing has no axe violations', async ({ page }) => {
     onlyNoWebgl();
-    await page.goto('/');
+    await page.goto('/?mode=museum');
     await page.waitForURL('**/resume/#why-no-webgl2');
     await expectNoAxeViolations(page, '/resume/#why-no-webgl2');
   });

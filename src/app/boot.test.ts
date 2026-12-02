@@ -196,7 +196,7 @@ describe('boot decision table (ARCHITECTURE §5.3)', () => {
       expect([r.mode, r.boot.reason], renderer).toEqual(['classic', 'software']);
       expect(r.boot.renderer).toBe(renderer);
     }
-    expect(run({ renderer: 'Google SwiftShader' }).replaced).toEqual(['/resume/#why-software']);
+    expect(run({ renderer: 'Google SwiftShader' }).replaced).toEqual(['/museum/']);
     const t = run({ renderer: 'Google SwiftShader', search: '?test=1' });
     expect([t.mode, t.boot.reason]).toEqual(['museum', 'auto']);
     // Without WEBGL_debug_renderer_info (Firefox) the renderer comes from gl.RENDERER.

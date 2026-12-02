@@ -92,6 +92,8 @@ declare global {
   };
   const path = location.pathname;
   if (mode === 'classic' && (path === '/' || path === '/index.html')) {
-    location.replace('/resume/#why-' + reason);
+    location.replace(
+      !asked && !test && !saveData && !stored ? '/museum/' : '/resume/#why-' + reason,
+    );
   }
 }

@@ -27,6 +27,8 @@ export type HeadRoute = 'gallery' | 'classic' | 'notFound' | ExhibitRoute;
 
 /** What dist-ssr/entry-server.js exports (src/entry-server.tsx). */
 export interface EntryServer {
+  renderAtelier(id?: string): string;
+  atelierRoomTitle(id: string): string;
   renderApp(path: string): string;
   renderStory(id: string): string;
   renderClassic(): string;
@@ -168,9 +170,20 @@ export async function prerenderPages(options: PrerenderOptions = {}): Promise<st
     written.push(relative(dist, path));
   };
 
+  const museumPage = join('museum', 'index.html');
+  const museumTemplate = await readFile(join(dist, museumPage), 'utf8');
+  await write(museumPage, fill(museumTemplate, '<!--atelier:app-->', entry.renderAtelier()));
+
   const template = await readFile(join(dist, 'index.html'), 'utf8');
   await write('index.html', galleryPage(template, entry));
   for (const id of entry.EXHIBIT_IDS) {
+    const roomTemplate = museumTemplate.replace(/<title>[^<]*<\/title>/, () =>
+      entry.atelierRoomTitle(id),
+    );
+    await write(
+      join('museum', 'exhibit', id, 'index.html'),
+      fill(roomTemplate, '<!--atelier:app-->', entry.renderAtelier(id)),
+    );
     await write(join('exhibit', id, 'index.html'), exhibitPage(template, entry, id));
   }
 

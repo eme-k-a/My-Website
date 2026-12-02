@@ -148,9 +148,8 @@ test.describe('axe across states', { tag: '@a11y' }, () => {
   test('the no-WebGL path', async ({ page }) => {
     only('no-webgl');
     await page.goto('/');
-    await page.waitForURL('**/resume/#why-no-webgl2');
-    await expect(page.locator('#why-no-webgl2')).toBeVisible();
-    await expectNoAxeViolations(page, '/ without WebGL (/resume/#why-no-webgl2)');
+    await page.waitForURL('**/museum/');
+    await expectNoAxeViolations(page, 'Daylight museum without WebGL');
   });
 });
 

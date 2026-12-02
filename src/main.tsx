@@ -19,6 +19,12 @@ function start(): void {
   if (!container) return;
 
   const boot = window.__BOOT__;
+  // The daylight collection is the v2 entrance. Explicit night-walk links still open the rail.
+  const query = new URLSearchParams(window.location.search);
+  if (window.location.pathname === '/' && !boot?.test && !query.has('mode') && !query.has('stop')) {
+    window.location.replace('/museum/' + window.location.search + window.location.hash);
+    return;
+  }
   const params = testParams(window.location.search);
   const tier = chooseTier({
     coarse: boot?.coarse ?? window.matchMedia('(pointer: coarse)').matches,

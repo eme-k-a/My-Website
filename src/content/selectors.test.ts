@@ -189,7 +189,7 @@ describe('stopCards (EXPERIENCE §5.8)', () => {
       // prettier-ignore
       ['No. 02', 'mysa', 'Warm Start', 'Full Stack Software Developer (Co-op)', "Mysa, St. John's, NL", 'Jan 2026 - May 2026', '5 months', null],
       // prettier-ignore
-      ['No. V1', 'nsbe-mun', 'The Chapter Noticeboard', 'IT Lead', "NSBE MUN, St. John's, NL", 'Jan 2026 - Present', '10 months', 'ONGOING'],
+      ['No. V1', 'nsbe-mun', 'The Chapter Address', 'IT Lead', "NSBE MUN, St. John's, NL", 'Jan 2026 - Present', '10 months', 'ONGOING'],
       // prettier-ignore
       ['No. V2', 'sdsj', 'The Round Table', 'President', "Software Developers of St. John's, St. John's, NL", 'Jul 2024 - Present', '2 yr 4 mo', 'ONGOING'],
       // prettier-ignore
@@ -258,7 +258,7 @@ describe('stopCards (EXPERIENCE §5.8)', () => {
     const volunteer = card(cards, 'volunteer-door');
     expect(volunteer.kind === 'door' && volunteer.title).toBe('Volunteer & Leadership wing');
     expect(volunteer.kind === 'door' && volunteer.links.map((l) => l.label)).toEqual([
-      'The Chapter Noticeboard, NSBE MUN',
+      'The Chapter Address, NSBE MUN',
       "The Round Table, Software Developers of St. John's",
     ]);
   });

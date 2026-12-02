@@ -425,7 +425,7 @@ test.describe('prerendered exhibit pages', { tag: '@dom' }, () => {
       const response = await page.goto('/exhibit/nsbe-mun/');
       expect(response?.status()).toBe(200);
       const story = page.getByTestId(TEST_IDS.storyStatic);
-      await expect(story.getByRole('heading', { level: 1 })).toHaveText('The Chapter Noticeboard');
+      await expect(story.getByRole('heading', { level: 1 })).toHaveText('The Chapter Address');
       await expect(story).toContainText('IT Lead');
       await expect(story).toContainText('Jan 2026 – Present');
       await expect(story.getByRole('link', { name: /NSBE MUN website/ })).toHaveAttribute(

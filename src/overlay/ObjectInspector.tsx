@@ -9,6 +9,8 @@ import {
   type InspectionPose,
   type InspectionSession,
 } from './inspection';
+import { AddressTileControl } from './AddressTileControl';
+import { useChapterAddress } from './chapterAddress';
 import dialog from './ExhibitDialog.module.css';
 import styles from './ObjectInspector.module.css';
 
@@ -19,6 +21,7 @@ export default function ObjectInspector({ id }: { id: Inspectable }) {
   const [medal, setMedal] = useState<number | null>(null);
   const detailView = hasDetailView(id) ? detailViews[id] : undefined;
   const initial = id === 'nsbe-mun' ? defaultPose : (detailView ?? defaultPose);
+  const insertion = useChapterAddress((state) => (id === 'nsbe-mun' ? state.insertion : 0));
   const cabinet = id === 'certifications';
   const label =
     detailView?.title ??
@@ -66,7 +69,7 @@ export default function ObjectInspector({ id }: { id: Inspectable }) {
         }, 150);
       }
     });
-  }, [pose, medal]);
+  }, [pose, medal, insertion]);
   useEffect(() => {
     if (!start || lost || !canvas.current) return;
     let active = true;
@@ -198,6 +201,7 @@ export default function ObjectInspector({ id }: { id: Inspectable }) {
       )}
       {available && (
         <div className={styles.orbitControls}>
+          {id === 'nsbe-mun' && <AddressTileControl />}
           {detailView && (
             <button type="button" onClick={() => setPose(detailView)}>
               {detailView.label}

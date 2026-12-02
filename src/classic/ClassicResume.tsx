@@ -122,7 +122,7 @@ function Volunteer({ c }: { c: Content }) {
           {v.id === 'nsbe-mun' && (
             <p>
               <a href="/exhibit/nsbe-mun/?mode=classic#story-static-title-views">
-                Inspect The Chapter Noticeboard
+                Inspect The Chapter Address
               </a>
             </p>
           )}

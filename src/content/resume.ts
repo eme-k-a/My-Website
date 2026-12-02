@@ -338,7 +338,7 @@ export const resume = {
         },
       ],
       exhibit: {
-        title: 'The Chapter Noticeboard',
+        title: 'The Chapter Address',
         caption:
           'The website Emeka built, deployed and now maintains for the NSBE chapter at Memorial University.',
         story: [
@@ -348,12 +348,12 @@ export const resume = {
           },
           {
             type: 'p',
-            text: 'The noticeboard gives that work a physical form. Visitors see the page on the front; the two clips let someone change what is on display. Around the back, a small access panel stands for the work that continues after a website goes live.',
+            text: 'Insert the address tile to light up the chapter homepage. Turn the sculpture around to find the open service panel, a reminder that the work continues after launch.',
           },
         ],
         placardSentence: 2,
         object: {
-          text: 'Brass clips hold a replaceable page on the front of the board. A latched panel on the back represents the work of maintaining the chapter’s website.',
+          text: 'A tile marked nsbe-mun.ca slides into the base. The glass lights up with the chapter homepage when the tile is fully seated.',
         },
         tags: ['Web Development', 'Deployment', 'Site Maintenance'],
         links: [{ label: 'Visit the NSBE MUN website', href: 'https://nsbe-mun.ca/' }],

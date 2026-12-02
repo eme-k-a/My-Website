@@ -1,5 +1,7 @@
+import { useSyncExternalStore, useRef } from 'react';
+import { GalleryWalk } from './GalleryWalk';
 import { content } from '../content';
-import { Collection } from './Collection';
+import { Collection, collectionOrder } from './Collection';
 import '../design/fonts.css';
 import './atelier.css';
 
@@ -35,7 +37,27 @@ function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   );
 }
 
+const subscribeHash = (listener: () => void) => {
+  window.addEventListener('hashchange', listener);
+  return () => window.removeEventListener('hashchange', listener);
+};
+const clientHash = () => window.location.hash;
+const serverHash = () => null;
 export function Atelier() {
+  const hash = useSyncExternalStore(subscribeHash, clientHash, serverHash);
+  const ready = hash !== null;
+  const walk =
+    hash === '#walk'
+      ? -1
+      : hash?.startsWith('#walk-')
+        ? collectionOrder.findIndex((id) => hash === '#walk-' + id)
+        : null;
+  const entrance = useRef<HTMLButtonElement>(null);
+  function closeWalk() {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    requestAnimationFrame(() => entrance.current?.focus({ preventScroll: true }));
+  }
   return (
     <div className="atelier" id="museum-entrance">
       <a className="atelier-skip" href="#collection">
@@ -74,7 +96,19 @@ export function Atelier() {
               through objects.
             </p>
             <div className="atelier-hero-actions">
-              <a className="atelier-primary" href="#collection">
+              {ready && (
+                <button
+                  ref={entrance}
+                  className="atelier-primary"
+                  type="button"
+                  onClick={() => {
+                    window.location.hash = 'walk';
+                  }}
+                >
+                  Walk the gallery <Arrow />
+                </button>
+              )}
+              <a className={ready ? 'atelier-quiet-link' : 'atelier-primary'} href="#collection">
                 Explore the collection <Arrow />
               </a>
               <a className="atelier-quiet-link" href="/?mode=museum">
@@ -147,6 +181,7 @@ export function Atelier() {
           </div>
         </section>
       </main>
+      {walk !== null && <GalleryWalk key={walk} start={walk} onClose={closeWalk} />}
       <footer className="atelier-frame atelier-footer">
         <span>
           {contact.name} <span aria-hidden="true">/</span> {contact.location}

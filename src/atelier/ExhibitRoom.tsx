@@ -79,7 +79,9 @@ const onServer = () => false;
 function ObjectStage({ id }: { id: ExhibitId }) {
   const ready = useSyncExternalStore(subscribeToClient, inBrowser, onServer);
   const [failed, setFailed] = useState(false);
-  const [rotating, setRotating] = useState(false);
+  const [requested, setRotating] = useState<boolean | null>(null);
+  const rotating =
+    requested ?? (ready && new URLSearchParams(window.location.search).get('from') === 'walk');
   const onLoss = useCallback(() => setFailed(true), []);
   const study = id === 'klarup' || id === 'verafin';
   return (
@@ -105,7 +107,7 @@ function ObjectStage({ id }: { id: ExhibitId }) {
       {canInspect(id) && (
         <>
           {ready && !failed && (
-            <button type="button" className="room-primary" onClick={() => setRotating((v) => !v)}>
+            <button type="button" className="room-primary" onClick={() => setRotating(!rotating)}>
               {rotating ? 'Close 3D view' : 'Inspect in 3D'}
             </button>
           )}
@@ -143,6 +145,8 @@ export function ExhibitRoom({ id }: { id: ExhibitId }) {
   const entry = entryById(content, id);
   const { exhibit } = entry;
   const index = collectionOrder.indexOf(id);
+  const client = useSyncExternalStore(subscribeToClient, inBrowser, onServer);
+  const fromWalk = client && new URLSearchParams(window.location.search).get('from') === 'walk';
   const adjacent = [collectionOrder[index - 1], collectionOrder[index + 1]];
   return (
     <div className="atelier room">
@@ -150,8 +154,8 @@ export function ExhibitRoom({ id }: { id: ExhibitId }) {
         Skip to the story
       </a>
       <header className="room-bar atelier-frame">
-        <a href="/museum/#collection">
-          <span aria-hidden="true">←</span> Collection
+        <a href={fromWalk ? '/museum/#walk-' + id : '/museum/#collection'}>
+          <span aria-hidden="true">←</span> {fromWalk ? 'Return to plinth' : 'Collection'}
         </a>
         <nav aria-label="Museum navigation">
           <a href="/museum/">Engineering Museum</a>

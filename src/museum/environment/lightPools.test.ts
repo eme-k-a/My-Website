@@ -246,8 +246,7 @@ describe('wall wash (EXPERIENCE §7.5)', () => {
       expect(bay.width, slot.id).toBeCloseTo(Math.min(wanted, fits), 9);
     }
     expect(bays.find((b) => b.for === 'verafin')!.bay.center).toBeCloseTo(-11.6956, 3);
-    // The portrait and the desk keep one 2 m panel.
-    expect(bays.find((b) => b.for === 'portrait')!.bay.width).toBe(WASH_BAY_WIDTH);
+    // The wall behind the desk and its portrait keeps one 2 m panel.
     expect(bays.find((b) => b.for === 'desk')!.bay.width).toBe(WASH_BAY_WIDTH);
   });
 

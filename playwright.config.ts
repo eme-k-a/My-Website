@@ -126,7 +126,10 @@ export default defineConfig({
   workers: process.env.CI ? 2 : 1,
   timeout: 60_000,
   expect: { timeout: 15_000 },
-  reporter: [['list'], ['html', { open: 'never' }]],
+  // Surface the failing assertion on the GitHub check, even before opening the HTML artifact.
+  reporter: process.env.GITHUB_ACTIONS
+    ? [['github'], ['list'], ['html', { open: 'never' }]]
+    : [['list'], ['html', { open: 'never' }]],
   // Baselines are generated and compared in CI only (ARCHITECTURE §13.6).
   snapshotPathTemplate: 'tests/e2e/__screenshots__/{testFilePath}/{arg}-{projectName}{ext}',
   use: {

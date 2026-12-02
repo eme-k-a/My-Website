@@ -1,5 +1,5 @@
 // The onboarding hint (EXPERIENCE §8.3): 1.2 s after `ready` (at once under ?test=1) a hint shows
-// at the bottom of the lobby: "Scroll to walk through my work" on fine pointers, "Swipe up to walk"
+// at the bottom of the lobby: "Scroll to walk · Drag to look around" on fine pointers, "Swipe up to walk"
 // on coarse ones (Intro's CSS picks between the two, so the prerender and hydration agree), or
 // "Scroll, or press" plus the down-arrow icon once any key has been pressed. It hides once the
 // visitor leaves the lobby section (an arrival elsewhere, EXPERIENCE §6.4) and comes back after

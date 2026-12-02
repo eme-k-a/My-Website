@@ -86,6 +86,34 @@ test.describe('exhibits', { tag: '@exhibit' }, () => {
     await expect(page.getByTestId(TEST_IDS.card('verafin'))).not.toContainText(INSTALLING);
   });
 
+  test('the address tile powers the same homepage in the gallery and inspector', async ({
+    page,
+  }) => {
+    await page.goto(museumUrl('/'));
+    await waitForMuseum(page);
+    await goToStop(page, 'nsbe-mun');
+    const card = page.getByTestId(TEST_IDS.card('nsbe-mun'));
+    await card.getByRole('button', { name: 'Insert address tile' }).click();
+    await expect(card.getByRole('button', { name: 'Remove address tile' })).toBeEnabled();
+    await card.getByRole('button', { name: 'Inspect object' }).click();
+    const dialog = page.getByRole('dialog');
+    const canvas = dialog.getByRole('group', { name: 'The Chapter Address rotation and zoom' });
+    await expect
+      .poll(() =>
+        canvas.evaluate(
+          (el) => (el as HTMLCanvasElement).getContext('2d')?.getImageData(0, 0, 1, 1).data[3],
+        ),
+      )
+      .toBe(255);
+    const pixels = () => canvas.evaluate((el) => (el as HTMLCanvasElement).toDataURL());
+    const lit = await pixels();
+    await dialog.getByRole('button', { name: 'Remove address tile' }).click();
+    await expect(dialog.getByRole('button', { name: 'Insert address tile' })).toBeEnabled();
+    await expect.poll(pixels).not.toBe(lit);
+    await dialog.getByRole('button', { name: 'Insert address tile' }).click();
+    await expect.poll(pixels).toBe(lit);
+  });
+
   for (const id of BUILT) {
     const staticExhibit = id === 'nsbe-mun';
     test(`${id}: ${staticExhibit ? 'static exhibit stays still' : 'idle motion moves the canvas'}`, async ({

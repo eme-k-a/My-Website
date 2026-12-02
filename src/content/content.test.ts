@@ -258,7 +258,7 @@ describe('exhibits', () => {
       cfia: 'The Ticket Spindle',
       klarup: 'Someone Showed Up',
       'finance-tracker': 'The Balance',
-      'nsbe-mun': 'The Chapter Noticeboard',
+      'nsbe-mun': 'The Chapter Address',
       sdsj: 'The Round Table',
       mun: 'Work in Progress',
       certifications: 'The Medal Cabinet',

@@ -15,6 +15,7 @@ import {
   type Object3D,
   type WebGLRenderer,
 } from 'three';
+import { tileDepth, useChapterAddress } from '../overlay/chapterAddress';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { measureObject } from './exhibits/_kit/measure';
 import type { InspectionSession } from '../overlay/inspection';
@@ -44,6 +45,8 @@ export function startInspection(
   generator.dispose();
   const model = sculpture.clone(true);
   scene.add(model);
+  const tile = model.getObjectByName('address-tile');
+  const illumination = model.getObjectByName('address-illumination');
   // Keep the original pose for restoring the whole cabinet after a close-up.
   const batches: { mesh: InstancedMesh; owners: (number | null)[]; matrices: Matrix4[] }[] = [];
   model.traverse((mesh) => {
@@ -82,6 +85,11 @@ export function startInspection(
 
   return {
     draw({ yaw, elevation, zoom }, medal, moving = false) {
+      if (tile && illumination) {
+        const { insertion } = useChapterAddress.getState();
+        tile.position.z = tileDepth(insertion);
+        illumination.visible = insertion === 1;
+      }
       const started = performance.now();
       const { target, pixels, image } =
         moving && fullDrawMs > 1000 / 60

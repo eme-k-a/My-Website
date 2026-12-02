@@ -64,12 +64,12 @@ const angleDescriptions = {
     'The base plate sits inside the lower square frame.',
   ],
   'nsbe-mun': [
-    'The hinged rear panel projects behind the clipped page.',
-    'Two brass clips hold the chapter page on its board.',
-    'The clipped sheets and service panel sit on opposite faces.',
-    'The raised latch and hinges frame an open service hatch.',
-    'The panel stands away from the rear face.',
-    'The wide foot supports the freestanding noticeboard.',
+    'Three glass layers stand in parallel above the base.',
+    'The chapter homepage glows above the inserted domain tile.',
+    'The glass edges and rear hatch give the sculpture depth.',
+    'The open service hatch reveals three service rails.',
+    'The access panel projects behind the glass.',
+    'The solid rectangular base supports the glass layers.',
   ],
   mysa: [
     'From above, the key sits forward of the upright ceramic slab.',

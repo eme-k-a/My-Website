@@ -16,3 +16,5 @@ export { MergeStatic } from './MergeStatic';
 export { KEEP_UNMERGED } from './mergeStatic';
 export { useMaterial, useMaterialInstance } from '../../materials';
 export type { ExhibitMaterialName, MaterialLibrary } from '../../materials';
+export { DisplayFace } from './DisplayFace';
+export { tileDepth, useChapterAddress } from '../../../overlay/chapterAddress';

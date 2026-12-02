@@ -1,5 +1,5 @@
-# NSBE MUN: The Chapter Noticeboard (No. V1)
+# The Chapter Address
 
-The paper held by brass clips represents the chapter's public website. The rear service panel stands ajar on two brass hinges, revealing a graphite opening. Its latch and access opening represent ongoing maintenance. The board is a metaphor, with no claims about the website's stack or a physical noticeboard at the chapter.
+The nsbe-mun.ca tile slides into the base to illuminate a capture of the real chapter homepage. The rear service hatch represents continuing maintenance. The gallery and inspector share the tile state for the visit.
 
-The case opens on the public page. In the inspector, Rear service panel turns to the maintenance side. The story includes the same view without JavaScript. The freestanding board fits the standard plinth bounds; five shared materials merge by material, with no local lighting or textures.
+The homepage texture comes from the first viewport of NSBE-MUN/NSBE-Website at commit 0f1471eb0c50b764e800112bdfe02e601431538c, captured at 1200 × 750. The chapter repository specifies nsbe-mun.ca in CNAME.

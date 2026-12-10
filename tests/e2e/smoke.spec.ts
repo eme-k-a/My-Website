@@ -21,6 +21,25 @@ test.describe('smoke', { tag: '@smoke' }, () => {
     expect(response.headers()['content-type']).toContain('application/pdf');
   });
 
+  // v1.3 pipeline: Blender models. The log line records whether the host compresses .glb.
+  test('a Blender model is served as model/gltf-binary with the models cache rule', async ({
+    request,
+  }) => {
+    const path = '/models/klarup/klarup-foot.glb';
+    const response = await request.get(path, { headers: { 'Accept-Encoding': 'gzip, br' } });
+    expect(response.status()).toBe(200);
+    const headers = response.headers();
+    expect(headers['content-type']).toBe('model/gltf-binary');
+    expect(headers['cache-control']).toBe('public, max-age=3600, stale-while-revalidate=86400');
+    const body = await response.body();
+    expect(body.subarray(0, 4).toString('latin1')).toBe('glTF');
+    console.log(
+      `smoke: ${path} content-type=${headers['content-type']} ` +
+        `content-encoding=${headers['content-encoding'] ?? 'none'} ` +
+        `content-length=${headers['content-length'] ?? 'chunked'} body=${body.length}`,
+    );
+  });
+
   test('the CSP header is present on /', async ({ request }) => {
     const response = await request.get('/');
     expect(response.status()).toBe(200);

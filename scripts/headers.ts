@@ -11,7 +11,7 @@
 // serve-dist matches paths exactly as this file reasons about them.
 import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -26,6 +26,13 @@ export interface HeaderRule {
 export const REVALIDATE = 'public, max-age=0, must-revalidate';
 export const IMMUTABLE = 'public, max-age=31536000, immutable';
 export const PDF_DISPOSITION = 'inline; filename="Chukwuemeka-Nduka-Nwagbo-Resume.pdf"';
+/**
+ * v1.3 pipeline: Blender models and their AO textures under /models/. Their names carry no content
+ * hash, so they are not immutable: a browser reuses them for an hour without asking, then for a
+ * day serves the cached copy while it revalidates in the background (a cheap 304 when unchanged).
+ */
+export const MODELS_CACHE = 'public, max-age=3600, stale-while-revalidate=86400';
+export const GLB_TYPE = 'model/gltf-binary';
 
 /** The CSP of ARCHITECTURE §12.1; `'self'` alone in script-src until an inline script exists. */
 export function contentSecurityPolicy(bootHash: string | null): string {
@@ -45,8 +52,12 @@ export function contentSecurityPolicy(bootHash: string | null): string {
   ].join('; ');
 }
 
-/** Every rule of dist/_headers, in file order. Only /assets/* is immutable. */
-export function headerRules(bootHash: string | null): HeaderRule[] {
+/**
+ * Every rule of dist/_headers, in file order. Only /assets/* is immutable. `glbPaths` are the
+ * served paths of the built .glb files: each gets an exact-path Content-Type rule, so the type
+ * never depends on the host's extension table.
+ */
+export function headerRules(bootHash: string | null, glbPaths: string[] = []): HeaderRule[] {
   const revalidate = (path: string): HeaderRule => ({
     path,
     headers: [['Cache-Control', REVALIDATE]],
@@ -79,6 +90,8 @@ export function headerRules(bootHash: string | null): HeaderRule[] {
       ],
     },
     revalidate('/404.html'),
+    { path: '/models/*', headers: [['Cache-Control', MODELS_CACHE]] },
+    ...glbPaths.map((path): HeaderRule => ({ path, headers: [['Content-Type', GLB_TYPE]] })),
   ];
 }
 
@@ -254,14 +267,22 @@ export function bootScriptHash(pages: Array<{ file: string; html: string }>): Bo
   return { hash: boot ? scriptHash(boot.text) : null, pages: withBoot };
 }
 
-async function htmlFiles(dir: string): Promise<string[]> {
+async function filesEndingWith(dir: string, suffix: string): Promise<string[]> {
   const out: string[] = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...(await htmlFiles(path)));
-    else if (entry.name.endsWith('.html')) out.push(path);
+    if (entry.isDirectory()) out.push(...(await filesEndingWith(path, suffix)));
+    else if (entry.name.endsWith(suffix)) out.push(path);
   }
   return out.sort();
+}
+
+const htmlFiles = (dir: string) => filesEndingWith(dir, '.html');
+
+/** Served paths (`/models/...`) of every .glb in the built site. */
+export async function glbPaths(dist: string): Promise<string[]> {
+  const files = await filesEndingWith(dist, '.glb');
+  return files.map((file) => `/${relative(dist, file).split(sep).join('/')}`);
 }
 
 /** Writes `<dist>/_headers` (ARCHITECTURE §12.1). Run after prerendering. */
@@ -275,7 +296,7 @@ export async function writeHeaders(distDir: string = DIST): Promise<string> {
     })),
   );
   const boot = bootScriptHash(pages);
-  const rules = headerRules(boot.hash);
+  const rules = headerRules(boot.hash, await glbPaths(dist));
   const conflicts = findHeaderConflicts(rules);
   if (conflicts.length > 0) throw new Error(`_headers: ${conflicts.join('; ')}`);
   const out = join(dist, '_headers');

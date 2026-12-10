@@ -1,0 +1,144 @@
+{
+ "label": "phone",
+ "tier": "medium",
+ "readyMs": 2153,
+ "firstLoadKB": 581,
+ "fullWalkKB": 995,
+ "byTypeKB": {
+  "stylesheet": 9,
+  "font": 81,
+  "document": 8,
+  "script": 466,
+  "image": 195,
+  "xhr": 27,
+  "fetch": 209
+ },
+ "rows": [
+  {
+   "id": "lobby",
+   "calls": 46,
+   "tris": 7530,
+   "texMB": 9.6,
+   "geos": 60,
+   "mounted": 1,
+   "ex": "verafin:1912"
+  },
+  {
+   "id": "verafin",
+   "calls": 23,
+   "tris": 7082,
+   "texMB": 11.4,
+   "geos": 81,
+   "mounted": 3,
+   "ex": "verafin:1912 klarup:11540 mysa:4820"
+  },
+  {
+   "id": "mysa",
+   "calls": 20,
+   "tris": 9888,
+   "texMB": 16.7,
+   "geos": 90,
+   "mounted": 5,
+   "ex": "verafin:1912 klarup:11540 mysa:4820 nsbe-mun:158 wailo:2598"
+  },
+  {
+   "id": "wailo",
+   "calls": 22,
+   "tris": 7694,
+   "texMB": 18.6,
+   "geos": 105,
+   "mounted": 7,
+   "ex": "verafin:1912 klarup:11540 mysa:4820 nsbe-mun:158 wailo:2598 cfia:8704 mun:2676"
+  },
+  {
+   "id": "cfia",
+   "calls": 26,
+   "tris": 17018,
+   "texMB": 16.7,
+   "geos": 94,
+   "mounted": 6,
+   "ex": "mysa:4820 nsbe-mun:158 wailo:2598 cfia:8704 mun:2676 certifications:4596"
+  },
+  {
+   "id": "projects-door",
+   "calls": 20,
+   "tris": 19458,
+   "texMB": 18.6,
+   "geos": 102,
+   "mounted": 7,
+   "ex": "mysa:4820 nsbe-mun:158 wailo:2598 cfia:8704 verafin:1912 klarup:11540 finance-tracker:14336"
+  },
+  {
+   "id": "klarup",
+   "calls": 27,
+   "tris": 16614,
+   "texMB": 17,
+   "geos": 102,
+   "mounted": 6,
+   "ex": "mysa:4820 nsbe-mun:158 wailo:2598 verafin:1912 klarup:11540 finance-tracker:14336"
+  },
+  {
+   "id": "finance-tracker",
+   "calls": 19,
+   "tris": 19442,
+   "texMB": 11.7,
+   "geos": 90,
+   "mounted": 4,
+   "ex": "mysa:4820 verafin:1912 klarup:11540 finance-tracker:14336"
+  },
+  {
+   "id": "volunteer-door",
+   "calls": 22,
+   "tris": 5274,
+   "texMB": 18.8,
+   "geos": 116,
+   "mounted": 8,
+   "ex": "mysa:4820 verafin:1912 klarup:11540 finance-tracker:14336 nsbe-mun:158 wailo:2598 cfia:8704 sdsj:792"
+  },
+  {
+   "id": "nsbe-mun",
+   "calls": 21,
+   "tris": 5234,
+   "texMB": 18.6,
+   "geos": 108,
+   "mounted": 7,
+   "ex": "mysa:4820 verafin:1912 klarup:11540 nsbe-mun:158 wailo:2598 cfia:8704 sdsj:792"
+  },
+  {
+   "id": "sdsj",
+   "calls": 23,
+   "tris": 5912,
+   "texMB": 16.7,
+   "geos": 94,
+   "mounted": 5,
+   "ex": "mysa:4820 nsbe-mun:158 wailo:2598 cfia:8704 sdsj:792"
+  },
+  {
+   "id": "mun",
+   "calls": 29,
+   "tris": 10932,
+   "texMB": 16.7,
+   "geos": 102,
+   "mounted": 6,
+   "ex": "mysa:4820 nsbe-mun:158 wailo:2598 cfia:8704 mun:2676 certifications:4596"
+  },
+  {
+   "id": "certifications",
+   "calls": 18,
+   "tris": 8260,
+   "texMB": 11.4,
+   "geos": 87,
+   "mounted": 4,
+   "ex": "wailo:2598 cfia:8704 mun:2676 certifications:4596"
+  },
+  {
+   "id": "desk",
+   "calls": 18,
+   "tris": 6672,
+   "texMB": 11.4,
+   "geos": 87,
+   "mounted": 4,
+   "ex": "wailo:2598 cfia:8704 mun:2676 certifications:4596"
+  }
+ ]
+}

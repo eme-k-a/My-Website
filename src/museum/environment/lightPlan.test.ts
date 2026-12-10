@@ -102,11 +102,13 @@ describe('light targets (EXPERIENCE §5.5, §6.8)', () => {
   it('mounts each spotlight as EXPERIENCE §5.5 says and aims it at its target', () => {
     const expected: [TargetId, Vec3, Vec3][] = [
       ['verafin', [2.4, 4.6, -9.4], [2.4, 1.35, -10]],
-      ['klarup', [-8.4, 3.7, -13.8], [-9, 1.35, -13.8]],
-      ['sdsj', [8.4, 3.7, -30.2], [9, 1.35, -30.2]],
+      ['klarup', [-8.1, 3.7, -14.95], [-9, 1.35, -13.8]],
+      ['finance-tracker', [-7.2, 3.7, -16.95], [-9, 1.35, -18.2]],
+      ['nsbe-mun', [8.4, 3.7, -30.2], [9, 1.35, -30.2]],
+      ['sdsj', [8.4, 3.7, -25.8], [9, 1.35, -25.8]],
       ['mun', [-2.5, 4.6, -56.4], [-2.5, 1.25, -57]],
       ['certifications', [4.4, 4.6, -57], [5.85, 1.6, -57]],
-      ['desk', [0, 3.7, -66.9], [0, 0.765, -67.5]],
+      ['desk', [-0.8, 3.7, -65.55], [0, 0.685, -67.2]],
     ];
     for (const [id, mount, aim] of expected) {
       const t = targets.get(id)!;

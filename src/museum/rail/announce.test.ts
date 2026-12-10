@@ -28,10 +28,10 @@ describe('wording (EXPERIENCE §8.4 aria-live rows)', () => {
 
   it('announces doors, the lobby and the desk', () => {
     expect(arrivalMessage('projects-door')).toBe(
-      'Projects wing door. Press Enter to step inside, or keep scrolling.',
+      'Projects wing door. 2 exhibits. Press Enter to step inside, or keep scrolling.',
     );
     expect(arrivalMessage('volunteer-door')).toBe(
-      'Volunteer & Leadership wing door. Press Enter to step inside, or keep scrolling.',
+      'Volunteer & Leadership wing door. 2 exhibits. Press Enter to step inside, or keep scrolling.',
     );
     expect(arrivalMessage('lobby')).toBe('Lobby.');
     expect(arrivalMessage('desk')).toBe('Front desk.');
@@ -39,7 +39,7 @@ describe('wording (EXPERIENCE §8.4 aria-live rows)', () => {
 
   it('announces wing entry and exit (EXPERIENCE §3.4)', () => {
     expect(wingEntryMessage('projects', 'klarup')).toBe(
-      'Entered the Projects wing. No. P1, The Climb.',
+      'Entered the Projects wing. No. P1, Someone Showed Up.',
     );
     expect(wingExitMessage('projects')).toBe('Back in the main aisle at the Projects wing door.');
     expect(wingExitMessage('volunteer')).toBe(
@@ -213,7 +213,7 @@ describe('createAnnouncer', () => {
     h.set({ settled: false, track: 'main' });
     h.walk('projects-door');
     expect(h.written).toEqual([
-      'Entered the Projects wing. No. P1, The Climb.',
+      'Entered the Projects wing. No. P1, Someone Showed Up.',
       'Back in the main aisle at the Projects wing door.',
     ]);
   });

@@ -1,6 +1,6 @@
 // Phone layout (WP-27; EXPERIENCE §5.8, §8.3, §8.4, §9, §11.1 item 3; ARCHITECTURE §9, §10.3).
 // Runs on pixel7, pixel7-landscape and a 360 x 640 portrait context (Pixel 7 device, smaller
-// viewport). At every stop (13: the ten main stops and the three wing exhibits):
+// viewport). At every main-aisle and wing stop:
 // - the stop card does not intersect any visible HUD rect (the header, the year chip, the wing
 //   head), and at the lobby the hero text does not either;
 // - the card does not contain `screenPos(id)` and its top stays below the case floor (the front
@@ -209,6 +209,12 @@ async function expectStopsClear(page: Page): Promise<void> {
           .toBe(false);
 
     if (EXHIBITS.has(id)) {
+      const { exhibit } = entryById(content, id as ExhibitId);
+      const detail =
+        exhibit.object.text.split(/(?<=[.!?])\s+/)[(exhibit.placardSentence ?? 1) - 1]!;
+      await expect(
+        page.getByTestId(TEST_IDS.card(id)).getByText(detail, { exact: true }),
+      ).toBeVisible();
       const card = cards[0]!;
       const live = await page.evaluate((e) => window.__MUSEUM__!.screenPos(e), id as ExhibitId);
       expect(live, `${id}: screenPos`).not.toBeNull();
@@ -255,6 +261,28 @@ async function expectCls(page: Page): Promise<void> {
 
 test.describe('phone layout', () => {
   test.describe.configure({ timeout: 180_000 });
+
+  test('the stop directory connects both wings and marks the current stop', async ({ page }) => {
+    test.skip(project() !== 'pixel7', 'phone directory');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openGallery(page);
+    const trigger = page.getByRole('button', { name: /Museum stops,/ });
+    const directory = page.getByRole('dialog', { name: 'Museum stops' });
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    await expect(directory.getByRole('button', { name: 'Lobby' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    await trigger.click();
+    await directory.getByRole('button', { name: /P2.*Finance Tracker/i }).click();
+    await page.waitForFunction(() => window.__MUSEUM__?.stop === 'finance-tracker');
+    await trigger.click();
+    await expect(directory.locator('[aria-current="step"]')).toHaveAccessibleName(/P2/);
+    await directory.getByRole('button', { name: /V1.*NSBE/i }).click();
+    await page.waitForFunction(() => window.__MUSEUM__?.stop === 'nsbe-mun');
+    await page.getByTestId(TEST_IDS.exitWing).click();
+    await page.waitForFunction(() => window.__MUSEUM__?.stop === 'volunteer-door');
+  });
 
   test('every stop: card clear of the HUD and the case, 44 px targets', async ({ page }) => {
     test.skip(!PHONES.includes(project()), 'pixel7 and pixel7-landscape');

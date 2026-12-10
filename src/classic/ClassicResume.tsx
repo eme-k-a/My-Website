@@ -58,6 +58,13 @@ function Experience({ c }: { c: Content }) {
             {w.org}, {formatLocation(w.location)}
           </p>
           <Bullets bullets={w.bullets} />
+          {(w.id === 'mysa' || w.id === 'wailo' || w.id === 'cfia') && (
+            <p>
+              <a href={`/exhibit/${w.id}/?mode=classic#story-static-title-views`}>
+                Inspect {w.exhibit.title}
+              </a>
+            </p>
+          )}
         </article>
       ))}
     </section>
@@ -82,6 +89,13 @@ function Projects({ c }: { c: Content }) {
           {p.role && <p className="cv-entry-org">{p.role}</p>}
           <p className="cv-stack">{p.stack.join(', ')}</p>
           <Bullets bullets={p.bullets} />
+          {p.id === 'finance-tracker' && (
+            <p>
+              <a href="/exhibit/finance-tracker/?mode=classic#story-static-title-views">
+                Inspect The Balance
+              </a>
+            </p>
+          )}
         </article>
       ))}
     </section>
@@ -105,6 +119,25 @@ function Volunteer({ c }: { c: Content }) {
             {v.org}, {formatLocation(v.location)}
           </p>
           <Bullets bullets={v.bullets} />
+          {v.id === 'nsbe-mun' && (
+            <p>
+              <a href="/exhibit/nsbe-mun/?mode=classic#story-static-title-views">
+                Inspect The Chapter Address
+              </a>
+            </p>
+          )}
+          {v.id === 'sdsj' && (
+            <p>
+              <a href="/exhibit/sdsj/?mode=classic#story-static-title-views">
+                Inspect the Round Table
+              </a>
+            </p>
+          )}
+          {v.exhibit.links.map((link) => (
+            <p key={link.href}>
+              <a href={link.href}>{link.label}</a>
+            </p>
+          ))}
         </article>
       ))}
     </section>
@@ -128,6 +161,13 @@ function Education({ c, now }: { c: Content; now: Date }) {
             <p className="cv-entry-org">
               {e.degree}, {formatLocation(e.location)}
             </p>
+            {e.id === 'mun' && (
+              <p>
+                <a href="/exhibit/mun/?mode=classic#story-static-title-views">
+                  Inspect Work in Progress
+                </a>
+              </p>
+            )}
           </article>
         );
       })}
@@ -166,6 +206,11 @@ function Certifications({ c }: { c: Content }) {
           return <li key={item.name}>{item.url ? <a href={item.url}>{text}</a> : text}</li>;
         })}
       </ul>
+      <p>
+        <a href="/exhibit/certifications/?mode=classic#story-static-title-views">
+          Inspect the Medal Cabinet
+        </a>
+      </p>
     </section>
   );
 }

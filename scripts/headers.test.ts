@@ -8,8 +8,11 @@ import {
   bootScriptHash,
   contentSecurityPolicy,
   findHeaderConflicts,
+  GLB_TYPE,
+  glbPaths,
   headerRules,
   IMMUTABLE,
+  MODELS_CACHE,
   parseHeaders,
   pathsOverlap,
   patternToRegExp,
@@ -125,6 +128,7 @@ describe('headerRules', () => {
       '/resume/*',
       '/resume.pdf',
       '/404.html',
+      '/models/*',
     ]);
     expect(rules[0]!.headers.map(([n]) => n)).toEqual([
       'Content-Security-Policy',
@@ -158,6 +162,24 @@ describe('headerRules', () => {
   it('never sets one header name in two rules whose paths overlap', () => {
     expect(findHeaderConflicts(headerRules(BOOT_HASH))).toEqual([]);
     expect(findHeaderConflicts(headerRules(null))).toEqual([]);
+    expect(findHeaderConflicts(headerRules(BOOT_HASH, ['/models/a/b.glb']))).toEqual([]);
+  });
+
+  it('caches /models/* for an hour, then revalidates in the background (v1.3 pipeline)', () => {
+    expect(valueOf(headerRules(BOOT_HASH), '/models/*', 'Cache-Control')).toBe(MODELS_CACHE);
+    expect(MODELS_CACHE).toBe('public, max-age=3600, stale-while-revalidate=86400');
+    expect(MODELS_CACHE).not.toContain('immutable');
+  });
+
+  it('serves each built .glb as model/gltf-binary by its exact path, CSP unchanged', () => {
+    const plain = headerRules(BOOT_HASH);
+    const rules = headerRules(BOOT_HASH, ['/models/klarup/klarup-foot.glb', '/models/x/y.glb']);
+    expect(rules.slice(0, plain.length)).toEqual(plain);
+    expect(rules.slice(plain.length)).toEqual([
+      { path: '/models/klarup/klarup-foot.glb', headers: [['Content-Type', GLB_TYPE]] },
+      { path: '/models/x/y.glb', headers: [['Content-Type', GLB_TYPE]] },
+    ]);
+    expect(GLB_TYPE).toBe('model/gltf-binary');
   });
 });
 
@@ -226,6 +248,17 @@ describe('writeHeaders', () => {
     expect(text).toContain(`script-src 'self' 'sha256-${BOOT_HASH}'`);
     expect(text.match(/immutable/g)).toHaveLength(1);
     expect(parseHeaders(text)).toEqual(headerRules(BOOT_HASH));
+  });
+
+  it('adds a Content-Type rule for every .glb under dist', async () => {
+    await writeFile(join(dist, 'index.html'), page(`<script>${BOOT}</script>${MODULE}`));
+    await mkdir(join(dist, 'models', 'klarup'), { recursive: true });
+    await writeFile(join(dist, 'models', 'klarup', 'klarup-foot.glb'), 'glTF');
+    await writeFile(join(dist, 'models', 'klarup', 'klarup-foot-ao-512.webp'), 'RIFF');
+    expect(await glbPaths(dist)).toEqual(['/models/klarup/klarup-foot.glb']);
+    const text = await readFile(await writeHeaders(dist), 'utf8');
+    expect(parseHeaders(text)).toEqual(headerRules(BOOT_HASH, ['/models/klarup/klarup-foot.glb']));
+    expect(text).toContain('/models/klarup/klarup-foot.glb\n  Content-Type: model/gltf-binary\n');
   });
 
   it('fails the build when a page breaks the inline-script rules', async () => {

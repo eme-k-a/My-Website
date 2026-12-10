@@ -4,6 +4,7 @@ import { CHECK_IN_SECONDS, checkInAt } from './check-in.js';
 import type { Mesh } from 'three';
 import {
   MergeStatic,
+  useBlenderPart,
   useExhibitClock,
   useMaterial,
   useMaterialInstance,
@@ -15,6 +16,9 @@ const sessions = Array.from({ length: 13 }, (_, i) => i);
 export default function SessionDisc({ runtime }: ExhibitProps) {
   const glass = useMaterialInstance('frostedGlass');
   const graphite = useMaterial('ceramicGraphite');
+  // v1.3 Blender test: the foot is a sculpted plinth with a cradle (assets-src/blender/klarup-foot.py).
+  const foot = useBlenderPart('klarup', 'klarup-foot', runtime.tier);
+  const footGraphite = useMaterialInstance('ceramicGraphite');
   const violet = useMaterialInstance('accentGlow');
   const mint = useMaterialInstance('accentGlow');
   const bridge = useMaterialInstance('accentGlow');
@@ -41,7 +45,8 @@ export default function SessionDisc({ runtime }: ExhibitProps) {
     glass.setValues({ color: '#526d7c', opacity: 0.53 });
     violet.setValues({ color: '#bea5ff', emissive: '#9968ff', emissiveIntensity: 0.8 });
     mint.setValues({ color: '#75f5ce', emissive: '#45d4b2', emissiveIntensity: 0.8 });
-  }, [glass, violet, mint, bridge, gap, dim, signal]);
+    footGraphite.setValues({ aoMap: foot.aoMap, aoMapIntensity: 1 });
+  }, [glass, violet, mint, bridge, gap, dim, signal, footGraphite, foot.aoMap]);
   useFrame(() => {
     if (!pulse.current) return;
     const seconds =
@@ -57,11 +62,7 @@ export default function SessionDisc({ runtime }: ExhibitProps) {
   });
   return (
     <group name="session-disc" rotation-y={-0.18}>
-      <MergeStatic>
-        <mesh material={graphite} position-y={0.048}>
-          <boxGeometry args={[0.27, 0.046, 0.16]} />
-        </mesh>
-      </MergeStatic>
+      <mesh name="klarup-foot" geometry={foot.geometry} material={footGraphite} />
       <group position-y={0.309}>
         <MergeStatic>
           <mesh material={glass} rotation-x={Math.PI / 2}>

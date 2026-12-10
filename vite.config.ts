@@ -96,6 +96,20 @@ export default defineConfig({
         main: 'index.html',
         classic: 'src/classic/classic.css',
       },
+      output: {
+        // v1.3 pipeline: with three's GLTFLoader loaded lazily (src/museum/exhibits/_kit/gltf.ts),
+        // Rolldown would split three into a core chunk the loader shares and a rest chunk, plus a
+        // separate BufferGeometryUtils chunk: about 4 KB more gzip for the 3D engine than one
+        // chunk. This group keeps them together, so the loader chunk holds the loader alone.
+        codeSplitting: {
+          groups: [
+            {
+              name: 'three',
+              test: /node_modules[\\/]three[\\/](build|examples[\\/]jsm[\\/]utils[\\/]BufferGeometryUtils)/,
+            },
+          ],
+        },
+      },
     },
   },
 });

@@ -4,6 +4,9 @@
 // so the exhibit adds a single texture: 1024 px on the high tier, 512 px otherwise. The caller
 // picks a shared library material for each part by name and adds the AO returned here.
 // Plain glTF only: Draco, meshopt and KTX2 need WebAssembly, which the self-only CSP blocks.
+// The .glb loads through ./gltf (the lazy, cached loader, kept out of the 3D engine chunk), and
+// every part's geometry is read through sceneGeometry, so a quantized model (its scale and offset
+// on the node, scripts/experiments/optimize-models.sh) draws exactly like the Blender export.
 import { useLoader } from '@react-three/fiber';
 import { useEffect, useMemo } from 'react';
 import {
@@ -14,13 +17,13 @@ import {
   type Object3D,
   type Texture,
 } from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { sceneGeometry, useGltf } from './gltf';
 import type { QualityTier } from './types';
 
 export interface BlenderScene {
   /** Every node of the .glb by its Blender object name. */
   nodes: Readonly<Record<string, Object3D>>;
-  /** The geometry of every mesh node by node name, in that node's own frame. */
+  /** The geometry of every mesh node by node name, in the glTF scene's frame (node transforms baked). */
   geometry: Readonly<Record<string, BufferGeometry>>;
   /** The shared AO atlas for the tier, configured for glTF UVs and the atlas UV set. */
   aoMap: Texture;
@@ -38,18 +41,19 @@ export function collectNodes(root: Object3D): Pick<BlenderScene, 'nodes' | 'geom
   root.traverse((object) => {
     if (!object.name || object.name in nodes) return;
     nodes[object.name] = object;
-    if (object instanceof Mesh) geometry[object.name] = object.geometry as BufferGeometry;
+    if (object instanceof Mesh) geometry[object.name] = sceneGeometry(object);
   });
   return { nodes, geometry };
 }
 
 /** Parses a .glb already in memory (Node tests and tools; no textures are read). */
-export function parseBlenderScene(
+export async function parseBlenderScene(
   glb: ArrayBuffer,
 ): Promise<Pick<BlenderScene, 'nodes' | 'geometry'>> {
-  return new Promise((resolve, reject) => {
-    new GLTFLoader().parse(glb, '', (gltf) => resolve(collectNodes(gltf.scene)), reject);
-  });
+  // A dynamic import, like ./gltf, so the loader never joins the 3D engine chunk.
+  const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
+  const gltf = await new GLTFLoader().parseAsync(glb, '');
+  return collectNodes(gltf.scene);
 }
 
 /**
@@ -63,7 +67,7 @@ export function aoChannel(geometry: Readonly<Record<string, BufferGeometry>>): 0
 
 /** `/models/<folder>/<name>.glb`, its named nodes and geometry, and its AO atlas for the tier. */
 export function useBlenderScene(folder: string, name: string, tier: QualityTier): BlenderScene {
-  const gltf = useLoader(GLTFLoader, `/models/${folder}/${name}.glb`);
+  const gltf = useGltf(`/models/${folder}/${name}.glb`);
   const loaded = useLoader(TextureLoader, `/models/${folder}/${name}-ao-${aoSize(tier)}.webp`);
   const parts = useMemo(() => {
     const found = collectNodes(gltf.scene);

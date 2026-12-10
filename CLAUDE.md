@@ -28,7 +28,7 @@ Personal website of Chukwuemeka (Emeka) Nduka-Nwagbo: a 3D modern-gallery aisle 
 - Fonts: @fontsource/instrument-serif and @fontsource/ibm-plex-sans 5.3.0, self-hosted (woff2 for the DOM, woff for troika).
 - leva and r3f-perf only in the lazy `?debug` chunk. netlify-cli 27.12.1 only via `npx` in CI, always with `--no-build`.
 - Not used: postprocessing, GLB or meshopt pipelines, detect-gpu, audio, analytics, hash routes, drei ScrollControls.
-- `v1.3` experiment only: Blender models as plain `.glb` (no Draco, meshopt or KTX2 at runtime) through `_kit/gltf.ts`, optimized offline with the pinned dev dependency `@gltf-transform/cli` 4.5.1 (`npm run models:optimize`). See `docs/experiments/`.
+- Since v1.3.0: Blender models as plain `.glb` (no Draco, meshopt or KTX2 at runtime) through `_kit/gltf.ts`, scripted in `assets-src/blender/` (headless `bpy` 5.3.1) and optimized offline with the pinned dev dependency `@gltf-transform/cli` 4.5.1 (`npm run models:optimize`). See `docs/experiments/v1.3-results.md`.
 
 ## Commands
 
@@ -97,4 +97,4 @@ Review fixes use `fix(F-###): ...` with `WP: F-###`. Screenshot rebaselines are 
 
 ## Updating content
 
-Follow `docs/CONTENT_UPDATE.md` (WP-35) and ARCHITECTURE §15.3. In short: edit `src/content/resume.ts` (and `src/content/ids.ts` for a new id), run `npm test`, then `npm run build` (the one-page PDF gate never drops bullets for you; set `print: false` on the named candidates), commit the regenerated `resume/resume.tex`, run `npm run og`. Dated reminders: Jan 2027 Verafin moves to past tense (the build fails until it does); May 2027 the degree is no longer "expected"; the @mun.ca address may lapse after graduation.
+Follow `docs/CONTENT_UPDATE.md` (WP-35) and ARCHITECTURE §15.3. In short: edit `src/content/resume.ts` (and `src/content/ids.ts` for a new id), run `npm test`, then `npm run build` (the one-page PDF gate never drops bullets for you; set `print: false` on the named candidates), commit the regenerated `resume/resume.tex`, run `npm run og`. Dated reminders: Verafin moved to past tense with v1.3.0 (2026-12-10), so the January 2027 build check passes; May 2027 the degree is no longer "expected"; the @mun.ca address may lapse after graduation.

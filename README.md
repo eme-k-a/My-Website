@@ -82,6 +82,18 @@ GitHub Actions deploys to Netlify. Netlify never builds anything: Git builds sta
 
 ## Release notes
 
+### v1.3.0 (prepared 2026-12-10)
+
+Everything built on the `v1.1`, `v1.2` and `v1.3` lines since v1.0, plus the portrait already live from v1.0's line.
+
+- **New exhibit:** NSBE MUN joins the Volunteer & Leadership wing and the resume; its address tile docks and lights the chapter homepage.
+- **Inspect any artifact:** rotate and zoom every sculpture from any angle (the Round Table, the credential medals, Finance Tracker, Mysa, Wailo, CFIA, Memorial), with script-free inspection views for visitors without JavaScript, and a reading of each artifact beside its case.
+- **New KlarUp and Verafin objects:** the KlarUp session disc and the Verafin report tile, with their stories linked to the interactive artifacts.
+- **Walking the gallery:** drag to look around while the rail rests, walk forward through each wing and back to the aisle, navigate by exhibit and wing on phones, phone scrolling kept separate from artifact rotation, and more room for the front desk on short phones.
+- **Lighting:** a lighting pass at the Projects entrance, the display cases and the front desk, and the portrait framed above the desk.
+- **Blender (v1.3):** CFIA rebuilt entirely in Blender and KlarUp's foot sculpted in Blender, both scripted in `assets-src/blender/`, loaded lazily as plain glTF and optimized offline (`npm run models:optimize`). Every budget still passes; see `docs/experiments/v1.3-results.md`.
+- **Nasdaq Verafin in past tense:** the co-op ends in December 2026, so its bullets and story now read in past tense, and builds keep passing from January 2027.
+
 ### v1.0.0 (prepared 2026-11-15)
 
 The first public version of Commit History, the 3D gallery of Emeka's work, newest first.

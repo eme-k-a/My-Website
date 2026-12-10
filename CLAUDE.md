@@ -28,6 +28,7 @@ Personal website of Chukwuemeka (Emeka) Nduka-Nwagbo: a 3D modern-gallery aisle 
 - Fonts: @fontsource/instrument-serif and @fontsource/ibm-plex-sans 5.3.0, self-hosted (woff2 for the DOM, woff for troika).
 - leva and r3f-perf only in the lazy `?debug` chunk. netlify-cli 27.12.1 only via `npx` in CI, always with `--no-build`.
 - Not used: postprocessing, GLB or meshopt pipelines, detect-gpu, audio, analytics, hash routes, drei ScrollControls.
+- `v1.3` experiment only: Blender models as plain `.glb` (no Draco, meshopt or KTX2 at runtime) through `_kit/gltf.ts`, optimized offline with the pinned dev dependency `@gltf-transform/cli` 4.5.1 (`npm run models:optimize`). See `docs/experiments/`.
 
 ## Commands
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# v1.3 pipeline: optimizes every public/models/**/*.glb in place, offline, with a pinned glTF
-# Transform CLI run through npx (not a package.json dependency). Run it after a Blender script
-# (assets-src/blender/*.py) exports a model, then commit the result.
+# v1.3 pipeline: optimizes every public/models/**/*.glb in place, offline, with the glTF Transform
+# CLI pinned in package.json devDependencies (@gltf-transform/cli 4.5.1, installed by npm ci; Emeka
+# approved the dependency on 2026-12-10). Run it after a Blender script (assets-src/blender/*.py)
+# exports a model, then commit the result: npm run models:optimize
 #
 # Steps, all readable by three's GLTFLoader with no extra decoder:
 #   dedup     merge identical accessors and meshes
@@ -23,7 +24,12 @@
 #   prints the size change.
 set -euo pipefail
 
-GLTF_TRANSFORM_CLI='@gltf-transform/cli@4.5.1'
+# The locally installed binary only: never a download at run time.
+GLTF_TRANSFORM="$(dirname "$0")/../../node_modules/.bin/gltf-transform"
+if [ ! -x "$GLTF_TRANSFORM" ]; then
+  echo "optimize-models: run npm ci first (@gltf-transform/cli is a dev dependency)" >&2
+  exit 1
+fi
 POSITION_BITS=14
 NORMAL_BITS=8
 TEXCOORD_BITS=12
@@ -55,8 +61,8 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
 gt() {
-  # The CLI prints npm notices and progress on stderr; keep them out unless a step fails.
-  if ! npx --yes "$GLTF_TRANSFORM_CLI" "$@" >"$work/log" 2>&1; then
+  # The CLI prints progress on stderr; keep it out unless a step fails.
+  if ! "$GLTF_TRANSFORM" "$@" >"$work/log" 2>&1; then
     cat "$work/log" >&2
     echo "optimize-models: gltf-transform $1 failed" >&2
     exit 1

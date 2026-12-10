@@ -26,6 +26,7 @@
     "new:exhibit": "tsx scripts/new-exhibit.ts",
     "og": "tsx scripts/gen-og.ts",
     "media": "tsx scripts/build-media.ts",
+    "models:optimize": "bash scripts/experiments/optimize-models.sh",
     "check:copy": "tsx scripts/check-copy.ts",
     "check:budgets": "tsx scripts/check-budgets.ts",
     "check:glyphs": "tsx scripts/check-glyphs.ts",
@@ -49,6 +50,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
     "@eslint/js": "10.0.1",
+    "@gltf-transform/cli": "4.5.1",
     "@lhci/cli": "0.15.1",
     "@playwright/test": "1.56.1",
     "@types/node": "22.20.5",

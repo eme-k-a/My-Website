@@ -18,5 +18,5 @@ export { useMaterial, useMaterialInstance } from '../../materials';
 export type { ExhibitMaterialName, MaterialLibrary } from '../../materials';
 export { DisplayFace } from './DisplayFace';
 export { useBlenderPart, type BlenderPart } from './blenderPart';
-export { useGltf, preloadGltf, type GLTF } from './gltf';
+export { useGltf, preloadGltf, sceneGeometry, type GLTF } from './gltf';
 export { tileDepth, useChapterAddress } from '../../../overlay/chapterAddress';

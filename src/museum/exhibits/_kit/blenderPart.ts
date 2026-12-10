@@ -8,7 +8,7 @@
 import { useLoader } from '@react-three/fiber';
 import { useEffect, useMemo } from 'react';
 import { Mesh, NoColorSpace, TextureLoader, type BufferGeometry, type Texture } from 'three';
-import { useGltf } from './gltf';
+import { sceneGeometry, useGltf } from './gltf';
 import type { QualityTier } from './types';
 
 export interface BlenderPart {
@@ -22,12 +22,13 @@ export function useBlenderPart(folder: string, name: string, tier: QualityTier):
   const size = tier === 'high' ? 1024 : 512;
   const loaded = useLoader(TextureLoader, `/models/${folder}/${name}-ao-${size}.webp`);
   const geometry = useMemo(() => {
-    let found: BufferGeometry | null = null;
+    let found: Mesh | null = null;
     gltf.scene.traverse((object) => {
-      if (!found && object instanceof Mesh) found = object.geometry as BufferGeometry;
+      if (!found && object instanceof Mesh) found = object;
     });
     if (!found) throw new Error(`${name}.glb has no mesh`);
-    return found;
+    // Quantized files keep their scale on the node; the part is drawn without it.
+    return sceneGeometry(found);
   }, [gltf, name]);
   // A configured copy (the loader's cached texture stays untouched); it shares the image source,
   // so the GPU upload is not duplicated. glTF UVs put the image origin at the top left, so the

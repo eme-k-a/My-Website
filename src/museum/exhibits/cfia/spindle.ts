@@ -1,7 +1,7 @@
 // The Ticket Spindle's measurements and its one motion (EXPERIENCE §4.4), kept apart from the
 // component so Node unit tests check them without WebGL. Local frame (EXPERIENCE §4): origin =
 // plinth top center, +Y up, +Z toward the stop camera, +X the viewer's right. Meters, seconds.
-import { Euler, Matrix4, Quaternion, Vector3, type InstancedMesh } from 'three';
+import { Euler, Matrix4, Quaternion, Sphere, Vector3, type InstancedMesh } from 'three';
 import type { ExhibitMaterialName } from '../_kit';
 import { rng } from '../_kit/noise';
 
@@ -75,6 +75,20 @@ export const MOTION = {
 export const HIDDEN_Y = BOX_TOP - TICKET.size[1] - STAMP.size[1] - 0.001;
 
 export const TICKET_SEED = 0xcf1a04;
+
+/**
+ * A fixed sphere around everything the tickets and stamps can reach through the motion (from
+ * HIDDEN_Y up to the falling ticket's start). Set as both instanced meshes' bounding sphere, it
+ * lets three frustum-cull them at other stops; without one their bounds would follow only the
+ * pose at the first cull.
+ */
+export function motionEnvelope(): Sphere {
+  const reach = Math.hypot(TICKET.size[0] / 2, TICKET.size[2] / 2) + Math.SQRT2 * TICKET.maxOffset;
+  const bottom = HIDDEN_Y;
+  const top = MOTION.fromY + TICKET.size[1] + STAMP.size[1];
+  const middle = (bottom + top) / 2;
+  return new Sphere(new Vector3(0, middle, 0), Math.hypot(reach, top - middle));
+}
 
 const DEG = Math.PI / 180;
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);

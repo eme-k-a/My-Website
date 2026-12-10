@@ -9,7 +9,7 @@ import { useFrame } from '@react-three/fiber';
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { DynamicDrawUsage, type InstancedMesh } from 'three';
 import { useBlenderScene, useExhibitClock, useMaterialInstance, type ExhibitProps } from '../_kit';
-import { createSpindleDriver, PART_MATERIALS, TICKET_COUNT } from './spindle';
+import { createSpindleDriver, motionEnvelope, PART_MATERIALS, TICKET_COUNT } from './spindle';
 
 export default function TicketSpindle({ runtime }: ExhibitProps) {
   const model = useBlenderScene('cfia', 'cfia', runtime.tier);
@@ -40,6 +40,9 @@ export default function TicketSpindle({ runtime }: ExhibitProps) {
     if (!t || !s) return;
     t.instanceMatrix.setUsage(DynamicDrawUsage);
     s.instanceMatrix.setUsage(DynamicDrawUsage);
+    // Culled as one envelope at other stops (the Blender tickets are 6,300 triangles in all).
+    t.boundingSphere = motionEnvelope();
+    s.boundingSphere = motionEnvelope();
     driver.apply(t, s, clock.current, reducedMotion);
   }, [driver, clock, reducedMotion]);
 
@@ -58,13 +61,11 @@ export default function TicketSpindle({ runtime }: ExhibitProps) {
         ref={tickets}
         name="tickets"
         args={[model.geometry.ticket, paper, TICKET_COUNT]}
-        frustumCulled={false}
       />
       <instancedMesh
         ref={stamps}
         name="stamps"
         args={[model.geometry.stamp, graphite, TICKET_COUNT]}
-        frustumCulled={false}
       />
     </group>
   );

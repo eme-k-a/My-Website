@@ -3,6 +3,10 @@ import { goToStop, museumUrl, waitForMuseum } from './helpers';
 
 test('the Round Table rotates, zooms, resets and returns to its opener', async ({ page }) => {
   test.skip(!['desktop', 'pixel7'].includes(test.info().project.name));
+  // A long walk plus inspector steps: 32 to 48 s when it passes in CI, so the 60 s default timed
+  // out whenever a runner was slow (v1.3 pipeline runs and PR 50 run 48663304764). 120 s, like
+  // the other long walks (greybox.spec.ts).
+  test.setTimeout(120_000);
   await page.goto(museumUrl('/'));
   await waitForMuseum(page);
   await goToStop(page, 'sdsj');

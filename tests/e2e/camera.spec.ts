@@ -392,6 +392,9 @@ test.describe('camera feel: the phone desk (F-020)', () => {
 
 test('dragging a settled exhibit turns the POV until scrolling resumes', async ({ page }) => {
   only('desktop');
+  // 32 to 39 s in CI when it passes; it timed out at the 60 s default on a slow runner during the
+  // v1.3 pipeline work. 120 s, like the other long walks (greybox.spec.ts).
+  test.setTimeout(120_000);
   await openGallery(page);
   await goToStop(page, 'verafin');
   const before = (await stats(page)).camera;

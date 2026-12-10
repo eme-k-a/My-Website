@@ -54,24 +54,25 @@ export const resume = {
       // Hybrid, confirmed by Emeka at G0 (2026-10-15).
       location: { city: "St. John's", region: 'NL', mode: 'hybrid' },
       dates: { start: '2026-09', end: '2026-12' },
-      // From the first build after 2026-12, check-content fails until this is 'past' (§8).
-      tense: 'present',
+      // Moved to past tense at Emeka's request on 2026-12-10, with the v1.3 release (§8): the
+      // co-op ends in December 2026, and present tense would fail every build from January 2027.
+      tense: 'past',
       // The three safe bullets: approved by Emeka at G0 (2026-10-15), cleared by his manager.
       bullets: [
         {
-          text: 'Develop data platform features supporting fraud detection and anti-money laundering software.',
+          text: 'Developed data platform features supporting fraud detection and anti-money laundering software.',
           print: true,
           priority: 1,
           draft: false,
         },
         {
-          text: 'Build data reporting features that turn platform data into accurate, readable reports for end users.',
+          text: 'Built data reporting features that turn platform data into accurate, readable reports for end users.',
           print: true,
           priority: 2,
           draft: false,
         },
         {
-          text: 'Develop data reporting plugins that extend reporting capabilities with modular, reusable components.',
+          text: 'Developed data reporting plugins that extend reporting capabilities with modular, reusable components.',
           print: true,
           priority: 2,
           draft: false,
@@ -84,11 +85,11 @@ export const resume = {
         story: [
           {
             type: 'p',
-            text: 'This is where my story stands today. Since September 2026, I have been a Software Development Co-op Student at Nasdaq Verafin, working on software that supports fraud detection and anti-money laundering. My work sits on the data side of the product: data platform features, data reporting features that turn platform data into accurate, readable reports, and reporting plugins built from modular, reusable components.',
+            text: 'From September to December 2026, I was a Software Development Co-op Student at Nasdaq Verafin, working on software that supports fraud detection and anti-money laundering. My work sat on the data side of the product: data platform features, data reporting features that turn platform data into accurate, readable reports, and reporting plugins built from modular, reusable components.',
           },
           {
             type: 'p',
-            text: 'In a domain like this, data has to be accurate and clear before it can be useful, and that is the standard I hold my work to. This exhibit is still being installed, so check back after December.',
+            text: 'In a domain like this, data has to be accurate and clear before it can be useful, and that is the standard I hold my work to.',
           },
         ],
         placardSentence: 2,

@@ -29,15 +29,19 @@ test.describe('smoke', { tag: '@smoke' }, () => {
     const response = await request.get(path, { headers: { 'Accept-Encoding': 'gzip, br' } });
     expect(response.status()).toBe(200);
     const headers = response.headers();
-    expect(headers['content-type']).toBe('model/gltf-binary');
-    expect(headers['cache-control']).toBe('public, max-age=3600, stale-while-revalidate=86400');
     const body = await response.body();
-    expect(body.subarray(0, 4).toString('latin1')).toBe('glTF');
     console.log(
       `smoke: ${path} content-type=${headers['content-type']} ` +
         `content-encoding=${headers['content-encoding'] ?? 'none'} ` +
-        `content-length=${headers['content-length'] ?? 'chunked'} body=${body.length}`,
+        `content-length=${headers['content-length'] ?? 'chunked'} body=${body.length} ` +
+        `cache-control=${headers['cache-control']}`,
     );
+    expect(headers['content-type']).toBe('model/gltf-binary');
+    // Netlify drops the spaces between Cache-Control directives.
+    expect(headers['cache-control']?.replace(/\s+/g, '')).toBe(
+      'public,max-age=3600,stale-while-revalidate=86400',
+    );
+    expect(body.subarray(0, 4).toString('latin1')).toBe('glTF');
   });
 
   test('the CSP header is present on /', async ({ request }) => {

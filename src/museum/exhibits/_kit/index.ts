@@ -18,4 +18,5 @@ export { useMaterial, useMaterialInstance } from '../../materials';
 export type { ExhibitMaterialName, MaterialLibrary } from '../../materials';
 export { DisplayFace } from './DisplayFace';
 export { useBlenderPart, type BlenderPart } from './blenderPart';
+export { useBlenderScene, type BlenderScene } from './blenderScene';
 export { tileDepth, useChapterAddress } from '../../../overlay/chapterAddress';

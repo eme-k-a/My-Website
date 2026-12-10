@@ -2,12 +2,26 @@
 // component so Node unit tests check them without WebGL. Local frame (EXPERIENCE §4): origin =
 // plinth top center, +Y up, +Z toward the stop camera, +X the viewer's right. Meters, seconds.
 import { Euler, Matrix4, Quaternion, Vector3, type InstancedMesh } from 'three';
+import type { ExhibitMaterialName } from '../_kit';
 import { rng } from '../_kit/noise';
 
 export type Vec3 = [number, number, number];
 
 /**
- * Walnut box: RoundedBox 0.34 x 0.26 x 0.26 centered at (0, 0.155, 0); bottom on the slot floor.
+ * v1.3: the parts are modelled in assets-src/blender/cfia.py (public/models/cfia/cfia.glb, one
+ * named node each). Each part is drawn with this shared library material plus the baked AO.
+ */
+export const PART_MATERIALS = {
+  box: 'walnut',
+  spindle: 'brass',
+  ticket: 'paper',
+  stamp: 'ceramicGraphite',
+} as const satisfies Record<string, ExhibitMaterialName>;
+export type PartName = keyof typeof PART_MATERIALS;
+
+/**
+ * Walnut box envelope: 0.34 x 0.26 x 0.26 centered at (0, 0.155, 0); bottom on the slot floor.
+ * The Blender box keeps this envelope and a flat top at BOX_TOP (v1.2 drew a RoundedBox).
  * Tall enough to lift the stack into the middle of the case, where it reads in the thumbnail
  * (F-045).
  */

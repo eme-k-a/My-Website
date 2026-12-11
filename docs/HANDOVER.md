@@ -284,3 +284,5 @@ M6 is complete: `v1.0.0` is tagged on `main` at `34b80d2` and live at https://em
 | WP-35 | Content runbook and `new:exhibit` scaffold | session_019vLPzoCf2uxWJ29C8VjXoR | `claude/m7-wp-35` |
 | WP-36 | Weekly scheduled rebuild, link checker, maintenance checklist | session_019vLPzmrV4gCW3fTkHdGZup | `claude/m7-wp-36` |
 
+**Paused and restarted:** Emeka paused M7 on 2026-11-16 and 2026-11-18 (the first builders had pushed only partial work, `claude/m7-wp-35` and `claude/m7-wp-36`). Meanwhile the `v1.1`, `v1.2` and `v1.3` lines were built and v1.3.0 shipped on 2026-12-10 (RULINGS "v1.3.0 released"). On Emeka's "restart M7 once v1.3 is live", the integration branch took v1.3.0 and three fresh builders start from it (RULINGS "M7 restart"); their sessions are listed below once created.
+

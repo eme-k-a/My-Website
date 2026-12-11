@@ -8,7 +8,10 @@
 #   stale, §3.6, and names the entry), npm run test:pdf, the @smoke specs against the local dist,
 #   then netlify-cli 27.12.1 deploy --prod --no-build of that same dist. The deploy is skipped when
 #   main moved during the run: the push's own ci run tests and deploys the newer commit, and this
-#   run must not put an older build back.
+#   run must not put an older build back. Since v1.3.0 the build also copies the committed Blender
+#   models (public/models/*.glb, already optimized offline), so no Blender or gltf-transform step
+#   runs here; postbuild writes their /models/ header rules, and the @smoke specs check that a
+#   .glb is served as model/gltf-binary with the models cache rule, locally and in production.
 # - production-checks: the @smoke specs at SITE_URL (F-062 and F-063 apply: with BASE_URL set the
 #   guards leave out exactly Netlify's free-plan badge script), the production /resume.pdf is one
 #   page, and the external links of the deployed dist answer (check-links.ts; LinkedIn's 999 is a
@@ -291,7 +294,7 @@ jobs:
             line 'External links (`scripts/check-links.ts`)' "$LINKS"
             printf '\n'
             if [ "$BUILD" = 'failure' ]; then
-              printf 'The release build failed. When the log of "Release build" shows a check-content line such as `verafin: tense is '"'"'present'"'"' but the role ended ...`, a role has ended: R1 follows docs/CONTENT_UPDATE.md (past tense, `tense: '"'"'past'"'"'`), and production keeps the last good build until then. Nothing was deployed.\n\n'
+              printf 'The release build failed. When the log of "Release build" shows a check-content line such as `<id>: tense is '"'"'present'"'"' but the role ended <YYYY-MM>`, that role has ended: R1 follows docs/CONTENT_UPDATE.md (past tense, `tense: '"'"'past'"'"'`), and production keeps the last good build until then. Nothing was deployed.\n\n'
             fi
             if [ "$LINKS" = 'failure' ]; then
               printf 'A link check failed: the step log and the job summary name each URL and the pages that carry it. A single timeout can be the other site; dispatch the workflow again before changing content.\n\n'

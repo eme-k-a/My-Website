@@ -294,3 +294,5 @@ M6 is complete: `v1.0.0` is tagged on `main` at `34b80d2` and live at https://em
 
 The first M7 sessions (`session_019vLPznsgH9Tsaujv6HnFCX`, `session_019vLPzoCf2uxWJ29C8VjXoR`, `session_019vLPzmrV4gCW3fTkHdGZup`) are archived; `claude/m7-wp-35` and `claude/m7-wp-36` stay as reference for the new WP-35 and WP-36 builders. R0 checks in every 90 minutes, merges each finished branch onto the integration branch after `npm run verify` and CI, and archives the session. The M7 PR to `main` waits for Emeka's go.
 
+All three were merged on 2026-12-11 (WP-36 `eeba6f0`, WP-35 `b01a768`, WP-34 `ab8227f`) and their sessions archived; see RULINGS "M7 restart merges". WP-35's A2 was accepted by ruling, with the test decoupling moved to FUTURE_IMPROVEMENTS. Left: the PR to `main` on Emeka's go, then one `scheduled.yml` dispatch on `main` (WP-36 A4).
+

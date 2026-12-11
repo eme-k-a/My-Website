@@ -42,10 +42,10 @@ Each item names when it is due, whether automation catches it, and the runbook s
 
 | When | Change | Caught automatically? |
 |---|---|---|
-| **January 2027** | **Verafin ends (Dec 2026): move it to past tense.** Rewrite the Verafin bullets and story in the past tense and set `tense: 'past'` (`CONTENT_UPDATE.md`). The story's "This is where my story stands today" and "Since September 2026, I have been" lines need Emeka's new wording. "On view now" and the JSON-LD `worksFor` drop on their own once the build date passes December. | Yes, loudly. From 2027-01-01 every build fails with `verafin: tense is 'present' but the role ended 2026-12`: the ci build on `main` and the Monday 2027-01-04 scheduled run, which opens the issue. Prepare the change in December so it can merge in the first days of January. |
+| **January 2027** | **Verafin ends (Dec 2026): past tense.** Done in v1.3.0 (2026-12-10): the Verafin bullets and story are past tense and the entry has `tense: 'past'`, so the January 2027 builds pass. "On view now" and the JSON-LD `worksFor` drop on their own once the build date passes December 2026; the first Monday run of 2027 (2027-01-04) deploys that. Nothing left to do. | Yes. The temporal check still guards every other entry: `src/content/temporal.test.ts` proves that a copy of the content with Verafin left in present tense fails at 2027-01-05, naming `verafin`. |
 | **May 2027** | **Degree completed.** "expected" on the degree disappears by itself from the May 2027 build. The hand-written copy does not: the MUN story ("where I expect to graduate in May 2027"), the MUN object text ("a year of study still ahead", "The degree is expected in May 2027"), and every "student" line (the intro and the site description) need Emeka's wording. Then run `RELEASE=1 npm run check:copy` and the build. | No. The build passes with the old copy, so this needs a person. |
 | **After graduation** | **The @mun.ca address may lapse.** `contact.email` is a `@mun.ca` address. When Emeka gives a new address, update `contact.email`, rebuild and regenerate `resume/resume.tex` (`CONTENT_UPDATE.md`). | No. `mailto:` links are not checked, and a lapsed mailbox looks the same from outside. |
-| **When a volunteer role ends** | **End date and past tense.** SDSJ is `end: 'present'` with `tense: 'present'`. When it ends, set `dates.end` to the real month and move it to past tense, as for Verafin. | No. An `end: 'present'` entry never looks stale; the temporal check fires only once a real end date has passed. |
+| **When a volunteer role ends** | **End date and past tense.** Two volunteer roles are open: NSBE MUN (`nsbe-mun`, since January 2026) and SDSJ (`sdsj`, since July 2024), both `end: 'present'` with `tense: 'present'`. When one ends, set `dates.end` to the real month and rewrite its bullets and story in the past tense with `tense: 'past'`, as v1.3.0 did for Verafin. If the NSBE MUN role ends, ask Emeka whether nsbe-mun.ca and the "continues to maintain it" lines still hold. | No. An `end: 'present'` entry never looks stale; the temporal check fires only once a real end date has passed. |
 | **Monthly** | **One review round**: `npm run review` (WP-34) into `review/runs/<date>/`, scored by R11, findings filed as PLAN §6 describes. Also one round after every content change (PLAN §6 item 6). | No. |
 | **Quarterly** | **Five real-GPU screenshots from Emeka's laptop**, compared with the approved stills (ART_DIRECTION §10), because ci only ever renders with SwiftShader. | No. |
 
@@ -59,8 +59,7 @@ Suggested reminders (dates are when to start, not deadlines):
 
 | Reminder | When |
 |---|---|
-| Verafin past tense: ask Emeka for the wording, prepare the change | Mid-December 2026 |
-| Verafin: confirm the January fix merged (the scheduled run fails until it does) | Monday 2027-01-04, after the 09:23 UTC run |
+| Confirm the first 2027 run deployed: Verafin no longer "On view now", no `worksFor` in the JSON-LD | Monday 2027-01-04, after the 09:23 UTC run |
 | Degree completed: copy pass with Emeka | Early May 2027 |
 | The @mun.ca address: ask Emeka whether it still works | June 2027, then quarterly until it is replaced |
 | Monthly review round | Monthly (a `cron_expression`) |

@@ -610,6 +610,8 @@ None of these block M0 or M1. Each default applies until he answers; answers upd
 
 WP-35 copies this into `docs/CONTENT_UPDATE.md`; WP-36's weekly `scheduled.yml` rebuild keeps derived values fresh. "Automatic" means a rebuild handles it with no content edit.
 
+> Status (WP-35, 2026-12-11): the live, maintained checklist is the "Dated checklist" in `docs/CONTENT_UPDATE.md` (and `docs/MAINTENANCE.md`, WP-36). The Jan 2027 Verafin row below is done: v1.3.0 moved Verafin to past tense on 2026-12-10. This table is kept as the original plan.
+
 | When | Change | Who |
 |---|---|---|
 | Every week | Durations, "ON VIEW NOW" and "ONGOING" pills, hero role line, "expected" on the degree: recomputed from the build date | Automatic (`scheduled.yml`) |

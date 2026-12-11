@@ -773,17 +773,33 @@
   {
     "id": "F-065",
     "severity": "P3",
-    "owner": "R8",
-    "stop": "certifications (inspector sheet)",
+    "title": "Quality (g) can miss the idle-motion frame on a slow runner",
+    "stop": "verafin (phone story sheet)",
     "viewport": "pixel7 (CI)",
     "path": "tests/e2e/quality.spec.ts:280",
-    "title": "Quality (g) can miss the idle-motion frame on a slow runner",
     "evidence": "PR 51's ci run 48717000371 (dd4cc81): pixel7 failed '(g) no frame renders while the phone sheet is open' at its first precondition (frames expected above 16, received 16) while the e2e step took 12.9 min; the push run 48686266308 on the same commit passed it. Reproduced locally under full CPU load: 1 of 12 repeats failed with the same symptom. One SwiftShader frame can take 2 to 3 s on a loaded runner (F-M2), and the test waited a fixed 1 s for a new frame; it also took the 'sheet open' count 300 ms after opening, before a frame booked earlier could land.",
     "expected": "The test proves that idle motion renders, that nothing renders while the sheet is open, and that frames come back, whatever the runner speed.",
     "check": "24 repeats under full CPU load with --workers=4 pass; CI stays green.",
     "status": "fixed",
     "resolution": "R0 for R8: poll for the first new frame (up to 15 s) and take the 'sheet open' count with framesAtRest, as the file's other frame tests do. The hardened spec passed 24 of 24 under the same load.",
     "round": 0,
-    "gate": "M7"
+    "gate": "M7",
+    "owner": "R8"
+  },
+  {
+    "id": "F-066",
+    "severity": "P3",
+    "title": "The keyboard walks of rail-input (f) had no headroom on a slow runner",
+    "stop": "all main stops (keyboard walk)",
+    "viewport": "desktop (CI)",
+    "path": "tests/e2e/rail-input.spec.ts:199",
+    "evidence": "PR 51's ci run 48724674852 (a5e2bcc): desktop-input timed out on '(f) ArrowDown visits every main stop in order' and '(f) PageDown ...' at the 300 s limit, inside waitForRest. The same run's (e) walk logged 'mean 16005 ms, max 19652 ms' per arrival, against 9.5 to 10.9 s in the push runs of dd4cc81 and a5e2bcc, where (f) passed in 2.9 to 3.5 min. The 18 arrivals of (f) alone need about 290 s at 16 s each.",
+    "expected": "The walks finish inside their limit on a runner 1.6 times slower than usual.",
+    "check": "(f) still passes locally under full CPU load (2.6 min each); CI stays green.",
+    "status": "fixed",
+    "resolution": "R0 for R8: the rail input describe block's limit goes from 300 s to 480 s, with the measured arrival times in its comment. No assertion changed. The e2e job limit (30 min) still covers the shard.",
+    "round": 0,
+    "gate": "M7",
+    "owner": "R8"
   }
 ]

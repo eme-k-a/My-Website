@@ -1,0 +1,320 @@
+{
+  "wp": "WP-35",
+  "role": "R1 Content & Resume Editor",
+  "status": "partial",
+  "branch": "claude/m7r-wp-35",
+  "base": "claude/intelligent-sagan-poq45q at ba5a561 (v1.3.0 plus the M7 restart ruling)",
+  "commits": [
+    "e319252 feat(content): new-exhibit scaffold",
+    "0e7c6ac docs(content): content update runbook and dated checklist",
+    "(this commit) chore(report): WP-35 report with the practice-run log"
+  ],
+  "changedFiles": [
+    "scripts/new-exhibit.ts",
+    "scripts/new-exhibit.test.ts",
+    "scripts/templates/exhibit/index.ts.tpl",
+    "scripts/templates/exhibit/Exhibit.tsx.tpl",
+    "scripts/templates/exhibit/README.md.tpl",
+    "docs/CONTENT_UPDATE.md",
+    "docs/CONTENT_DRAFT.md",
+    "review/reports/WP-35.json"
+  ],
+  "reused": "The scaffold from the first M7 session (claude/m7-wp-35: 01f2208, b38899e, a86c31e) cherry-picked and squashed into e319252, then updated for v1.3.0: the README template and its test now cover the Blender route (bpy script, npm run models:optimize, useBlenderScene, the 6 MB one-atlas texture budget). The first session had no runbook; docs/CONTENT_UPDATE.md is new.",
+  "acceptance": [
+    {
+      "id": "A1",
+      "criterion": "Scaffold works: new-exhibit.test.ts passes; the scaffolded folder passes lint and the registry test",
+      "command": "npx vitest run --project unit scripts/new-exhibit.test.ts; in the rehearsal: npm run new:exhibit -- practice-co, the registry test, npm run lint, npm run typecheck",
+      "result": "pass",
+      "evidence": "new-exhibit.test.ts 23 passed (lint via the ESLint API with the exhibit block, prettier, registry checks, the crate inside every layout slot, refusals). Rehearsal: scaffold exit 0, registry.test.ts 6 passed, lint and typecheck exit 0 with the real folder in src/."
+    },
+    {
+      "id": "A2",
+      "criterion": "Practice run green: every step exits 0, the new stop shows the placeholder, every later main stop moved 12 m",
+      "command": "see practiceRun",
+      "result": "fail",
+      "evidence": "The site path is green: scaffold, registry test, lint, typecheck, build (after two PDF-gate trims, the gate working as designed), og, and 21 of 23 desktop @smoke (the 2 failures also fail on clean v1.3.0: local Chromium wording). The new stop shows the crate (132 triangles, in bounds) and every later main stop moved exactly 12 m. But npm test and npm run verify exit 1: 64 unit tests in 20 files (R1, R3, R4, R6, R9) assert the v1.3.0 catalogue, so a new job cannot keep every test green without each owner updating those pins. Two code tables also need the new id before anything runs: STOP_RECIPES (R3, typecheck) and visual.spec.ts STOPS (R8, Playwright refuses to start). I did not rewrite other owners' tests on the throwaway branch; the runbook lists them per owner and requests below ask R0 to decouple them."
+    },
+    {
+      "id": "A3",
+      "criterion": "No residue: git status --porcelain clean, no scratch branch",
+      "command": "git status --porcelain && git branch --list \"scratch/*\"",
+      "result": "pass",
+      "evidence": "Both empty after git branch -D scratch/practice-new-job (was d72a4db, never pushed). The fake id, entry and exhibit folder are in no commit on claude/m7r-wp-35 (git grep finds practice-co only in the runbook and this report, which describe the rehearsal)."
+    },
+    {
+      "id": "A4",
+      "criterion": "Runbook complete: the 10 steps and the dated checklist",
+      "command": "docs/CONTENT_UPDATE.md",
+      "result": "pass",
+      "evidence": "Ten-step table and one section per step (ids, entry and past tense, npm test with the pinned tests by owner, R4 snapshot commit, new:exhibit and brief, build and PDF gate with resume.tex, og, R8 rebaselines, review round, RELEASE=1 check:copy), the Blender section, other structural changes, and the dated checklist (Jan 2027 Verafin marked done in v1.3.0; May 2027 degree copy; @mun.ca after graduation; volunteer role ends), consistent with WP-36 docs/MAINTENANCE.md."
+    }
+  ],
+  "verify": "npm run verify on claude/m7r-wp-35: lint, typecheck, 965 passed and 3 skipped.",
+  "practiceRun": {
+    "branch": "scratch/practice-new-job (local, never pushed, deleted)",
+    "fakeEntry": "id practice-co appended to EXHIBIT_IDS; a work entry at the top of experiences (role 'Practice Role', org 'Practice Co', start 2026-12, present, two [placeholder: practice only] bullets and a draft story); scratch-only edits outside src/content: STOP_RECIPES line, visual.spec STOPS line, print: false on wailo b2 and mysa b4",
+    "environment": "PLAYWRIGHT_BROWSERS_PATH mapped chromium-1243 as 1194 in the scratchpad; PORT=4175; --workers=2",
+    "log": [
+      {
+        "step": "0 branch",
+        "command": "git switch -c scratch/practice-new-job",
+        "exit": 0,
+        "seconds": 0,
+        "note": "Local scratch branch from claude/m7r-wp-35 (v1.3.0 plus the scaffold commit)."
+      },
+      {
+        "step": "3 npm test",
+        "command": "npm test",
+        "exit": 1,
+        "seconds": 7,
+        "note": "Fake entry had location mode \"onsite\"; the schema value is \"on-site\" (a typo in the rehearsal, not a product issue)."
+      },
+      {
+        "step": "3 npm test (after fixing mode: on-site)",
+        "command": "npm test",
+        "exit": 1,
+        "seconds": 8,
+        "note": "Typecheck-level gap: STOP_RECIPES in src/museum/environment/lightRecipe.ts is Record<StopId, LightRecipe>, so lightPools throws for the new id."
+      },
+      {
+        "step": "3 npm test (after adding the light recipe line)",
+        "command": "npm test",
+        "exit": 1,
+        "seconds": 7,
+        "note": "Added 'practice-co': exhibit() to STOP_RECIPES (scratch only). Remaining content-rule failures came from the fake text (story under 60 words, no tags)."
+      },
+      {
+        "step": "3 npm test (fake entry meets the content rules)",
+        "command": "npm test",
+        "exit": 1,
+        "seconds": 7,
+        "note": "68 failures, all assertions pinned to the v1.3.0 catalogue (see unitFailuresByOwner)."
+      },
+      {
+        "step": "4 layout snapshot update (R4)",
+        "command": "npx vitest run --project unit -u src/museum/rail",
+        "exit": 1,
+        "seconds": 7,
+        "note": "Snapshot updated (1 updated, +119/-80 lines). Exit 1 only because the run also reports the other pinned rail tests."
+      },
+      {
+        "step": "5 scaffold",
+        "command": "npm run new:exhibit -- practice-co",
+        "exit": 0,
+        "seconds": 1,
+        "note": "Wrote src/museum/exhibits/practice-co/{index.ts, PracticeCo.tsx, README.md}."
+      },
+      {
+        "step": "5a registry test",
+        "command": "npx vitest run --project unit src/museum/exhibits/_kit/registry.test.ts",
+        "exit": 0,
+        "seconds": 1,
+        "note": "6 passed: the scaffolded manifest registers."
+      },
+      {
+        "step": "5b lint",
+        "command": "npm run lint",
+        "exit": 0,
+        "seconds": 11,
+        "note": "eslint (exhibit rules) and prettier pass with the scaffold and the new entry."
+      },
+      {
+        "step": "5c typecheck",
+        "command": "npm run typecheck",
+        "exit": 0,
+        "seconds": 9,
+        "note": "Passes once STOP_RECIPES has the new id."
+      },
+      {
+        "step": "5d verify",
+        "command": "npm run verify",
+        "exit": 1,
+        "seconds": 30,
+        "note": "lint and typecheck pass; unit tests 70 failed, the same catalogue pins."
+      },
+      {
+        "step": "6 build",
+        "command": "npm run build",
+        "exit": 1,
+        "seconds": 4,
+        "note": "PDF gate: \"Resume overflows by 30 px (about 2 lines). Trim candidates: wailo bullet 2 (priority 3), mysa bullet 4 (priority 3), ...\". The gate works as designed."
+      },
+      {
+        "step": "6 build (after print: false on wailo bullet 2)",
+        "command": "npm run build",
+        "exit": 1,
+        "seconds": 3,
+        "note": "Overflows by 15 px; next candidate mysa bullet 4."
+      },
+      {
+        "step": "6 build (after print: false on mysa bullet 4)",
+        "command": "npm run build",
+        "exit": 0,
+        "seconds": 4,
+        "note": "Pass: prerendered exhibit/practice-co/, resume.tex written, resume.pdf 1 page, budgets ok (exhibits/practice-co 0.22 KB gzip, museum 327.26 of 350), check-copy ok with dist/."
+      },
+      {
+        "step": "7 og",
+        "command": "npm run og",
+        "exit": 0,
+        "seconds": 3,
+        "note": "13 cards written, practice-co.png new; every existing card changed (numbers and the home role line shift)."
+      },
+      {
+        "step": "8 e2e smoke (desktop)",
+        "command": "npm run e2e -- --project=desktop --grep @smoke --workers=2 --trace off",
+        "exit": 1,
+        "seconds": 2,
+        "note": "Playwright refused to start: visual.spec.ts STOPS must list every stop id once (module-level guard)."
+      },
+      {
+        "step": "8 e2e smoke (desktop, after adding the stop to visual.spec STOPS)",
+        "command": "npm run e2e -- --project=desktop --grep @smoke --workers=2 --trace off",
+        "exit": 1,
+        "seconds": 10,
+        "note": "21 passed, 2 failed: guards.spec.ts:124 (inline script, cross-origin fetch). The same two fail on clean v1.3.0 (control run): newer local Chromium wording, not this change."
+      },
+      {
+        "step": "9 npm test after every step (final state)",
+        "command": "npm test",
+        "exit": 1,
+        "seconds": 7,
+        "note": "64 failed in 20 files, 901 passed. All pinned to the catalogue, except 2 caused by the fake [placeholder bullets reaching print output and 1 by the PDF trim (content test pinning which bullets print)."
+      },
+      {
+        "step": "10 commit the rehearsal (scratch branch only)",
+        "command": "git add -A && git commit -q -m \"chore(practice): rehearsal only, never pushed\" -m \"WP: WP-35\" && git log --oneline -1",
+        "exit": 0,
+        "seconds": 1,
+        "note": "Commit d72a4db on scratch/practice-new-job only, never pushed."
+      },
+      {
+        "step": "11 switch back",
+        "command": "git switch claude/m7r-wp-35",
+        "exit": 0,
+        "seconds": 0,
+        "note": ""
+      },
+      {
+        "step": "12 delete the scratch branch",
+        "command": "git branch -D scratch/practice-new-job",
+        "exit": 0,
+        "seconds": 0,
+        "note": ""
+      },
+      {
+        "step": "13 residue check",
+        "command": "git status --porcelain && git branch --list \"scratch/*\" && test -z \"$(git status --porcelain)\" && test -z \"$(git branch --list \"scratch/*\")\"",
+        "exit": 0,
+        "seconds": 0,
+        "note": "git status --porcelain empty, no scratch/* branch."
+      },
+      {
+        "step": "control: build on the WP branch (v1.3.0 content)",
+        "command": "npm run build",
+        "exit": 0,
+        "seconds": 4,
+        "note": "Clean v1.3.0 content builds; resume.tex and public/og unchanged."
+      },
+      {
+        "step": "control: e2e smoke (desktop) on the WP branch",
+        "command": "npm run e2e -- --project=desktop --grep @smoke --workers=2 --trace off",
+        "exit": 1,
+        "seconds": 11,
+        "note": "21 passed, 2 failed: the same guards.spec.ts:124 pair, proving they are environmental."
+      }
+    ],
+    "layoutMoves": {
+      "measuredWith": "computeLayout(content, 2026-12-11), main-track camera z and slot (x, z), before and after the fake entry",
+      "newStop": {
+        "id": "practice-co",
+        "camera": [
+          0.6,
+          1.6,
+          -7.2
+        ],
+        "slot": [
+          2.4,
+          -10
+        ],
+        "side": "right"
+      },
+      "cameraZ": {
+        "lobby": "4 -> 4",
+        "verafin": "-7.2 -> -19.2",
+        "projects-door": "-14.2 -> -26.2",
+        "mysa": "-19.2 -> -31.2",
+        "volunteer-door": "-26.2 -> -38.2",
+        "wailo": "-31.2 -> -43.2",
+        "cfia": "-43.2 -> -55.2",
+        "mun": "-54.4 -> -66.4",
+        "certifications": "-57 -> -69",
+        "desk": "-64 -> -76"
+      },
+      "sides": "verafin right -> left, mysa left -> right, wailo right -> left, cfia left -> right (re-alternated from the newest); wing plinths (klarup, finance-tracker, nsbe-mun, sdsj) and the Foundations room moved -12 in z",
+      "placeholderAtNewStop": "Built site, ?test=1&mode=museum, goTo(practice-co): stats().exhibits[practice-co] = 132 triangles, 2 draw calls, inBounds true; screenshot shows the walnut crate with brass caps in the case; the card status line is blank because the scaffold renders the crate as the exhibit itself"
+    },
+    "unitFailuresByOwner": {
+      "R1": {
+        "src/content/content.test.ts": 6,
+        "src/content/schema.test.ts": 2,
+        "src/content/selectors.test.ts": 14,
+        "scripts/build-resume-tex.test.ts": 1
+      },
+      "R4": {
+        "src/museum/rail/layout.test.ts": 10,
+        "src/museum/rail/rail.test.ts": 2,
+        "src/museum/rail/announce.test.ts": 1
+      },
+      "R3": {
+        "src/museum/environment/lightPlan.test.ts": 6,
+        "src/museum/environment/lightPools.test.ts": 5,
+        "src/museum/environment/lightRecipe.test.ts": 2,
+        "src/museum/environment/clearance.test.ts": 1,
+        "src/museum/environment/fixtureMatrices.test.ts": 1,
+        "src/museum/environment/labels.test.ts": 1,
+        "src/museum/environment/munTitle.test.ts": 1,
+        "src/museum/exhibits/_kit/placard.test.ts": 3,
+        "src/museum/exhibits/_kit/stopDistance.test.ts": 3,
+        "src/museum/exhibits/_kit/anatomy.test.ts": 1
+      },
+      "R6": {
+        "src/overlay/story.test.ts": 2,
+        "src/overlay/StoryBody.test.ts": 1
+      },
+      "R9": {
+        "src/seo/jsonLd.test.ts": 1
+      }
+    }
+  },
+  "openQuestions": [
+    {
+      "question": "A2 cannot pass as written: 64 unit tests in 20 files pin the v1.3.0 catalogue, so adding a job is a multi-owner test change. Brief a follow-up where each owner derives these expectations from content (or pins a frozen fixture such as a copy of v1.3.0 content passed to computeLayout), so a new job changes only the layout snapshot?",
+      "for": "R0",
+      "default": "Runbook step 3 lists the pinned tests per owner; nothing changed outside my globs."
+    },
+    {
+      "question": "STOP_RECIPES (src/museum/environment/lightRecipe.ts) is Record<StopId, LightRecipe>, so a new id fails the typecheck until R3 adds a line. Should it fall back to exhibit() for a missing id (Partial plus a default), making day one a content-only change?",
+      "for": "R0",
+      "default": "Runbook step 2 tells the author to add the line."
+    },
+    {
+      "question": "tests/e2e/visual.spec.ts throws at collection when STOPS lacks a stop, which stops every Playwright run, smoke included. Should it derive the walking order from content (selectors) instead?",
+      "for": "R8",
+      "default": "Runbook step 8 tells R8 to add the stop."
+    },
+    {
+      "question": "After npm run new:exhibit, the stop still shows the crate but the card loses \"Installation in progress\", because the scaffold renders the Placeholder as the exhibit itself. Keep that, or should the scaffold mark itself as a placeholder (for example a manifest flag ExhibitFrame reads) so the line stays until the object is built?",
+      "for": "R0",
+      "default": "Kept; the runbook documents it."
+    },
+    {
+      "question": "ARCHITECTURE §15.3 step 4 says the snapshot command is `-u src/museum/rail`; the runbook uses `-u src/museum/rail/layout.test.ts` so only the snapshot file changes. Align §15.3?",
+      "for": "R0",
+      "default": "Runbook uses the narrower path."
+    }
+  ],
+  "depsRequest": [],
+  "notes": "Paths outside my globs touched only on the deleted scratch branch. docs/MAINTENANCE.md (WP-36) does not exist on this base yet; the runbook links to it. Locally two guards.spec.ts:124 @smoke tests fail on both the rehearsal and clean v1.3.0 because the container has Chromium 1243 mapped as 1194 (wording of console errors), as the session brief predicted."
+}

@@ -763,10 +763,11 @@
     "evidence": "main's ci run 48670063975 (v1.3.0, 67f2e77) attempt 1: 'dragging a medal keeps the sheet still and swiping beside it scrolls' failed at its last assertion (sheet scroll expected above 10 px, received 0) while the e2e step took 13.1 min against 8 to 10 normally. The same tree passed it in PR 50's two runs, and attempt 2 (the one allowed re-run) passed. The swipe is seven synthesized touchMove events 20 ms apart, so on a loaded runner the compositor may not start a scroll.",
     "expected": "The test proves the swipe scrolls the sheet regardless of runner speed.",
     "check": "20 repeats under --workers=3 with CPU throttling pass; CI stays green.",
-    "status": "open",
+    "status": "fixed",
     "resolution": "For M7 (R8, WP-34 owns tests/**): wait for the sheet to be scrollable before the swipe, pace the moves on animation frames or longer intervals, and poll the scroll for longer.",
     "round": 0,
     "gate": "M7",
-    "owner": "R8"
+    "owner": "R8",
+    "m7": "WP-34 (R8), 2026-12-11. Reproduced locally: the old spec with CPU throttling 6x (CDP Emulation.setCPUThrottlingRate, after boot) and four busy cores failed 5 of 20 repeats (--workers=2) with the CI symptom, scroll 0. Root cause: the spec centered the canvas with scrollIntoView before the inspector showed it; the canvas is `hidden` until ready, so on a slow runner the centering did nothing, the sheet stayed at scrollTop 0 and the final swipe (which scrolls the sheet back up) had nothing to scroll. Fix in tests/e2e/inspection-touch.spec.ts: center the canvas after it is visible and has drawn, let it land in a rendered frame and assert the sheet scrolled (more than 10 px); before the swipe, wait two frames, check the start point is on the instructions, and send one move per animation frame; poll the result for up to 30 s. Evidence: the hardened spec passed 20 of 20 at 6x and 20 of 20 at 10x throttling with the same load, and 20 of 20 unthrottled. CI stays to be watched (the check's last clause)."
   }
 ]

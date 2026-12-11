@@ -62,8 +62,30 @@ async function goToStop(page: Page, id: StopId): Promise<void> {
   );
 }
 
-/** Opens the story, waits for the slide-in and a still camera, screenshots, then closes it. */
-async function captureDialog(page: Page, id: StopId, file: string): Promise<void> {
+/**
+ * Waits until the canvas stops drawing: `stats().frames` unchanged over two samples 250 ms apart.
+ * `settled` is true once the camera arrives, but light and beam fades can still be easing, and a
+ * shot taken then differs between runs. Under ?test=1 nothing idles, so the demand frameloop
+ * goes quiet once every transition ends; after `limitMs` the shot is taken anyway and the
+ * caller records that the frame never went still.
+ */
+export async function waitForStillFrame(page: Page, limitMs = 10_000): Promise<boolean> {
+  const frames = () => page.evaluate(() => window.__MUSEUM__?.stats().frames ?? -1);
+  let last = await frames();
+  let still = 0;
+  const deadline = Date.now() + limitMs;
+  while (Date.now() < deadline) {
+    await page.waitForTimeout(250);
+    const now = await frames();
+    still = now === last ? still + 1 : 0;
+    if (still >= 2) return true;
+    last = now;
+  }
+  return false;
+}
+
+/** Opens the story and waits for the slide-in, a still camera and a still frame. */
+async function captureDialog(page: Page, id: StopId): Promise<boolean> {
   const dialog = page.getByTestId(TEST_IDS.dialog);
   await page.getByTestId(TEST_IDS.open(id as Parameters<typeof TEST_IDS.open>[0])).click();
   await dialog.waitFor({ state: 'visible', timeout: STEP_TIMEOUT_MS });
@@ -82,7 +104,7 @@ async function captureDialog(page: Page, id: StopId, file: string): Promise<void
     last = key;
     await page.waitForTimeout(250);
   }
-  await page.screenshot({ path: file, animations: 'disabled', caret: 'hide' });
+  return waitForStillFrame(page);
 }
 
 async function closeDialog(page: Page): Promise<void> {
@@ -146,6 +168,7 @@ export async function walkViewport(options: WalkOptions): Promise<ViewportRecord
       try {
         const current = await page.evaluate(() => window.__MUSEUM__?.stop);
         if (current !== stop) await goToStop(page, stop);
+        if (!(await waitForStillFrame(page))) record.errors.push(`${stop}: the frame never went still`);
         await page.screenshot({ path: join(dir, png), animations: 'disabled', caret: 'hide' });
         const stats = await page.evaluate(() => window.__MUSEUM__!.stats() as MuseumStats);
         record.stops[stop] = { png, stats };
@@ -158,7 +181,10 @@ export async function walkViewport(options: WalkOptions): Promise<ViewportRecord
       if (!isExhibit(stop)) continue;
       const shot = dialogPng(stop, vp.name);
       try {
-        await captureDialog(page, stop, join(dir, shot));
+        if (!(await captureDialog(page, stop))) {
+          record.errors.push(`dialog-${stop}: the frame never went still`);
+        }
+        await page.screenshot({ path: join(dir, shot), animations: 'disabled', caret: 'hide' });
         record.dialogs[stop] = { png: shot };
         record.axe[`dialog-${stop}`] = await axe(page);
         await closeDialog(page);

@@ -2,7 +2,7 @@
 
 The backlog of changes we plan to make after launch. R0 maintains it: add an item when Emeka asks for one or a review defers one, and move it to "Done" (with the commit or brief) when it ships. When an item is scheduled it becomes an `F-###` or `WP-xx` brief under `docs/wp/`; this file keeps the one-line status.
 
-Last updated: 2026-11-15.
+Last updated: 2026-12-11.
 
 ## Requested by Emeka
 
@@ -23,6 +23,9 @@ Last updated: 2026-11-15.
 | Firefox: one navigation per cross-browser run never finishes loading | F-061 (P3, R8) | Advisory job only. Needs the Playwright trace from the run's artifact (download it locally or in a session that can reach GitHub's artifact storage). |
 | One source for render budgets and vitals | WP-29 request (R8) | Drop the repeated assertions from `environment.spec.ts` and `fast-path.spec.ts`. |
 | Lighthouse full-page screenshot setting | WP-29 request (R10) | Move `disableFullPageScreenshot` from the CI flag into `lighthouserc.cjs`. |
+| Adding a job needs test edits from five owners | WP-35 practice run (2026-12-11) | 64 unit tests in 20 files (R1, R3, R4, R6, R9) assert the v1.3.0 catalogue, so a new job turns `npm test` red until each owner updates them (CONTENT_UPDATE step 3 lists them). Decouple: derive the expectations from content, or pin a frozen fixture (a copy of the v1.3.0 content passed to `computeLayout`), so a new job changes only the layout snapshot. |
+| A new id fails the typecheck until R3 adds a light recipe | WP-35 practice run (R3) | `STOP_RECIPES` in `src/museum/environment/lightRecipe.ts` is a full `Record<StopId, LightRecipe>`. Option: a partial record with `exhibit()` as the default, so day one is a content-only change. |
+| A stop missing from `visual.spec.ts` stops every Playwright run | WP-35 practice run (R8) | The spec throws at collection when `STOPS` lacks a stop, which also blocks the smoke specs. Option: fail one named test instead, or derive the walking order from content. |
 | Netlify adds its "Powered by Netlify" badge script to every production page | F-063 (Emeka's call) | Netlify's free plan adds the tag at serve time. Our CSP blocks the badge's inline script, so it never runs, and the smoke tests skip exactly that tag on a deploy. To remove it at the source: a Netlify plan with the badge toggle, or the dashboard's collaboration-tools setting if Netlify offers it for this plan. |
 
 ## Done

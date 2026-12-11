@@ -1488,7 +1488,7 @@ In the table, `\|` only escapes the Markdown pipe. The real `e2e` command is `pl
 1. Append the new short id to `EXHIBIT_IDS` in `src/content/ids.ts` (never rename an existing id).
 2. Add the entry at the top of `experiences` in `src/content/resume.ts`: role, organization, dates, `tense: 'present'`, location, bullets with `print`, `priority` and `draft: true`, and the exhibit (title, caption, story, curator's note, tags). When the previous role's end date passes, rewrite its bullets in past tense and set `tense: 'past'` (the build forces this).
 3. `npm test`: schema, order, ids, em dashes, durations and tense checks.
-4. The new stop shows `Placeholder` automatically, and every later main stop moves 12 m down the aisle. R4 updates the layout snapshot (`npx vitest run --project unit -u src/museum/rail`) in a separate commit after reviewing the diff.
+4. The new stop shows `Placeholder` automatically, and every later main stop moves 12 m down the aisle. R4 updates the layout snapshot (`npx vitest run --project unit -u src/museum/rail/layout.test.ts`, so only the snapshot file changes) in a separate commit after reviewing the diff.
 5. `npm run new:exhibit -- <id>` scaffolds the exhibit folder (manifest, component stub, README with bounds and budget); an R5 builder fills it per a brief.
 6. `npm run build`. If the PDF overflow gate fails, set `print: false` on the named candidates or trim text, then rebuild. Commit the regenerated `resume/resume.tex`.
 7. `npm run og` and commit the new OG image.

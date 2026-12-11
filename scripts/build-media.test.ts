@@ -3,7 +3,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { afterAll, describe, expect, it } from 'vitest';
-import { buildMedia, duotonePixels, MEDIA_OUTPUTS, OUT_DIR, SOURCE } from './build-media';
+import {
+  buildMedia,
+  DESK_TEXTURE_HEIGHT,
+  duotonePixels,
+  MEDIA_OUTPUTS,
+  OUT_DIR,
+  SOURCE,
+} from './build-media';
 
 const SHARP_FORMAT = { avif: 'heif', webp: 'webp', jpg: 'jpeg' } as const;
 const WEBP_800_MAX_BYTES = 61_440;
@@ -35,8 +42,9 @@ describe('committed headshot images (public/images)', () => {
     expect(meta.xmp).toBeUndefined();
   });
 
-  it('strips metadata the original does carry', async () => {
-    expect((await sharp(SOURCE).metadata()).exif).toBeDefined();
+  it('uses the supplied NSBE chapter portrait at its original resolution', async () => {
+    const { width, height } = await sharp(SOURCE).metadata();
+    expect([width, height]).toEqual([800, 1067]);
   });
 
   it('keeps headshot-800.webp at most 60 KB', async () => {
@@ -45,7 +53,7 @@ describe('committed headshot images (public/images)', () => {
   });
 
   it('maps the duotone between #16161A and #F2EDE4', async () => {
-    const expected = await duotonePixels(512, 640);
+    const expected = await duotonePixels(512, DESK_TEXTURE_HEIGHT);
     const { data, info } = await sharp(join(OUT_DIR, 'headshot-texture-512-duotone.webp'))
       .raw()
       .toBuffer({ resolveWithObject: true });

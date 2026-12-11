@@ -17,7 +17,7 @@ import { join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { TEST_IDS } from '../../src/app/testIds';
-import type { ExhibitId } from '../../src/content/ids';
+import { EXHIBIT_IDS, type ExhibitId } from '../../src/content/ids';
 import { content } from '../../src/content/index';
 import { entryById } from '../../src/content/selectors';
 import { SITE_URL } from '../../src/content/site';
@@ -79,7 +79,7 @@ test.describe('story dialog and history', () => {
     const origin = new URL(page.url()).origin;
     const dialog = dialogOf(page);
     await expect(dialog).toBeVisible();
-    await expect(dialog).toContainText('The Reporting Engine');
+    await expect(dialog).toContainText('Editions');
     await waitForMuseum(page);
     const length = await historyLength(page);
     await page.getByTestId(TEST_IDS.dialogClose).click();
@@ -96,7 +96,7 @@ test.describe('story dialog and history', () => {
     await openVerafinInApp(page);
     const dialog = dialogOf(page);
     for (const [id, title] of [
-      ['klarup', 'The Climb'],
+      ['klarup', 'Someone Showed Up'],
       ['finance-tracker', 'The Balance'],
       ['mysa', 'Warm Start'],
     ] as const) {
@@ -139,7 +139,7 @@ test.describe('story dialog and history', () => {
     await openVerafinInApp(page);
     await expect(page.getByTestId(TEST_IDS.dialogNewer)).toHaveCount(0);
     await expect(page.getByTestId(TEST_IDS.dialogOlder)).toHaveAccessibleName(
-      'Older exhibit: The Climb, KlarUp',
+      'Older exhibit: Someone Showed Up, KlarUp',
     );
     await page.keyboard.press('Escape');
     await expect(dialogOf(page)).toBeHidden();
@@ -215,7 +215,9 @@ test.describe('story dialog: openers, wings and motion', () => {
     await page.goto(museumUrl('/exhibit/klarup/'));
     const dialog = dialogOf(page);
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole('heading', { level: 2, name: 'The Climb' })).toBeVisible();
+    await expect(
+      dialog.getByRole('heading', { level: 2, name: 'Someone Showed Up' }),
+    ).toBeVisible();
     await waitForMuseum(page);
     expect(await trackOf(page)).toBe('projects');
     expect((await writes()).push, 'no pushState on a cold wing deep link').toBe(0);
@@ -302,9 +304,7 @@ test.describe('story dialog: openers, wings and motion', () => {
     await expectHudStepsAside(page, 'verafin', false);
   });
 
-  test('(n2) F-021: in the one-exhibit volunteer wing the wing head steps aside too', async ({
-    page,
-  }) => {
+  test('(n2) F-021: in the volunteer wing the wing head steps aside too', async ({ page }) => {
     onlyOn('desktop');
     await expectHudStepsAside(page, 'sdsj', true);
   });
@@ -349,7 +349,7 @@ test.describe('classic mode on an exhibit page', { tag: '@dom' }, () => {
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'classic');
     const article = page.getByTestId(TEST_IDS.storyStatic);
     await expect(article).toBeVisible();
-    await expect(article.getByRole('heading', { level: 1 })).toHaveText('The Reporting Engine');
+    await expect(article.getByRole('heading', { level: 1 })).toHaveText('Editions');
     await expect(page.locator('#app')).toBeHidden();
     await expect(page.locator('canvas')).toHaveCount(0);
     await page.waitForLoadState('networkidle');
@@ -362,6 +362,81 @@ test.describe('classic mode on an exhibit page', { tag: '@dom' }, () => {
 test.describe('prerendered exhibit pages', { tag: '@dom' }, () => {
   test.describe('with JavaScript off', () => {
     test.use({ javaScriptEnabled: false });
+
+    test('selects a named medal, turns it over and returns to the cabinet without JavaScript', async ({
+      page,
+    }) => {
+      await page.goto('/resume/');
+      await page.getByRole('link', { name: 'Inspect the Medal Cabinet' }).click();
+      const views = page.locator('#story-static-title-views');
+      for (const name of [
+        'AWS Certified Cloud Practitioner',
+        'Tech Stewardship Practice Program',
+        'Tech Stewardship for the Energy Transition',
+      ]) {
+        const summary = views.getByText(name, { exact: true });
+        await summary.focus();
+        await page.keyboard.press('Enter');
+        await expect(views.getByRole('img')).toHaveCount(1);
+        await expect
+          .poll(() => views.getByRole('img').evaluate((img: HTMLImageElement) => img.naturalWidth))
+          .toBe(560);
+        const medal = views.locator(':scope > details[open]');
+        await expect(medal.locator(':scope > summary')).toHaveText(name);
+        await medal.getByText('View reverse', { exact: true }).click();
+        await expect(views.getByRole('img')).toHaveAccessibleName(/twelve short radial marks/);
+        await expect
+          .poll(() => views.getByRole('img').evaluate((img: HTMLImageElement) => img.naturalWidth))
+          .toBe(560);
+        await medal.getByText('View front', { exact: true }).click();
+        await expect(medal.locator('details')).not.toHaveAttribute('open');
+        await expect(medal.getByRole('img')).toHaveAttribute('src', /-front\.webp$/);
+      }
+      await views.getByText('Whole cabinet', { exact: true }).click();
+      await expect(views.getByRole('img')).toHaveAccessibleName(/hang from one rail/);
+    });
+
+    test('the classic résumé opens all six Round Table views without JavaScript', async ({
+      page,
+    }) => {
+      await page.goto('/resume/');
+      await page.getByRole('link', { name: 'Inspect the Round Table' }).click();
+      const views = page.locator('#story-static-title-views');
+      const panels = views.locator('details');
+      await expect(panels).toHaveCount(6);
+      for (const panel of await panels.all()) {
+        const summary = panel.locator('summary');
+        if (!(await panel.evaluate((el) => el.hasAttribute('open')))) {
+          await summary.focus();
+          await page.keyboard.press('Enter');
+        }
+        const image = panel.getByRole('img');
+        await expect(image).toBeVisible();
+        await expect
+          .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
+          .toBe(640);
+        await expect(image).toHaveAccessibleName(/.+/);
+      }
+    });
+
+    test('the NSBE MUN static story identifies the role and links to the chapter website', async ({
+      page,
+    }) => {
+      const response = await page.goto('/exhibit/nsbe-mun/');
+      expect(response?.status()).toBe(200);
+      const story = page.getByTestId(TEST_IDS.storyStatic);
+      await expect(story.getByRole('heading', { level: 1 })).toHaveText('The Chapter Address');
+      await expect(story).toContainText('IT Lead');
+      await expect(story).toContainText('Jan 2026 – Present');
+      await expect(story.getByRole('link', { name: /NSBE MUN website/ })).toHaveAttribute(
+        'href',
+        /^https:\/\/nsbe-mun\.ca\/?$/,
+      );
+      await expect(story.getByRole('link', { name: /Older/ })).toHaveAttribute(
+        'href',
+        '/exhibit/sdsj/',
+      );
+    });
 
     test('(e) /exhibit/mysa/ shows story-static with every Mysa bullet', async ({ page }) => {
       await page.goto('/exhibit/mysa/');
@@ -382,7 +457,7 @@ test.describe('prerendered exhibit pages', { tag: '@dom' }, () => {
     test.skip(project() !== 'desktop', 'Reads files once');
     test.skip(!existsSync(join(DIST, 'exhibit')), 'Needs a local build (dist/exhibit)');
     const ids = await readdir(join(DIST, 'exhibit'));
-    expect(ids).toHaveLength(9);
+    expect(ids.sort()).toEqual([...EXHIBIT_IDS].sort());
     const titles: string[] = [];
     for (const id of ids) {
       const html = await readFile(join(DIST, 'exhibit', id, 'index.html'), 'utf8');

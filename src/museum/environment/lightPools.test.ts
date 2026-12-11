@@ -53,16 +53,50 @@ describe('floor paint (EXPERIENCE §7.5, ART_DIRECTION §4)', () => {
     expect(pools.find((p) => p.for === 'cfia')!.color).toBe(light.ramp[3]);
   });
 
-  it('paints a light-0 threshold pool on the aisle side of every door', () => {
+  it('paints a light-0 threshold pool at every door', () => {
     const doors = paint.pools.filter((p) => p.kind === 'door');
     expect(doors).toHaveLength(layout.doors.length);
     for (const pool of doors) {
       expect(pool).toMatchObject({ radius: 1.2, color: rampColor(0) });
       // The door recipe (lightRecipe.ts) invites a little more than the spec's 0.35 floor.
       expect(pool.alpha).toBeGreaterThanOrEqual(light.doorPoolAlpha);
-      expect(Math.abs(pool.center[0])).toBeLessThan(3.5);
+      if (pool.for === 'volunteer-door') expect(Math.abs(pool.center[0])).toBeLessThan(AISLE_HALF);
     }
   });
+
+  it.each(['low', 'medium', 'high'] as const)(
+    'carries the Projects threshold across the floor seam and fades before the cases on %s',
+    (tier) => {
+      const door = layout.doors.find((d) => d.wing === 'projects')!;
+      const sign = door.side === 'left' ? -1 : 1;
+      const threshold = floorPaint(layout, tier).pools.find(
+        (p) => p.for === 'projects-door' && p.kind === 'door',
+      )!;
+      const paint = { pools: [threshold], contacts: [] };
+      const aisle = room('aisle');
+      const wing = room('projects');
+      const aisleZone = paintZone(aisle, paint);
+      const wingZone = paintZone(wing, paint);
+      const atDepth = (depth: number, offsetZ = 0) =>
+        byteAt(
+          depth < 0 ? aisleZone : wingZone,
+          depth < 0 ? aisle : wing,
+          sign * (AISLE_HALF + depth),
+          door.z + offsetZ,
+        );
+      expect(Math.abs(atDepth(-0.01) - atDepth(0.01))).toBeLessThan(4);
+      expect(atDepth(1)).toBeGreaterThan(atDepth(-1));
+      expect(atDepth(2)).toBeGreaterThan(atDepth(3));
+      const unlit = atDepth(4);
+      expect(atDepth(2)).toBeGreaterThan(unlit + 30);
+      expect(Math.abs(atDepth(1, door.width / 2 + 0.05) - unlit)).toBeLessThanOrEqual(2);
+      for (const slot of layout.slots.filter((s) => s.track === 'projects')) {
+        expect(
+          Math.abs(byteAt(wingZone, wing, slot.position[0], slot.position[2]) - unlit),
+        ).toBeLessThanOrEqual(2);
+      }
+    },
+  );
 
   it('puts a soft contact patch under every plinth and the desk', () => {
     const plinths = layout.slots.filter((s) => s.plinth !== 'none').map((s) => s.id);
@@ -212,8 +246,7 @@ describe('wall wash (EXPERIENCE §7.5)', () => {
       expect(bay.width, slot.id).toBeCloseTo(Math.min(wanted, fits), 9);
     }
     expect(bays.find((b) => b.for === 'verafin')!.bay.center).toBeCloseTo(-11.6956, 3);
-    // The portrait and the desk keep one 2 m panel.
-    expect(bays.find((b) => b.for === 'portrait')!.bay.width).toBe(WASH_BAY_WIDTH);
+    // The wall behind the desk and its portrait keeps one 2 m panel.
     expect(bays.find((b) => b.for === 'desk')!.bay.width).toBe(WASH_BAY_WIDTH);
   });
 

@@ -11,8 +11,20 @@ describe('checkTemporal (ARCHITECTURE §3.6)', () => {
     expect(checkTemporal(content, new Date('2026-12-31T00:00:00Z'))).toEqual([]);
   });
 
-  it('fails exactly once, naming verafin, at 2027-01-05', () => {
-    const errors = checkTemporal(content, new Date('2027-01-05T00:00:00Z'));
+  it('passes at 2027-01-05: Verafin moved to past tense with the v1.3 release (2026-12-10)', () => {
+    expect(checkTemporal(content, new Date('2027-01-05T00:00:00Z'))).toEqual([]);
+  });
+
+  it('fails exactly once, naming the role, when an ended role is left in present tense', () => {
+    // The content as it stood before the v1.3 release: Verafin still in present tense.
+    const stale = {
+      ...content,
+      experiences: content.experiences.map((e) =>
+        e.id === 'verafin' ? { ...e, tense: 'present' as const } : e,
+      ),
+    };
+    expect(checkTemporal(stale, new Date('2026-12-31T00:00:00Z'))).toEqual([]);
+    const errors = checkTemporal(stale, new Date('2027-01-05T00:00:00Z'));
     expect(errors).toHaveLength(1);
     expect(errors[0]).toMatch(/^verafin: tense is 'present' but the role ended 2026-12\./);
   });

@@ -8,6 +8,7 @@ import {
   HIDDEN_Y,
   levelY,
   MOTION,
+  motionEnvelope,
   moving,
   ROD,
   STAMP,
@@ -80,6 +81,21 @@ describe('cfia geometry (EXPERIENCE §4.4)', () => {
       }
     }
     expect(boxCorners(BOX.size, new Matrix4().setPosition(...BOX.center)).every(inSlot)).toBe(true);
+  });
+
+  it('keeps every ticket and stamp inside the culling envelope through two cycles', () => {
+    const envelope = motionEnvelope();
+    const inside = (p: Vector3) => envelope.distanceToPoint(p) <= 1e-9;
+    const m = new Matrix4();
+    const s = new Matrix4();
+    for (let t = 0; t <= MOTION.periodS * 2; t += 0.05) {
+      for (const pose of ticketsAt(t)) {
+        // A pose not drawn yet (scale 0) is still at full size here: the strictest case.
+        ticketMatrix({ ...pose, scale: 1 }, m);
+        expect(boxCorners(TICKET.size, m).every(inside)).toBe(true);
+        expect(boxCorners(STAMP.size, stampMatrix(m, s)).every(inside)).toBe(true);
+      }
+    }
   });
 
   it('keeps every stamp on its own ticket top', () => {

@@ -15,7 +15,7 @@
 import { useMuseum } from '../../app/store';
 import { EXHIBIT_IDS, WING_IDS, type ExhibitId, type StopId, type WingId } from '../../content/ids';
 import { openStory } from '../../overlay/story';
-import { enterWing, exitWing } from './navigation';
+import { enterWing, exitWing, nextWingStop, travelTo } from './navigation';
 import { progress } from './progress';
 import { measure, measured, sectionOf } from './scrollRuntime';
 
@@ -153,6 +153,18 @@ function onStep(event: KeyboardEvent, key: StepKey): void {
   });
   if (target === null) return;
   const id = m.ids[target];
+  if (
+    key === 'down' &&
+    m.track !== 'main' &&
+    id &&
+    currentStop() === id &&
+    target === m.ids.length - 1 &&
+    window.scrollY >= (m.holdY[target] ?? m.stopY[target]!) - AT
+  ) {
+    event.preventDefault();
+    if (!event.repeat) void travelTo(nextWingStop(m.track, id)).catch(() => {});
+    return;
+  }
   const section = id ? sectionOf(id) : null;
   if (!section) return;
   event.preventDefault();

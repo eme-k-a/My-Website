@@ -7,11 +7,19 @@ import type { CSSProperties, MouseEvent } from 'react';
 import { useMuseum } from '../app/store';
 import { TEST_IDS } from '../app/testIds';
 import type { ExhibitId, StopId } from '../content/ids';
-import type { DeskCard, DoorCard, ExhibitCard } from '../content/selectors';
-import { enterWing, travelTo } from '../museum/rail/navigation';
+import { content } from '../content';
+import {
+  exhibitNumber,
+  type DeskCard,
+  type DoorCard,
+  type ExhibitCard,
+} from '../content/selectors';
+import { enterWing, jumpTo, nextWingStop, travelTo } from '../museum/rail/navigation';
 import { Icon } from './icons';
 import { Intro } from './Intro';
-import { cardOf, PDF_PATH, paperOf } from './model';
+import { cardOf, PDF_PATH, paperOf, railLabel } from './model';
+import { AddressTileControl } from './AddressTileControl';
+import { canInspect, useInspection } from './inspection';
 import { openStory } from './story';
 import styles from './StopCard.module.css';
 import ui from './ui.module.css';
@@ -38,6 +46,10 @@ function StoryLink({ id, href, children }: { id: ExhibitId; href: string; childr
 }
 
 function ExhibitPlacard({ card }: { card: ExhibitCard }) {
+  const next = card.track === 'main' ? undefined : nextWingStop(card.track, card.id);
+  const addressReady = useInspection(
+    (state) => card.id === 'nsbe-mun' && !!state.starts['nsbe-mun'] && !state.objectView,
+  );
   const installing = useMuseum((s) => s.placeholders.includes(card.id));
   return (
     <article
@@ -72,7 +84,7 @@ function ExhibitPlacard({ card }: { card: ExhibitCard }) {
           <span className={styles.mediumLabel}>Medium</span> {card.medium.join(', ')}
         </p>
       )}
-      <p className={styles.caption}>{card.caption}</p>
+      <p className={styles.objectDetail}>{card.objectDetail}</p>
       <div className={styles.actions}>
         <button
           type="button"
@@ -86,6 +98,41 @@ function ExhibitPlacard({ card }: { card: ExhibitCard }) {
             Enter
           </kbd>
         </button>
+        {(card.id === 'klarup' || card.id === 'verafin') && (
+          <a className={ui.paperPrimary} href={`/studies/?from=museum#${card.id}`}>
+            Inspect object
+          </a>
+        )}
+        {addressReady && <AddressTileControl className={ui.paperPrimary} />}
+        {canInspect(card.id) && (
+          <button
+            type="button"
+            className={ui.paperPrimary}
+            data-inspect={card.id}
+            aria-haspopup="dialog"
+            onClick={(e) => openStory(card.id, { inspect: true, opener: e.currentTarget })}
+          >
+            Inspect object
+          </button>
+        )}
+        {next && (
+          <button
+            type="button"
+            className={ui.paperPrimary}
+            aria-label={`Next: ${railLabel(next)}`}
+            onClick={() => {
+              void jumpTo(next)
+                .then(() => {
+                  document
+                    .querySelector<HTMLElement>(`#stop-${next} h2 a, #stop-${next} button`)
+                    ?.focus({ preventScroll: true });
+                })
+                .catch(ignore);
+            }}
+          >
+            Next →
+          </button>
+        )}
       </div>
       <p className={styles.status}>{installing ? 'Installation in progress' : ''}</p>
     </article>
@@ -106,7 +153,7 @@ function DoorPlacard({ card }: { card: DoorCard }) {
         {card.links.map((link) => (
           <li key={link.id}>
             <StoryLink id={link.id} href={link.href}>
-              {link.label}
+              {`${exhibitNumber(content, link.id)} · ${link.label}`}
             </StoryLink>
           </li>
         ))}
@@ -159,26 +206,26 @@ function DeskPlacard({ card }: { card: DeskCard }) {
         <li>
           <a className={styles.deskLink} href={card.linkedin} rel="me">
             <Icon name="external-link" />
-            Connect on LinkedIn
+            LinkedIn
           </a>
         </li>
         <li>
           <a className={styles.deskLink} href={PDF_PATH}>
             <Icon name="file-text" />
-            Take home the catalogue (PDF)
+            Résumé (PDF)
           </a>
         </li>
         {card.github && (
           <li>
             <a className={styles.deskLink} href={card.github} rel="me">
               <Icon name="external-link" />
-              Browse code on GitHub
+              GitHub
             </a>
           </li>
         )}
         <li>
           <a className={styles.deskLink} href="#stop-lobby" onClick={again}>
-            Walk the aisle again
+            Walk again
           </a>
         </li>
       </ul>

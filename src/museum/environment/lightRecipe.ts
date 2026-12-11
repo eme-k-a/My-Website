@@ -2,7 +2,7 @@
 // never hand-placed lights: every light target keeps its temperature from the age ramp
 // (lightPlan.ts `targetColor`), and the recipe only scales how strongly each part of its light
 // reads, per tier:
-// - `spot`: the real spotlight's candela, as a share of `tokens.light.spotIntensity`;
+// - `spot`: the real spotlight's candela, as a multiplier of `tokens.light.spotIntensity`;
 // - `pool`: the baked floor pool's peak alpha (`tokens.light.poolAlpha` is the reference);
 // - `wash`: the wall-wash bay's strength (multiplies its temperature tint);
 // - `beam`: the beam cone's strength (multiplies its temperature tint; no cones on low);
@@ -68,7 +68,6 @@ const door = (over: Partial<LightRecipe> = {}): LightRecipe => ({
 
 /**
  * The high-tier recipe per stop (ART_DIRECTION §4 table). Reasons, in short:
- * - lobby: the portrait's wash and cone are a dim warm halo, not a grey wedge behind it (G3 D1);
  * - verafin: its pool and wash are what the lobby sees through the arch, so they read a step up;
  * - mysa, cfia: the left half of the desktop frame is their own aisle wall, so a fuller wash;
  * - certifications: a dim spot and a soft wash around the walnut panel (F-043), so the vitrine and
@@ -82,16 +81,17 @@ export const STOP_RECIPES: Record<StopId, LightRecipe> = {
   lobby: exhibit({ spot: 0.35, wash: 0.45, beam: 0.4 }),
   verafin: exhibit({ pool: 0.9, wash: 1.2, side: SIDE_WASH, far: FAR_WASH }),
   'projects-door': door({ pool: 0.42, side: SIDE_WASH, far: FAR_WASH }),
-  klarup: exhibit(),
-  'finance-tracker': exhibit(),
+  klarup: exhibit({ spot: 1.15, beam: 0.55 }),
+  'finance-tracker': exhibit({ spot: 2.1, beam: 0.65 }),
   mysa: exhibit({ wash: 1.2, side: SIDE_WASH, far: FAR_WASH }),
   'volunteer-door': door({ pool: 0.42, side: SIDE_WASH, far: FAR_WASH }),
+  'nsbe-mun': exhibit(),
   sdsj: exhibit(),
   wailo: exhibit({ wash: 1.1 }),
   cfia: exhibit({ wash: 1.15, side: SIDE_WASH, far: FAR_WASH }),
   mun: exhibit(),
   certifications: exhibit({ spot: 0.5, pool: 0.7, wash: 0.7, beam: 0.5 }),
-  desk: exhibit(),
+  desk: exhibit({ spot: 1.85, beam: 0.45 }),
 };
 
 /** Every stop id the gallery can have (main, doors, wing items). */

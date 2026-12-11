@@ -38,7 +38,7 @@ export const resume = {
     desk: {
       headline: "You've reached the beginning.",
       body: {
-        text: "Thanks for walking through. I'm finishing my B.Eng in Computer Engineering in May 2027 and I'm open to new-grad software engineering roles. If something here sparked an idea, I'd love to hear from you.",
+        text: "I'm finishing my B.Eng in Computer Engineering in May 2027 and I'm open to new-grad software engineering roles.",
       },
       footnote: 'New exhibits are installed as the collection grows.',
     },
@@ -54,45 +54,47 @@ export const resume = {
       // Hybrid, confirmed by Emeka at G0 (2026-10-15).
       location: { city: "St. John's", region: 'NL', mode: 'hybrid' },
       dates: { start: '2026-09', end: '2026-12' },
-      // From the first build after 2026-12, check-content fails until this is 'past' (§8).
-      tense: 'present',
+      // Moved to past tense at Emeka's request on 2026-12-10, with the v1.3 release (§8): the
+      // co-op ends in December 2026, and present tense would fail every build from January 2027.
+      tense: 'past',
       // The three safe bullets: approved by Emeka at G0 (2026-10-15), cleared by his manager.
       bullets: [
         {
-          text: 'Develop data platform features supporting fraud detection and anti-money laundering software.',
+          text: 'Developed data platform features supporting fraud detection and anti-money laundering software.',
           print: true,
           priority: 1,
           draft: false,
         },
         {
-          text: 'Build data reporting features that turn platform data into accurate, readable reports for end users.',
+          text: 'Built data reporting features that turn platform data into accurate, readable reports for end users.',
           print: true,
           priority: 2,
           draft: false,
         },
         {
-          text: 'Develop data reporting plugins that extend reporting capabilities with modular, reusable components.',
+          text: 'Developed data reporting plugins that extend reporting capabilities with modular, reusable components.',
           print: true,
           priority: 2,
           draft: false,
         },
       ],
       exhibit: {
-        title: 'The Reporting Engine',
+        title: 'Editions',
         caption:
           'Data platform, reporting, and plugin work on software that supports fraud detection and anti-money laundering.',
         story: [
           {
             type: 'p',
-            text: 'This is where my story stands today. Since September 2026, I have been a Software Development Co-op Student at Nasdaq Verafin, working on software that supports fraud detection and anti-money laundering. My work sits on the data side of the product: data platform features, data reporting features that turn platform data into accurate, readable reports, and reporting plugins built from modular, reusable components.',
+            text: 'From September to December 2026, I was a Software Development Co-op Student at Nasdaq Verafin, working on software that supports fraud detection and anti-money laundering. My work sat on the data side of the product: data platform features, data reporting features that turn platform data into accurate, readable reports, and reporting plugins built from modular, reusable components.',
           },
           {
             type: 'p',
-            text: 'In a domain like this, data has to be accurate and clear before it can be useful, and that is the standard I hold my work to. This exhibit is still being installed, so check back after December.',
+            text: 'In a domain like this, data has to be accurate and clear before it can be useful, and that is the standard I hold my work to.',
           },
         ],
+        placardSentence: 2,
         object: {
-          text: 'A frosted glass column feeds a six-by-six grid of bars that refreshes like a report. Three brass cartridges docked in the column are the plugins that extend it.',
+          text: 'A ceramic tile displays a report on its face. The blue cartridge on its reverse supplies the activity chart.',
         },
         tags: ['Data Platforms', 'Data Reporting', 'Reporting Plugins'],
         // Started as a draft exhibit (PLAN Addendum); Emeka approved its copy on 2026-11-15 (G5).
@@ -145,6 +147,7 @@ export const resume = {
             text: 'I also built and deployed a responsive web app with AWS Cognito authentication, used telemetry and logs to troubleshoot runtime failures, and improved our internal support tooling with smarter search classifications and Pylon bug-report metadata.',
           },
         ],
+        placardSentence: 2,
         object: {
           text: 'A ring dial on a wall unit lights four segments in turn (build, end-to-end tests, dev release, store release) as the release pipeline warms up. At its foot, a brass key passes through a ring: the single sign-on token exchange.',
         },
@@ -191,6 +194,7 @@ export const resume = {
             text: 'As the app headed for its Apple App Store release, I took on QA testing and bug fixes to improve performance and usability. It taught me what it takes to carry a feature all the way to a public release.',
           },
         ],
+        placardSentence: 2,
         object: {
           text: 'A phone leans back on its stand while a glowing link arcs into it from an envelope, and the screen answers with a reset card: password recovery through a deep link. The blank brass tag marks the App Store release.',
         },
@@ -259,7 +263,7 @@ export const resume = {
         },
       ],
       exhibit: {
-        title: 'The Climb',
+        title: 'Someone Showed Up',
         caption:
           'A gamified, cross-platform task app with collaborative accountability features and a production release pipeline on Expo EAS.',
         story: [
@@ -272,8 +276,9 @@ export const resume = {
             text: 'I also architected its production release pipeline on Expo Application Services (EAS), securely injecting environment variables to generate untethered, standalone Android APKs. KlarUp taught me that a release process deserves as much design as the features it ships.',
           },
         ],
+        placardSentence: 2,
         object: {
-          text: 'Five tiles climb like a staircase and tick themselves off one by one, while three brass beads wait together on the top step: accountability as a team sport. The small crate at the base is the standalone Android build.',
+          text: 'Two rows of lights mark completed practice sessions on a glass disc. A check-in from your partner crosses the gap after you miss a session.',
         },
         tags: ['React Native', 'Python', 'Expo EAS', 'Android', 'Gamification'],
       },
@@ -311,13 +316,50 @@ export const resume = {
           },
         ],
         object: {
-          text: 'Three coin stacks, income in brass, expenses in graphite and the budget in frosted glass, rise and fall but always stay in balance.',
+          text: 'Three stacks of round coins sit side by side: wide brass for income, narrow graphite for expenses, and frosted glass for the budget. The stacks rise and fall together on a ledger tray.',
         },
         tags: ['React', 'Node.js', 'MongoDB', 'ChatGPT API', 'Express'],
       },
     },
   ],
   volunteer: [
+    {
+      id: 'nsbe-mun',
+      kind: 'volunteer',
+      role: 'IT Lead',
+      org: 'NSBE MUN',
+      location: { city: "St. John's", region: 'NL' },
+      dates: { start: '2026-01', end: 'present' },
+      tense: 'present',
+      bullets: [
+        {
+          text: 'Maintain the chapter website after building and deploying it at nsbe-mun.ca.',
+          print: true,
+          priority: 1,
+        },
+      ],
+      exhibit: {
+        title: 'The Chapter Address',
+        caption:
+          'The website Emeka built, deployed and now maintains for the NSBE chapter at Memorial University.',
+        story: [
+          {
+            type: 'p',
+            text: 'In January 2026, Emeka became IT Lead for the Memorial University chapter of the National Society of Black Engineers. He built its website, launched it at nsbe-mun.ca, and continues to maintain it.',
+          },
+          {
+            type: 'p',
+            text: 'Insert the address tile to light up the chapter homepage. Turn the sculpture around to find the open service panel, a reminder that the work continues after launch.',
+          },
+        ],
+        placardSentence: 2,
+        object: {
+          text: 'A tile marked nsbe-mun.ca slides into the base. The glass lights up with the chapter homepage when the tile is fully seated.',
+        },
+        tags: ['Web Development', 'Deployment', 'Site Maintenance'],
+        links: [{ label: 'Visit the NSBE MUN website', href: 'https://nsbe-mun.ca/' }],
+      },
+    },
     {
       id: 'sdsj',
       kind: 'volunteer',
@@ -387,6 +429,7 @@ export const resume = {
             text: 'My studies have grounded me in algorithms, data structures, and the basics of compilers and operating systems. My co-op terms at Wailo, Mysa, and Nasdaq Verafin let me test those ideas against real products, and I treat the degree and the work as one continuous education.',
           },
         ],
+        placardSentence: 2,
         object: {
           text: 'A silicon die stands inside a brass scaffold. Each brass tier is a year of study still ahead; the tiers already taken down remain as glass outlines. The degree is expected in May 2027.',
         },
@@ -473,7 +516,7 @@ export const resume = {
       title: 'Volunteer & Leadership',
       after: 'mysa',
       side: 'right',
-      items: ['sdsj'],
+      items: ['nsbe-mun', 'sdsj'],
     },
   ],
 } satisfies ResumeInput;

@@ -1,5 +1,5 @@
 // Headshot crops and textures (`npm run media`, ARCHITECTURE §15.2). Reads the original
-// `assets-src/headshot.jpg` (1008 x 1792, never shipped) and writes the DOM images and the lobby
+// `assets-src/headshot.jpg` (800 x 1067, never shipped) and writes the DOM images and the desk
 // portrait textures into `public/images/`, where they are committed.
 //
 // Metadata: sharp drops EXIF (GPS included), ICC and XMP unless asked to keep them, and converts to
@@ -14,8 +14,10 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const SOURCE = join(ROOT, 'assets-src', 'headshot.jpg');
 export const OUT_DIR = join(ROOT, 'public', 'images');
 
-/** 4:5 crop from the top of the 1008 x 1792 original, as the WP-03 brief pins it. */
-const CROP = { left: 0, top: 360, width: 1008, height: 1260 };
+// Keep the hair and shoulders inside each opening and trim the studio ceiling above the head.
+const DOM_CROP = { left: 56, top: 145, width: 688, height: 860 };
+const DESK_CROP = { left: 70, top: 135, width: 660, height: 880 };
+export const DESK_TEXTURE_HEIGHT = 683; // 512 px wide on the 3:4 desk frame.
 /** EXPERIENCE §2.3: the duotone maps luminance from shadows #16161A to highlights #F2EDE4. */
 const SHADOW = [0x16, 0x16, 0x1a] as const;
 const HIGHLIGHT = [0xf2, 0xed, 0xe4] as const;
@@ -45,13 +47,18 @@ export const MEDIA_OUTPUTS: readonly MediaOutput[] = [
       format,
     })),
   ),
-  { file: 'headshot-texture-512.webp', width: 512, height: 640, format: 'webp' },
-  { file: 'headshot-texture-512-duotone.webp', width: 512, height: 640, format: 'webp' },
+  { file: 'headshot-texture-512.webp', width: 512, height: DESK_TEXTURE_HEIGHT, format: 'webp' },
+  {
+    file: 'headshot-texture-512-duotone.webp',
+    width: 512,
+    height: DESK_TEXTURE_HEIGHT,
+    format: 'webp',
+  },
 ];
 
 function crop(width: number, height: number): Sharp {
   return sharp(SOURCE)
-    .extract(CROP)
+    .extract(height === DESK_TEXTURE_HEIGHT ? DESK_CROP : DOM_CROP)
     .resize(width, height, { fit: 'fill', kernel: sharp.kernel.lanczos3 });
 }
 

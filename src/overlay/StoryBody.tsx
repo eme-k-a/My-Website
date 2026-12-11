@@ -13,9 +13,27 @@ import type { ExhibitId } from '../content/ids';
 import { content } from '../content/index';
 import { entryById, organizationOf, type ExhibitCard } from '../content/selectors';
 import type { StoryBlock } from '../content/types';
+import { MedalViews } from './MedalViews';
+import { hasDetailView } from './inspection';
+import { StaticObjectViews } from './StaticObjectViews';
 import { cardOf } from './model';
 import { neighbourOf } from './story';
 import styles from './ExhibitDialog.module.css';
+
+const studies = {
+  klarup: {
+    title: 'Someone Showed Up',
+    detail:
+      'Each light is a practice session. A pulse from your partner crosses the gap when you miss one.',
+    alt: 'Two rows of lights on a glass disc, with a dotted space on the upper row.',
+  },
+  verafin: {
+    title: 'Editions',
+    detail:
+      'Turn the report over and release the blue module to see which part of the report it supplies.',
+    alt: 'The back of a white report tile with two seated cartridges and a third blue cartridge pulled out.',
+  },
+} as const;
 
 interface WorkItem {
   text: string;
@@ -94,6 +112,7 @@ function StoryContent({ id, headingId, level, durationTestId, eyebrow = true }: 
   const card = cardOf(id) as ExhibitCard;
   const { exhibit } = entryById(content, id);
   const items = workItems(id);
+  const study = id === 'klarup' || id === 'verafin' ? studies[id] : null;
   const Title = level === 1 ? 'h1' : 'h2';
   const sub = level === 1 ? 2 : 3;
   const sid = (name: string) => `${headingId}-${name}`;
@@ -166,7 +185,31 @@ function StoryContent({ id, headingId, level, durationTestId, eyebrow = true }: 
       )}
       <Section id={sid('object')} title="The object" level={sub}>
         <p className={styles.prose}>{exhibit.object.text}</p>
+        {id === 'certifications' && <MedalViews group={sid('views')} />}
+        {(id === 'sdsj' || id === 'finance-tracker' || hasDetailView(id)) && (
+          <StaticObjectViews id={id} group={sid('views')} />
+        )}
       </Section>
+      {study && (
+        <Section id={sid('study')} title="Inspect the object" level={sub}>
+          <figure className={styles.figure}>
+            <img
+              src={`/studies/${id}.webp`}
+              width={626}
+              height={413}
+              alt={study.alt}
+              loading="lazy"
+            />
+            <figcaption>{study.detail}</figcaption>
+          </figure>
+          <a
+            className={styles.link}
+            href={`/studies/?from=${level === 2 ? 'museum' : 'classic'}#${id}`}
+          >
+            Inspect {study.title}
+          </a>
+        </Section>
+      )}
       {exhibit.links.length > 0 && (
         <ul className={styles.links}>
           {exhibit.links.map((link) => (
@@ -209,6 +252,7 @@ export function StoryArticle({ id }: { id: ExhibitId }) {
     <article id="story-static" data-testid={TEST_IDS.storyStatic} className={styles.static}>
       <StoryContent id={id} headingId="story-static-title" level={1} />
       <nav className={styles.staticNav} aria-label="More exhibits">
+        <p>Follow the timeline across the aisle and wings.</p>
         <ul>
           {newer && (
             <li>

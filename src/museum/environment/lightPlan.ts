@@ -2,7 +2,7 @@
 // Pure, so the unit tests pin it:
 // - `lightPlan(tier)`: what each tier gets, fixed at boot (3 real spotlights on high, 1 on medium
 //   and low; beam cones off on low; the reflector floor only on high). Only DPR adapts at runtime.
-// - Light targets: the portrait (lobby), every slot and the desk, each with its spotlight mount,
+// - Light targets: every exhibit slot and the desk, each with its spotlight mount,
 //   the point it aims at, its baked pool center and its temperature color from the age ramp.
 // - `assignLights(trackStops, stopIndex, tier)`: light 1 takes the current stop's target (or the
 //   next one ahead), on high lights 2 and 3 take the next two targets ahead.
@@ -14,19 +14,12 @@ import { BACKING_PANEL_SIZE, CASE_SIZE, slotOrigin, slotVariant } from '../exhib
 import { slotPlacard } from '../exhibits/_kit/placard';
 import type { QualityTier } from '../exhibits/_kit/types';
 import { stopRecipe } from './lightRecipe';
-import {
-  ARCH_Z,
-  LOBBY_CEILING,
-  type Layout,
-  type Room,
-  type Slot,
-  type Vec3,
-} from '../rail/layout';
+import { type Layout, type Room, type Slot, type Vec3 } from '../rail/layout';
 
 const light = tokens.light;
 
-/** A light target: an exhibit slot, the lobby portrait or the front desk. */
-export type TargetId = ExhibitId | 'portrait' | 'desk';
+/** A light target: an exhibit slot or the front desk. */
+export type TargetId = ExhibitId | 'desk';
 
 export interface SpotSpec {
   angle: number;
@@ -92,26 +85,15 @@ export function rampColor(t: number): string {
 
 /**
  * A target's temperature: exhibits by `layout.ageT` (wings use their door's t, Foundations 1),
- * the portrait like the lobby (`light-0`), the desk `light-1`.
+ * the desk `light-1`.
  */
 export function targetColor(layout: Layout, target: TargetId): string {
-  if (target === 'portrait') return rampColor(layout.ageT.lobby ?? 0);
   if (target === 'desk') return rampColor(layout.ageT.desk ?? 1 / 3);
   return rampColor(layout.ageT[target] ?? 0);
 }
 
 // ---------------------------------------------------------------------------------------------
 // Targets, mounts and aim points
-
-/**
- * Lobby portrait (EXPERIENCE §2.3): 0.8 x 1.0 m, facing +Z, right of the arch. Its center moved
- * from x 3.4 to 3.0 (F-031): on desktop the frame's right edge crossed the progress rail; at 3.0
- * it ends about 20 px left of the rail column (1440 x 900), still 0.5 m clear of the arch reveal.
- */
-export const PORTRAIT_CENTER: Vec3 = [3.0, 1.7, ARCH_Z + 0.05];
-export const PORTRAIT_SIZE = [0.8, 1.0] as const;
-/** Portrait spotlight (EXPERIENCE §5.5): 0.8 m left of, up from and out from the frame. */
-export const PORTRAIT_MOUNT: Vec3 = [PORTRAIT_CENTER[0] - 0.8, LOBBY_CEILING - 0.6, ARCH_Z + 1.4];
 
 /** Desk top height above the floor (the low walnut desk, Desk.tsx). */
 export const DESK_TOP_Y = 0.765;
@@ -171,7 +153,7 @@ export interface LightTarget {
   stop: StopId;
   /** Spotlight mount (EXPERIENCE §5.5). */
   mount: Vec3;
-  /** What the spotlight and the beam cone aim at: the slot center, the desk top, the portrait. */
+  /** What the spotlight and the beam cone aim at: the slot center or the desk top. */
   aim: Vec3;
   /** Temperature color (`#RRGGBB`). */
   color: string;
@@ -203,6 +185,9 @@ function slotMount(layout: Layout, slot: Slot, aim: Vec3): Vec3 {
   if (slot.track === 'main') return [aim[0], y, aim[2] + SPOT_OFFSET];
   // Wing plinths: toward the door side of the wing, at the plinth z.
   const toAisle = -Math.sign(slot.position[0]);
+  // Side-light the coin rims across their stack and graze the glass disc from its edge.
+  if (slot.id === 'finance-tracker') return [aim[0] + toAisle * 1.8, y, aim[2] + 1.25];
+  if (slot.id === 'klarup') return [aim[0] + toAisle * 0.9, y, aim[2] - 1.15];
   return [slot.position[0] + toAisle * SPOT_OFFSET, y, aim[2]];
 }
 
@@ -266,19 +251,9 @@ function roomOrThrow(layout: Layout, x: number, z: number, what: string): Room {
   return room;
 }
 
-/** Every light target in main-track order, then the wing items (portrait first, desk last on main). */
+/** Every light target in main-track order, then the wing items (desk last). */
 export function lightTargets(layout: Layout): LightTarget[] {
   const targets: LightTarget[] = [];
-  const lobby = roomOrThrow(layout, PORTRAIT_CENTER[0], PORTRAIT_CENTER[2], 'portrait');
-  targets.push({
-    id: 'portrait',
-    stop: 'lobby',
-    mount: [...PORTRAIT_MOUNT],
-    aim: [...PORTRAIT_CENTER],
-    color: targetColor(layout, 'portrait'),
-    pool: [PORTRAIT_CENTER[0], PORTRAIT_CENTER[2] + POOL_SHIFT],
-    wash: { ...washBehind(lobby, PORTRAIT_CENTER[0], PORTRAIT_CENTER[2], [0, -1]) },
-  });
   for (const slot of layout.slots) {
     const aim = slotAim(layout, slot);
     const room = roomOrThrow(layout, slot.position[0], slot.position[2], `slot '${slot.id}'`);
@@ -311,8 +286,9 @@ export function lightTargets(layout: Layout): LightTarget[] {
     targets.push({
       id: 'desk',
       stop: 'desk',
-      mount: [x, Math.min(room.ceiling - SPOT_CEILING_GAP, SPOT_MAX_Y), z + SPOT_OFFSET],
-      aim: [x, DESK_TOP_Y, z],
+      // Aim across the visitor-facing edge so the warm key also reaches the walnut front.
+      mount: [x - 0.8, Math.min(room.ceiling - SPOT_CEILING_GAP, SPOT_MAX_Y), z + 1.95],
+      aim: [x, DESK_TOP_Y - 0.08, z + 0.3],
       color: targetColor(layout, 'desk'),
       pool: [x, z + POOL_SHIFT],
       wash: washBehind(room, x, z, [0, -1]),
@@ -326,9 +302,9 @@ export function lightTargets(layout: Layout): LightTarget[] {
 
 const DOORS = new Set<string>(WING_IDS.map(doorId));
 
-/** The light target a stop owns: the lobby lights the portrait; doors own none. */
+/** The light target a stop owns: the entry and doors draw the eye to the next lit case. */
 export function targetOfStop(id: StopId): TargetId | null {
-  if (id === 'lobby') return 'portrait';
+  if (id === 'lobby') return null;
   if (DOORS.has(id)) return null;
   return id as TargetId;
 }

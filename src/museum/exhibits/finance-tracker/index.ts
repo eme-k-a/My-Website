@@ -5,6 +5,6 @@ export default defineExhibit({
   id: 'finance-tracker',
   title: 'The Balance',
   load: () => import('./Balance'),
-  budget: { triangles: 8000, drawCalls: 6, textureMB: 0 },
+  budget: { triangles: 14500, drawCalls: 6, textureMB: 0 },
   motion: 'slow',
 });

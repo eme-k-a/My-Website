@@ -3,35 +3,35 @@
 // library materials only, no lights, no text. One slow motion: every 6 s a ticket descends the
 // spindle and the stack sinks one pitch into the box, so 14 tickets always show. Under reduced
 // motion and ?test=1 the stack rests with no falling ticket. Measurements live in ./spindle.
-import { RoundedBox } from '@react-three/drei';
+// v1.3 Blender test: every part is modelled in assets-src/blender/cfia.py and loaded from
+// public/models/cfia/ with one baked AO atlas; the motion is unchanged.
 import { useFrame } from '@react-three/fiber';
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { DynamicDrawUsage, type InstancedMesh } from 'three';
-import { useExhibitClock, useMaterial, type ExhibitProps } from '../_kit';
-import {
-  BOX,
-  BOX_TOP,
-  createSpindleDriver,
-  DISC,
-  ROD,
-  STAMP,
-  TICKET,
-  TICKET_COUNT,
-  TIP,
-} from './spindle';
-
-const ROD_HEIGHT = ROD.top - ROD.bottom;
+import { useBlenderScene, useExhibitClock, useMaterialInstance, type ExhibitProps } from '../_kit';
+import { createSpindleDriver, motionEnvelope, PART_MATERIALS, TICKET_COUNT } from './spindle';
 
 export default function TicketSpindle({ runtime }: ExhibitProps) {
-  const walnut = useMaterial('walnut');
-  const brass = useMaterial('brass');
-  const paper = useMaterial('paper');
-  const graphite = useMaterial('ceramicGraphite');
+  const model = useBlenderScene('cfia', 'cfia', runtime.tier);
+  // Each part's library material by name, as its own instance so the baked AO can be added.
+  const walnut = useMaterialInstance(PART_MATERIALS.box);
+  const brass = useMaterialInstance(PART_MATERIALS.spindle);
+  const paper = useMaterialInstance(PART_MATERIALS.ticket);
+  const graphite = useMaterialInstance(PART_MATERIALS.stamp);
   const clock = useExhibitClock();
   const tickets = useRef<InstancedMesh>(null);
   const stamps = useRef<InstancedMesh>(null);
   const driver = useMemo(() => createSpindleDriver(), []);
   const reducedMotion = runtime.reducedMotion;
+
+  // The AO is on every material before the kit compiles and reveals the exhibit.
+  useLayoutEffect(() => {
+    for (const material of [walnut, brass, paper, graphite]) {
+      material.aoMap = model.aoMap;
+      material.aoMapIntensity = 1;
+      material.needsUpdate = true;
+    }
+  }, [walnut, brass, paper, graphite, model.aoMap]);
 
   // The first pose is in place before the kit compiles and reveals the exhibit.
   useLayoutEffect(() => {
@@ -40,6 +40,9 @@ export default function TicketSpindle({ runtime }: ExhibitProps) {
     if (!t || !s) return;
     t.instanceMatrix.setUsage(DynamicDrawUsage);
     s.instanceMatrix.setUsage(DynamicDrawUsage);
+    // Culled as one envelope at other stops (the Blender tickets are 6,300 triangles in all).
+    t.boundingSphere = motionEnvelope();
+    s.boundingSphere = motionEnvelope();
     driver.apply(t, s, clock.current, reducedMotion);
   }, [driver, clock, reducedMotion]);
 
@@ -52,42 +55,18 @@ export default function TicketSpindle({ runtime }: ExhibitProps) {
 
   return (
     <group name="ticket-spindle">
-      <RoundedBox
-        name="box"
-        args={BOX.size}
-        radius={BOX.radius}
-        smoothness={BOX.smoothness}
-        bevelSegments={BOX.bevelSegments}
-        position={BOX.center}
-        material={walnut}
-      />
-      <mesh name="disc" position-y={BOX_TOP + DISC.height / 2} material={brass}>
-        <cylinderGeometry args={[DISC.radius, DISC.radius, DISC.height, DISC.segments]} />
-      </mesh>
-      <mesh name="rod" position-y={ROD.bottom + ROD_HEIGHT / 2} material={brass}>
-        <cylinderGeometry args={[ROD.radius, ROD.radius, ROD_HEIGHT, ROD.segments]} />
-      </mesh>
-      <mesh name="tip" position-y={ROD.top + TIP.height / 2} material={brass}>
-        <coneGeometry args={[TIP.radius, TIP.height, TIP.segments]} />
-      </mesh>
+      <mesh name="box" geometry={model.geometry.box} material={walnut} />
+      <mesh name="spindle" geometry={model.geometry.spindle} material={brass} />
       <instancedMesh
         ref={tickets}
         name="tickets"
-        args={[undefined, undefined, TICKET_COUNT]}
-        material={paper}
-        frustumCulled={false}
-      >
-        <boxGeometry args={TICKET.size} />
-      </instancedMesh>
+        args={[model.geometry.ticket, paper, TICKET_COUNT]}
+      />
       <instancedMesh
         ref={stamps}
         name="stamps"
-        args={[undefined, undefined, TICKET_COUNT]}
-        material={graphite}
-        frustumCulled={false}
-      >
-        <boxGeometry args={STAMP.size} />
-      </instancedMesh>
+        args={[model.geometry.stamp, graphite, TICKET_COUNT]}
+      />
     </group>
   );
 }

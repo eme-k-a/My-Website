@@ -80,7 +80,6 @@ describe('warmth by age (EXPERIENCE §6.9 table)', () => {
       ['cfia', ramp[3]],
       ['mun', ramp[3]],
       ['certifications', ramp[3]],
-      ['portrait', ramp[0]],
       ['desk', ramp[1]],
       // Wings take their door's t: projects 1/6 (between light-0 and light-1), volunteer 1/2.
       ['klarup', mix(ramp[0], ramp[1], 0.5)],
@@ -95,21 +94,21 @@ describe('warmth by age (EXPERIENCE §6.9 table)', () => {
 describe('light targets (EXPERIENCE §5.5, §6.8)', () => {
   const targets = new Map(lightTargets(layout).map((t) => [t.id, t]));
 
-  it('lists the portrait, every slot and the desk', () => {
-    expect(targets.size).toBe(layout.slots.length + 2);
-    expect(lightTargets(layout)[0]!.id).toBe('portrait');
+  it('lights every slot and the desk', () => {
+    expect(targets.size).toBe(layout.slots.length + 1);
     expect(lightTargets(layout).at(-1)!.id).toBe('desk');
   });
 
   it('mounts each spotlight as EXPERIENCE §5.5 says and aims it at its target', () => {
     const expected: [TargetId, Vec3, Vec3][] = [
-      ['portrait', [2.2, 5.4, -2.6], [3.0, 1.7, -3.95]],
       ['verafin', [2.4, 4.6, -9.4], [2.4, 1.35, -10]],
-      ['klarup', [-8.4, 3.7, -13.8], [-9, 1.35, -13.8]],
-      ['sdsj', [8.4, 3.7, -30.2], [9, 1.35, -30.2]],
+      ['klarup', [-8.1, 3.7, -14.95], [-9, 1.35, -13.8]],
+      ['finance-tracker', [-7.2, 3.7, -16.95], [-9, 1.35, -18.2]],
+      ['nsbe-mun', [8.4, 3.7, -30.2], [9, 1.35, -30.2]],
+      ['sdsj', [8.4, 3.7, -25.8], [9, 1.35, -25.8]],
       ['mun', [-2.5, 4.6, -56.4], [-2.5, 1.25, -57]],
       ['certifications', [4.4, 4.6, -57], [5.85, 1.6, -57]],
-      ['desk', [0, 3.7, -66.9], [0, 0.765, -67.5]],
+      ['desk', [-0.8, 3.7, -65.55], [0, 0.685, -67.2]],
     ];
     for (const [id, mount, aim] of expected) {
       const t = targets.get(id)!;
@@ -130,14 +129,13 @@ describe('light targets (EXPERIENCE §5.5, §6.8)', () => {
     expect(targets.get('verafin')!.wash).toMatchObject({ axis: 'z', at: 3.5, normal: [-1, 0] });
     expect(targets.get('klarup')!.wash).toMatchObject({ axis: 'z', at: -11.5, normal: [1, 0] });
     expect(targets.get('certifications')!.wash).toMatchObject({ axis: 'z', at: 6 });
-    expect(targets.get('portrait')!.wash).toMatchObject({ axis: 'x', at: -4, normal: [0, 1] });
     expect(targets.get('desk')!.wash).toMatchObject({ axis: 'x', at: -70, normal: [0, 1] });
   });
 });
 
 describe('assignment on arrival (EXPERIENCE §6.8)', () => {
-  it('maps stops to targets: lobby the portrait, doors none', () => {
-    expect(targetOfStop('lobby')).toBe('portrait');
+  it('maps the lobby and doors to the next case', () => {
+    expect(targetOfStop('lobby')).toBeNull();
     expect(targetOfStop('projects-door')).toBeNull();
     expect(targetOfStop('volunteer-door')).toBeNull();
     expect(targetOfStop('verafin')).toBe('verafin');
@@ -145,7 +143,7 @@ describe('assignment on arrival (EXPERIENCE §6.8)', () => {
   });
 
   it('lights the current target, or the next one ahead, on medium and low', () => {
-    expect(assignLights(main, at(main, 'lobby'), 'medium')).toEqual(['portrait']);
+    expect(assignLights(main, at(main, 'lobby'), 'medium')).toEqual(['verafin']);
     expect(assignLights(main, at(main, 'verafin'), 'low')).toEqual(['verafin']);
     expect(assignLights(main, at(main, 'projects-door'), 'medium')).toEqual(['mysa']);
     expect(assignLights(main, at(main, 'volunteer-door'), 'medium')).toEqual(['wailo']);
@@ -154,7 +152,7 @@ describe('assignment on arrival (EXPERIENCE §6.8)', () => {
   });
 
   it('gives lights 2 and 3 the next two targets ahead on high', () => {
-    expect(assignLights(main, at(main, 'lobby'), 'high')).toEqual(['portrait', 'verafin', 'mysa']);
+    expect(assignLights(main, at(main, 'lobby'), 'high')).toEqual(['verafin', 'mysa', 'wailo']);
     expect(assignLights(main, at(main, 'projects-door'), 'high')).toEqual([
       'mysa',
       'wailo',
@@ -173,7 +171,7 @@ describe('assignment on arrival (EXPERIENCE §6.8)', () => {
   });
 
   it('keeps a light on a target it already holds and moves only the others', () => {
-    expect(matchLights(['portrait', 'verafin', 'mysa'], ['verafin', 'mysa', 'wailo'])).toEqual([
+    expect(matchLights(['cfia', 'verafin', 'mysa'], ['verafin', 'mysa', 'wailo'])).toEqual([
       'wailo',
       'verafin',
       'mysa',

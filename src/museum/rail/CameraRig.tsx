@@ -59,6 +59,7 @@ import {
   WING_HEAD_BOTTOM,
   wingPortraitY,
 } from './framing';
+import { createDragLook } from './dragLook';
 import { gazeAt } from './gaze';
 import {
   installParallax,
@@ -436,6 +437,7 @@ export function CameraRig() {
   const get = useThree((s) => s.get);
   const invalidate = useThree((s) => s.invalidate);
   const [test] = useState(() => testParams(window.location.search).test);
+  const [dragLook] = useState(createDragLook);
   const onWingHeadResize = () => {
     if (measureWingHead()) invalidate();
   };
@@ -447,6 +449,7 @@ export function CameraRig() {
     requested = false;
     rig.wokeAt = null;
     const offWaker = setWaker(invalidate);
+    const offDragLook = dragLook.install(invalidate);
     const offParallax = installParallax(invalidate);
     // A story opening or closing starts the dolly and the framing change: ask for frames. A
     // compile that ends or `ready` turning true may complete a settle while the camera is
@@ -502,14 +505,16 @@ export function CameraRig() {
       rig.attached = false;
       finishGlide();
       offWaker();
+      offDragLook();
       offParallax();
       offStore();
       unregister();
     };
-  }, [get, invalidate]);
+  }, [get, invalidate, dragLook]);
 
   useFrame(({ camera, size }, delta) => {
     const state = useMuseum.getState();
+    const manualLook = dragLook.sample();
     const glide = rig.glide;
     const now = performance.now();
     const dt = rigStep(delta, requested, rig.wokeAt === null ? null : (now - rig.wokeAt) / 1000);
@@ -589,7 +594,10 @@ export function CameraRig() {
     })
       ? parallaxAngles(pointer.nx, pointer.ny)
       : { yaw: 0, pitch: 0 };
-    if (state.reducedMotion) {
+    if (manualLook) {
+      sway.yaw = manualLook.yaw;
+      sway.pitch = manualLook.pitch;
+    } else if (state.reducedMotion || jump) {
       sway.yaw = 0;
       sway.pitch = 0;
     } else {
@@ -676,7 +684,9 @@ export function CameraRig() {
       framing = shift.x !== goal.x || shift.y !== goal.y;
     }
     const animating =
-      framing || dollying || sway.yaw !== swayGoal.yaw || sway.pitch !== swayGoal.pitch;
+      framing ||
+      dollying ||
+      (!manualLook && (sway.yaw !== swayGoal.yaw || sway.pitch !== swayGoal.pitch));
 
     const gliding = rig.glide !== null || (held !== null && hold.cutting);
     const index = settledStop({

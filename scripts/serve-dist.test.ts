@@ -10,7 +10,14 @@ import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { headerRules, IMMUTABLE, PDF_DISPOSITION, REVALIDATE, serializeHeaders } from './headers';
-import { acceptsGzip, headersFor, parsePort, resolvePath, serveDist } from './serve-dist';
+import {
+  acceptsGzip,
+  contentType,
+  headersFor,
+  parsePort,
+  resolvePath,
+  serveDist,
+} from './serve-dist';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const HASH = '47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=';
@@ -220,5 +227,13 @@ describe('command line', () => {
     } finally {
       child.kill('SIGTERM');
     }
+  });
+});
+
+describe('contentType', () => {
+  it('serves glTF models with their registered types (v1.3 pipeline)', () => {
+    expect(contentType('/models/klarup/klarup-foot.glb')).toBe('model/gltf-binary');
+    expect(contentType('scene.gltf')).toBe('model/gltf+json');
+    expect(contentType('ao.webp')).toBe('image/webp');
   });
 });

@@ -75,8 +75,8 @@ describe('ids, order and wings', () => {
     expect(starts).toEqual([...starts].sort().reverse());
   });
 
-  it('the volunteer wing holds only sdsj', () => {
-    expect(content.volunteer.map((e) => e.id)).toEqual(['sdsj']);
+  it('the volunteer wing lists NSBE MUN and SDSJ, newest first', () => {
+    expect(content.volunteer.map((e) => e.id)).toEqual(['nsbe-mun', 'sdsj']);
     const starts = content.volunteer.map((e) => e.dates.start);
     expect(starts).toEqual([...starts].sort().reverse());
   });
@@ -219,8 +219,12 @@ describe('tense', () => {
 
   it('ongoing roles are present tense and finished roles past tense', () => {
     for (const e of [...content.experiences, ...content.volunteer]) {
-      expect(e.tense, e.id).toBe(isCurrent(e, OCT_2026) ? 'present' : 'past');
+      // A role with a fixed end may move to past tense before it ends: Verafin did with the
+      // v1.3 release (2026-12-10). Ongoing roles stay present; ended roles must be past.
+      if (e.dates?.end === 'present') expect(e.tense, e.id).toBe('present');
+      else if (!isCurrent(e, OCT_2026)) expect(e.tense, e.id).toBe('past');
     }
+    expect(content.experiences.find((e) => e.id === 'verafin')?.tense).toBe('past');
     for (const p of content.projects) expect(p.tense, p.id).toBe('past');
   });
 
@@ -233,11 +237,9 @@ describe('tense', () => {
     }
   });
 
-  it('checkTemporal passes at 2026-10-15 and fails for verafin at 2027-01-05', () => {
+  it('checkTemporal passes at 2026-10-15 and at 2027-01-05 (Verafin is past tense)', () => {
     expect(checkTemporal(content, OCT_2026)).toEqual([]);
-    const errors = checkTemporal(content, JAN_2027);
-    expect(errors).toHaveLength(1);
-    expect(errors[0]).toMatch(/^verafin: /);
+    expect(checkTemporal(content, JAN_2027)).toEqual([]);
   });
 });
 
@@ -252,12 +254,13 @@ describe('exhibits', () => {
 
   it('artwork titles follow EXPERIENCE §4', () => {
     expect(Object.fromEntries(entries.map((e) => [e.id, e.exhibit.title]))).toEqual({
-      verafin: 'The Reporting Engine',
+      verafin: 'Editions',
       mysa: 'Warm Start',
       wailo: 'The Deep Link',
       cfia: 'The Ticket Spindle',
-      klarup: 'The Climb',
+      klarup: 'Someone Showed Up',
       'finance-tracker': 'The Balance',
+      'nsbe-mun': 'The Chapter Address',
       sdsj: 'The Round Table',
       mun: 'Work in Progress',
       certifications: 'The Medal Cabinet',

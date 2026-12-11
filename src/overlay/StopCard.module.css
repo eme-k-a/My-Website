@@ -130,7 +130,7 @@
 }
 
 .medium,
-.caption {
+.objectDetail {
   margin: 8px 0 0;
   font-size: var(--type-small);
   line-height: var(--lh-small);
@@ -142,7 +142,7 @@
   color: var(--paper-ink-2);
 }
 
-.caption {
+.objectDetail {
   color: var(--paper-ink-2);
 }
 
@@ -242,7 +242,7 @@
  * top sits above it even at 360 x 640 (CameraRig frames the desk into the band between the HUD and
  * this card's measured top, framing.ts `deskPortraitY`). The closing line is dropped, the body
  * uses the small size, and the links sit in two columns (Email me and LinkedIn, the PDF and
- * GitHub, then Walk the aisle again), each still a 44 px target. Without JS or in classic mode the
+ * GitHub, then Walk again), each still a 44 px target. Without JS or in classic mode the
  * card is the page, and it keeps the full layout.
  */
 @media (orientation: portrait) and (max-width: 639px) {
@@ -262,6 +262,12 @@
     align-items: center;
     gap: 0 12px;
     margin-top: 10px;
+  }
+
+  :global(html[data-mode='museum']) .deskLinks a {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   :global(html[data-mode='museum']) .desk .deskLinks li:first-child {
@@ -284,14 +290,16 @@
 }
 
 /*
- * Phones: Medium and Caption are hidden below 480 px (EXPERIENCE §5.8, §9.2). The card stays short
+ * Phones: secondary résumé metadata stays in the story below 480 px (EXPERIENCE §5.8, §9.2). The card stays short
  * so the case above it is never covered, down to 360 x 640 (G3: the sdsj card met the case floor).
  * The reserved "Installation in progress" line moves out of the flow, beside "Read the story", so
  * it costs no height and still never shifts the card.
  */
 @media (max-width: 479px) {
   .medium,
-  .caption {
+  .role,
+  .org,
+  .dates {
     display: none;
   }
 
@@ -313,6 +321,10 @@
 
   .actions {
     margin-top: 12px;
+  }
+
+  .status:empty {
+    pointer-events: none;
   }
 
   .status {
@@ -359,7 +371,9 @@
   }
 
   .medium,
-  .caption {
+  .role,
+  .org,
+  .dates {
     display: none;
   }
 }

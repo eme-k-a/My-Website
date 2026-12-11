@@ -1,0 +1,4043 @@
+{
+  "date": "2026-12-11",
+  "commit": "f7f775be0982b50348245a3e4974ac81152ac914",
+  "dirty": false,
+  "version": "1.3.0",
+  "stops": [
+    "lobby",
+    "verafin",
+    "projects-door",
+    "klarup",
+    "finance-tracker",
+    "mysa",
+    "volunteer-door",
+    "nsbe-mun",
+    "sdsj",
+    "wailo",
+    "cfia",
+    "mun",
+    "certifications",
+    "desk"
+  ],
+  "dialogs": [
+    "verafin",
+    "klarup",
+    "finance-tracker",
+    "mysa",
+    "nsbe-mun",
+    "sdsj",
+    "wailo",
+    "cfia",
+    "mun",
+    "certifications"
+  ],
+  "viewports": {
+    "desktop": {
+      "tier": "high",
+      "size": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "url": "/?test=1&mode=museum&tier=high",
+      "load": {
+        "readyMs": 7842,
+        "firstLoadKB": 580,
+        "walkKB": 1183
+      },
+      "stops": {
+        "lobby": {
+          "png": "lobby-desktop.png",
+          "stats": {
+            "calls": 111,
+            "triangles": 15361,
+            "geometries": 70,
+            "textures": 23,
+            "programs": 36,
+            "textureMB": 9.612308502197266,
+            "frames": 11,
+            "dpr": 1,
+            "tier": "high",
+            "track": "main",
+            "mounted": [
+              "verafin"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0,
+                1.6,
+                4
+              ],
+              "target": [
+                0,
+                1.6,
+                -10
+              ]
+            },
+            "progress": {
+              "target": 0,
+              "current": 0
+            }
+          }
+        },
+        "verafin": {
+          "png": "verafin-desktop.png",
+          "stats": {
+            "calls": 75,
+            "triangles": 12855,
+            "geometries": 88,
+            "textures": 27,
+            "programs": 38,
+            "textureMB": 15.445641835530598,
+            "frames": 18,
+            "dpr": 1,
+            "tier": "high",
+            "track": "main",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "klarup"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0.6,
+                1.6,
+                -7.2
+              ],
+              "target": [
+                2.400000000000001,
+                1.35,
+                -10
+              ]
+            },
+            "progress": {
+              "target": 1,
+              "current": 1
+            }
+          }
+        },
+        "projects-door": {
+          "png": "projects-door-desktop.png",
+          "stats": {
+            "calls": 64,
+            "triangles": 51501,
+            "geometries": 97,
+            "textures": 30,
+            "programs": 40,
+            "textureMB": 15.695641835530598,
+            "frames": 32,
+            "dpr": 1,
+            "tier": "high",
+            "track": "main",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "klarup",
+              "finance-tracker"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0,
+                1.6,
+                -14.2
+              ],
+              "target": [
+                -3.5000000000000004,
+                1.5,
+                -16
+              ]
+            },
+            "progress": {
+              "target": 2,
+              "current": 2
+            }
+          }
+        },
+        "klarup": {
+          "png": "klarup-desktop.png",
+          "stats": {
+            "calls": 45,
+            "triangles": 21731,
+            "geometries": 97,
+            "textures": 30,
+            "programs": 40,
+            "textureMB": 15.695641835530598,
+            "frames": 36,
+            "dpr": 1,
+            "tier": "high",
+            "track": "projects",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "klarup",
+              "finance-tracker"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -5.6,
+                1.6,
+                -14.6
+              ],
+              "target": [
+                -9,
+                1.35,
+                -13.799999999999999
+              ]
+            },
+            "progress": {
+              "target": 1,
+              "current": 1
+            }
+          }
+        },
+        "finance-tracker": {
+          "png": "finance-tracker-desktop.png",
+          "stats": {
+            "calls": 36,
+            "triangles": 24547,
+            "geometries": 95,
+            "textures": 30,
+            "programs": 40,
+            "textureMB": 15.695641835530598,
+            "frames": 50,
+            "dpr": 1,
+            "tier": "high",
+            "track": "projects",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "klarup",
+              "finance-tracker"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -5.6,
+                1.6,
+                -17.4
+              ],
+              "target": [
+                -9,
+                1.35,
+                -18.2
+              ]
+            },
+            "progress": {
+              "target": 2,
+              "current": 2
+            }
+          }
+        },
+        "mysa": {
+          "png": "mysa-desktop.png",
+          "stats": {
+            "calls": 65,
+            "triangles": 17083,
+            "geometries": 110,
+            "textures": 34,
+            "programs": 40,
+            "textureMB": 20.974694569905598,
+            "frames": 66,
+            "dpr": 1,
+            "tier": "high",
+            "track": "main",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "wailo",
+              "klarup",
+              "finance-tracker",
+              "nsbe-mun"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -0.6,
+                1.6,
+                -19.2
+              ],
+              "target": [
+                -2.400000000000001,
+                1.35,
+                -22
+              ]
+            },
+            "progress": {
+              "target": 3,
+              "current": 3
+            }
+          }
+        },
+        "volunteer-door": {
+          "png": "volunteer-door-desktop.png",
+          "stats": {
+            "calls": 68,
+            "triangles": 12215,
+            "geometries": 126,
+            "textures": 39,
+            "programs": 43,
+            "textureMB": 26.80802790323893,
+            "frames": 81,
+            "dpr": 1,
+            "tier": "high",
+            "track": "main",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "wailo",
+              "cfia",
+              "klarup",
+              "finance-tracker",
+              "nsbe-mun",
+              "sdsj"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0,
+                1.6,
+                -26.2
+              ],
+              "target": [
+                3.5000000000000004,
+                1.5,
+                -28
+              ]
+            },
+            "progress": {
+              "target": 4,
+              "current": 4
+            }
+          }
+        },
+        "nsbe-mun": {
+          "png": "nsbe-mun-desktop.png",
+          "stats": {
+            "calls": 39,
+            "triangles": 10367,
+            "geometries": 117,
+            "textures": 37,
+            "programs": 43,
+            "textureMB": 26.55802790323893,
+            "frames": 85,
+            "dpr": 1,
+            "tier": "high",
+            "track": "volunteer",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "wailo",
+              "cfia",
+              "klarup",
+              "nsbe-mun",
+              "sdsj"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                5.6,
+                1.6,
+                -29.4
+              ],
+              "target": [
+                9,
+                1.35,
+                -30.2
+              ]
+            },
+            "progress": {
+              "target": 1,
+              "current": 1
+            }
+          }
+        },
+        "sdsj": {
+          "png": "sdsj-desktop.png",
+          "stats": {
+            "calls": 40,
+            "triangles": 11031,
+            "geometries": 99,
+            "textures": 32,
+            "programs": 41,
+            "textureMB": 20.724694569905598,
+            "frames": 99,
+            "dpr": 1,
+            "tier": "high",
+            "track": "volunteer",
+            "mounted": [
+              "mysa",
+              "wailo",
+              "cfia",
+              "nsbe-mun",
+              "sdsj"
+            ],
+            "exhibits": {
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                5.6,
+                1.6,
+                -26.6
+              ],
+              "target": [
+                9.000000000000002,
+                1.35,
+                -25.799999999999997
+              ]
+            },
+            "progress": {
+              "target": 2,
+              "current": 2
+            }
+          }
+        },
+        "wailo": {
+          "png": "wailo-desktop.png",
+          "stats": {
+            "calls": 65,
+            "triangles": 15797,
+            "geometries": 113,
+            "textures": 34,
+            "programs": 41,
+            "textureMB": 20.974694569905598,
+            "frames": 114,
+            "dpr": 1,
+            "tier": "high",
+            "track": "main",
+            "mounted": [
+              "mysa",
+              "wailo",
+              "cfia",
+              "nsbe-mun",
+              "sdsj",
+              "mun"
+            ],
+            "exhibits": {
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0.6,
+                1.6,
+                -31.2
+              ],
+              "target": [
+                2.400000000000001,
+                1.35,
+                -34
+              ]
+            },
+            "progress": {
+              "target": 5,
+              "current": 5
+            }
+          }
+        },
+        "cfia": {
+          "png": "cfia-desktop.png",
+          "stats": {
+            "calls": 78,
+            "triangles": 30943,
+            "geometries": 117,
+            "textures": 35,
+            "programs": 44,
+            "textureMB": 20.974694569905598,
+            "frames": 126,
+            "dpr": 1,
+            "tier": "high",
+            "track": "main",
+            "mounted": [
+              "mysa",
+              "wailo",
+              "cfia",
+              "nsbe-mun",
+              "sdsj",
+              "mun",
+              "certifications"
+            ],
+            "exhibits": {
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              },
+              "certifications": {
+                "triangles": 4596,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -0.6,
+                1.6,
+                -43.2
+              ],
+              "target": [
+                -2.4000000000000004,
+                1.35,
+                -46
+              ]
+            },
+            "progress": {
+              "target": 6,
+              "current": 6
+            }
+          }
+        },
+        "mun": {
+          "png": "mun-desktop.png",
+          "stats": {
+            "calls": 59,
+            "triangles": 20675,
+            "geometries": 106,
+            "textures": 33,
+            "programs": 44,
+            "textureMB": 20.724694569905598,
+            "frames": 137,
+            "dpr": 1,
+            "tier": "high",
+            "track": "main",
+            "mounted": [
+              "mysa",
+              "wailo",
+              "cfia",
+              "nsbe-mun",
+              "mun",
+              "certifications"
+            ],
+            "exhibits": {
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              },
+              "certifications": {
+                "triangles": 4596,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -0.3,
+                1.6,
+                -54.4
+              ],
+              "target": [
+                -2.5,
+                1.25,
+                -57
+              ]
+            },
+            "progress": {
+              "target": 7,
+              "current": 7
+            }
+          }
+        },
+        "certifications": {
+          "png": "certifications-desktop.png",
+          "stats": {
+            "calls": 41,
+            "triangles": 16501,
+            "geometries": 93,
+            "textures": 28,
+            "programs": 44,
+            "textureMB": 15.445641835530598,
+            "frames": 151,
+            "dpr": 1,
+            "tier": "high",
+            "track": "main",
+            "mounted": [
+              "wailo",
+              "cfia",
+              "mun",
+              "certifications"
+            ],
+            "exhibits": {
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              },
+              "certifications": {
+                "triangles": 4596,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                2.2,
+                1.6,
+                -57
+              ],
+              "target": [
+                5.85,
+                1.6,
+                -57
+              ]
+            },
+            "progress": {
+              "target": 8,
+              "current": 8
+            }
+          }
+        },
+        "desk": {
+          "png": "desk-desktop.png",
+          "stats": {
+            "calls": 45,
+            "triangles": 15107,
+            "geometries": 93,
+            "textures": 28,
+            "programs": 44,
+            "textureMB": 15.445641835530598,
+            "frames": 164,
+            "dpr": 1,
+            "tier": "high",
+            "track": "main",
+            "mounted": [
+              "wailo",
+              "cfia",
+              "mun",
+              "certifications"
+            ],
+            "exhibits": {
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              },
+              "certifications": {
+                "triangles": 4596,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0,
+                1.6,
+                -64
+              ],
+              "target": [
+                0,
+                1.1,
+                -67.5
+              ]
+            },
+            "progress": {
+              "target": 9,
+              "current": 9
+            }
+          }
+        }
+      },
+      "dialogs": {
+        "verafin": {
+          "png": "verafin-dialog-desktop.png"
+        },
+        "klarup": {
+          "png": "klarup-dialog-desktop.png"
+        },
+        "finance-tracker": {
+          "png": "finance-tracker-dialog-desktop.png"
+        },
+        "mysa": {
+          "png": "mysa-dialog-desktop.png"
+        },
+        "nsbe-mun": {
+          "png": "nsbe-mun-dialog-desktop.png"
+        },
+        "sdsj": {
+          "png": "sdsj-dialog-desktop.png"
+        },
+        "wailo": {
+          "png": "wailo-dialog-desktop.png"
+        },
+        "cfia": {
+          "png": "cfia-dialog-desktop.png"
+        },
+        "mun": {
+          "png": "mun-dialog-desktop.png"
+        },
+        "certifications": {
+          "png": "certifications-dialog-desktop.png"
+        }
+      },
+      "axe": {
+        "lobby": [],
+        "verafin": [],
+        "dialog-verafin": [],
+        "projects-door": [],
+        "klarup": [],
+        "dialog-klarup": [],
+        "finance-tracker": [],
+        "dialog-finance-tracker": [],
+        "mysa": [],
+        "dialog-mysa": [],
+        "volunteer-door": [],
+        "nsbe-mun": [],
+        "dialog-nsbe-mun": [],
+        "sdsj": [],
+        "dialog-sdsj": [],
+        "wailo": [],
+        "dialog-wailo": [],
+        "cfia": [],
+        "dialog-cfia": [],
+        "mun": [],
+        "dialog-mun": [],
+        "certifications": [],
+        "dialog-certifications": [],
+        "desk": []
+      },
+      "errors": [],
+      "durationS": 88
+    },
+    "laptop": {
+      "tier": "medium",
+      "size": {
+        "width": 1280,
+        "height": 720,
+        "deviceScaleFactor": 1
+      },
+      "url": "/?test=1&mode=museum&tier=medium",
+      "load": {
+        "readyMs": 5055,
+        "firstLoadKB": 580,
+        "walkKB": 1116
+      },
+      "stops": {
+        "lobby": {
+          "png": "lobby-laptop.png",
+          "stats": {
+            "calls": 55,
+            "triangles": 7700,
+            "geometries": 69,
+            "textures": 18,
+            "programs": 19,
+            "textureMB": 9.612308502197266,
+            "frames": 10,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "verafin"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0,
+                1.6,
+                4
+              ],
+              "target": [
+                0,
+                1.6,
+                -10
+              ]
+            },
+            "progress": {
+              "target": 0,
+              "current": 0
+            }
+          }
+        },
+        "verafin": {
+          "png": "verafin-laptop.png",
+          "stats": {
+            "calls": 53,
+            "triangles": 12394,
+            "geometries": 90,
+            "textures": 22,
+            "programs": 21,
+            "textureMB": 11.4456418355306,
+            "frames": 15,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "klarup"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0.5999754303508715,
+                1.6,
+                -7.201534009120787
+              ],
+              "target": [
+                2.3999962008235816,
+                1.3500004149991898,
+                -10.000005275535662
+              ]
+            },
+            "progress": {
+              "target": 1.0002604166666667,
+              "current": 1.0002604166666667
+            }
+          }
+        },
+        "projects-door": {
+          "png": "projects-door-laptop.png",
+          "stats": {
+            "calls": 36,
+            "triangles": 31016,
+            "geometries": 98,
+            "textures": 25,
+            "programs": 22,
+            "textureMB": 11.6956418355306,
+            "frames": 33,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "klarup",
+              "finance-tracker"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -0.00013218794513127733,
+                1.6,
+                -14.201285139520806
+              ],
+              "target": [
+                -3.4999951681378425,
+                1.5000001659996758,
+                -16.000006907719833
+              ]
+            },
+            "progress": {
+              "target": 2.000260416666667,
+              "current": 2.000260416666667
+            }
+          }
+        },
+        "klarup": {
+          "png": "klarup-laptop.png",
+          "stats": {
+            "calls": 27,
+            "triangles": 16614,
+            "geometries": 98,
+            "textures": 25,
+            "programs": 22,
+            "textureMB": 11.6956418355306,
+            "frames": 37,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "projects",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "klarup",
+              "finance-tracker"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -5.6,
+                1.6,
+                -14.6
+              ],
+              "target": [
+                -9,
+                1.35,
+                -13.799999999999999
+              ]
+            },
+            "progress": {
+              "target": 1,
+              "current": 1
+            }
+          }
+        },
+        "finance-tracker": {
+          "png": "finance-tracker-laptop.png",
+          "stats": {
+            "calls": 20,
+            "triangles": 19454,
+            "geometries": 96,
+            "textures": 25,
+            "programs": 22,
+            "textureMB": 11.6956418355306,
+            "frames": 57,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "projects",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "klarup",
+              "finance-tracker"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -5.6,
+                1.6,
+                -17.4
+              ],
+              "target": [
+                -9,
+                1.35,
+                -18.2
+              ]
+            },
+            "progress": {
+              "target": 2,
+              "current": 2
+            }
+          }
+        },
+        "mysa": {
+          "png": "mysa-laptop.png",
+          "stats": {
+            "calls": 30,
+            "triangles": 10148,
+            "geometries": 106,
+            "textures": 29,
+            "programs": 22,
+            "textureMB": 16.9746945699056,
+            "frames": 78,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "wailo",
+              "klarup",
+              "finance-tracker",
+              "nsbe-mun"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -0.6000332426508241,
+                1.6,
+                -19.201967379497255
+              ],
+              "target": [
+                -2.399996203204849,
+                1.3500004149991898,
+                -22.00000527602902
+              ]
+            },
+            "progress": {
+              "target": 3.000260416666667,
+              "current": 3.000260416666667
+            }
+          }
+        },
+        "volunteer-door": {
+          "png": "volunteer-door-laptop.png",
+          "stats": {
+            "calls": 34,
+            "triangles": 6130,
+            "geometries": 125,
+            "textures": 34,
+            "programs": 25,
+            "textureMB": 18.808027903238933,
+            "frames": 99,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "wailo",
+              "cfia",
+              "klarup",
+              "finance-tracker",
+              "nsbe-mun",
+              "sdsj"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0.00011695698835348484,
+                1.6,
+                -26.201137060943832
+              ],
+              "target": [
+                3.499995151805387,
+                1.5000001659996758,
+                -28.000006904742506
+              ]
+            },
+            "progress": {
+              "target": 4.000260416666666,
+              "current": 4.000260416666666
+            }
+          }
+        },
+        "nsbe-mun": {
+          "png": "nsbe-mun-laptop.png",
+          "stats": {
+            "calls": 21,
+            "triangles": 5234,
+            "geometries": 116,
+            "textures": 32,
+            "programs": 25,
+            "textureMB": 18.558027903238933,
+            "frames": 102,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "volunteer",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "wailo",
+              "cfia",
+              "klarup",
+              "nsbe-mun",
+              "sdsj"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                5.6,
+                1.6,
+                -29.4
+              ],
+              "target": [
+                9,
+                1.35,
+                -30.2
+              ]
+            },
+            "progress": {
+              "target": 1,
+              "current": 1
+            }
+          }
+        },
+        "sdsj": {
+          "png": "sdsj-laptop.png",
+          "stats": {
+            "calls": 24,
+            "triangles": 5926,
+            "geometries": 98,
+            "textures": 27,
+            "programs": 23,
+            "textureMB": 16.724694569905598,
+            "frames": 121,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "volunteer",
+            "mounted": [
+              "mysa",
+              "wailo",
+              "cfia",
+              "nsbe-mun",
+              "sdsj"
+            ],
+            "exhibits": {
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                5.6,
+                1.6,
+                -26.6
+              ],
+              "target": [
+                9.000000000000002,
+                1.35,
+                -25.799999999999997
+              ]
+            },
+            "progress": {
+              "target": 2,
+              "current": 2
+            }
+          }
+        },
+        "wailo": {
+          "png": "wailo-laptop.png",
+          "stats": {
+            "calls": 51,
+            "triangles": 19476,
+            "geometries": 112,
+            "textures": 30,
+            "programs": 23,
+            "textureMB": 16.974694569905598,
+            "frames": 142,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "mysa",
+              "wailo",
+              "cfia",
+              "nsbe-mun",
+              "sdsj",
+              "mun"
+            ],
+            "exhibits": {
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0.6000327163681168,
+                1.6,
+                -31.203355039655882
+              ],
+              "target": [
+                2.399996063581727,
+                1.3500004149991898,
+                -34.00000526624039
+              ]
+            },
+            "progress": {
+              "target": 5.000260416666666,
+              "current": 5.000260416666666
+            }
+          }
+        },
+        "cfia": {
+          "png": "cfia-laptop.png",
+          "stats": {
+            "calls": 40,
+            "triangles": 19904,
+            "geometries": 116,
+            "textures": 30,
+            "programs": 23,
+            "textureMB": 16.974694569905598,
+            "frames": 162,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "mysa",
+              "wailo",
+              "cfia",
+              "nsbe-mun",
+              "sdsj",
+              "mun",
+              "certifications"
+            ],
+            "exhibits": {
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              },
+              "certifications": {
+                "triangles": 4596,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -0.6001048063577832,
+                1.6,
+                -43.2028726606492
+              ],
+              "target": [
+                -2.3999974508402016,
+                1.3500004149991898,
+                -46.000005306294725
+              ]
+            },
+            "progress": {
+              "target": 6.000260416666666,
+              "current": 6.000260416666666
+            }
+          }
+        },
+        "mun": {
+          "png": "mun-laptop.png",
+          "stats": {
+            "calls": 27,
+            "triangles": 10924,
+            "geometries": 105,
+            "textures": 28,
+            "programs": 23,
+            "textureMB": 16.724694569905598,
+            "frames": 178,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "mysa",
+              "wailo",
+              "cfia",
+              "nsbe-mun",
+              "mun",
+              "certifications"
+            ],
+            "exhibits": {
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              },
+              "certifications": {
+                "triangles": 4596,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -0.2997812595260578,
+                1.6,
+                -54.40052257091988
+              ],
+              "target": [
+                -2.4999926975597284,
+                1.2500005809988655,
+                -57.0000037656734
+              ]
+            },
+            "progress": {
+              "target": 7.000260416666666,
+              "current": 7.000260416666666
+            }
+          }
+        },
+        "certifications": {
+          "png": "certifications-laptop.png",
+          "stats": {
+            "calls": 18,
+            "triangles": 8260,
+            "geometries": 90,
+            "textures": 23,
+            "programs": 23,
+            "textureMB": 11.4456418355306,
+            "frames": 196,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "wailo",
+              "cfia",
+              "mun",
+              "certifications"
+            ],
+            "exhibits": {
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              },
+              "certifications": {
+                "triangles": 4596,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                2.2004783383169175,
+                1.6,
+                -57.00204359431038
+              ],
+              "target": [
+                5.849991169808473,
+                1.6,
+                -57.00000945268344
+              ]
+            },
+            "progress": {
+              "target": 8.000260416666666,
+              "current": 8.000260416666666
+            }
+          }
+        },
+        "desk": {
+          "png": "desk-laptop.png",
+          "stats": {
+            "calls": 18,
+            "triangles": 6672,
+            "geometries": 90,
+            "textures": 23,
+            "programs": 23,
+            "textureMB": 11.4456418355306,
+            "frames": 215,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "wailo",
+              "cfia",
+              "mun",
+              "certifications"
+            ],
+            "exhibits": {
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              },
+              "certifications": {
+                "triangles": 4596,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0,
+                1.6,
+                -64
+              ],
+              "target": [
+                0,
+                1.1,
+                -67.5
+              ]
+            },
+            "progress": {
+              "target": 9,
+              "current": 9
+            }
+          }
+        }
+      },
+      "dialogs": {
+        "verafin": {
+          "png": "verafin-dialog-laptop.png"
+        },
+        "klarup": {
+          "png": "klarup-dialog-laptop.png"
+        },
+        "finance-tracker": {
+          "png": "finance-tracker-dialog-laptop.png"
+        },
+        "mysa": {
+          "png": "mysa-dialog-laptop.png"
+        },
+        "nsbe-mun": {
+          "png": "nsbe-mun-dialog-laptop.png"
+        },
+        "sdsj": {
+          "png": "sdsj-dialog-laptop.png"
+        },
+        "wailo": {
+          "png": "wailo-dialog-laptop.png"
+        },
+        "cfia": {
+          "png": "cfia-dialog-laptop.png"
+        },
+        "mun": {
+          "png": "mun-dialog-laptop.png"
+        },
+        "certifications": {
+          "png": "certifications-dialog-laptop.png"
+        }
+      },
+      "axe": {
+        "lobby": [],
+        "verafin": [],
+        "dialog-verafin": [],
+        "projects-door": [],
+        "klarup": [],
+        "dialog-klarup": [],
+        "finance-tracker": [],
+        "dialog-finance-tracker": [],
+        "mysa": [],
+        "dialog-mysa": [],
+        "volunteer-door": [],
+        "nsbe-mun": [],
+        "dialog-nsbe-mun": [],
+        "sdsj": [],
+        "dialog-sdsj": [],
+        "wailo": [],
+        "dialog-wailo": [],
+        "cfia": [],
+        "dialog-cfia": [],
+        "mun": [],
+        "dialog-mun": [],
+        "certifications": [],
+        "dialog-certifications": [],
+        "desk": []
+      },
+      "errors": [],
+      "durationS": 72
+    },
+    "pixel7": {
+      "tier": "medium",
+      "size": {
+        "width": 412,
+        "height": 839,
+        "deviceScaleFactor": 2.625
+      },
+      "url": "/?test=1&mode=museum",
+      "load": {
+        "readyMs": 4096,
+        "firstLoadKB": 580,
+        "walkKB": 1116
+      },
+      "stops": {
+        "lobby": {
+          "png": "lobby-pixel7.png",
+          "stats": {
+            "calls": 48,
+            "triangles": 7548,
+            "geometries": 62,
+            "textures": 18,
+            "programs": 19,
+            "textureMB": 9.612308502197266,
+            "frames": 9,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "verafin"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0,
+                1.6,
+                4
+              ],
+              "target": [
+                0,
+                1.6,
+                -10
+              ]
+            },
+            "progress": {
+              "target": 0,
+              "current": 0
+            }
+          }
+        },
+        "verafin": {
+          "png": "verafin-pixel7.png",
+          "stats": {
+            "calls": 23,
+            "triangles": 7082,
+            "geometries": 81,
+            "textures": 22,
+            "programs": 21,
+            "textureMB": 11.4456418355306,
+            "frames": 14,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "klarup"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0.5999964900644611,
+                1.6,
+                -7.200219410326818
+              ],
+              "target": [
+                2.3999999222537967,
+                1.3500000084931831,
+                -10.00000010791373
+              ]
+            },
+            "progress": {
+              "target": 1.0000372467222884,
+              "current": 1.0000372467222884
+            }
+          }
+        },
+        "projects-door": {
+          "png": "projects-door-pixel7.png",
+          "stats": {
+            "calls": 20,
+            "triangles": 19458,
+            "geometries": 89,
+            "textures": 24,
+            "programs": 22,
+            "textureMB": 11.6956418355306,
+            "frames": 20,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "klarup",
+              "finance-tracker"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -0.00001890242560195295,
+                1.6,
+                -14.200183818946465
+              ],
+              "target": [
+                -3.499999901114685,
+                1.5000000033972731,
+                -16.00000014133204
+              ]
+            },
+            "progress": {
+              "target": 2.000037246722288,
+              "current": 2.000037246722288
+            }
+          }
+        },
+        "klarup": {
+          "png": "klarup-pixel7.png",
+          "stats": {
+            "calls": 27,
+            "triangles": 16614,
+            "geometries": 94,
+            "textures": 25,
+            "programs": 22,
+            "textureMB": 11.6956418355306,
+            "frames": 35,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "projects",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "klarup",
+              "finance-tracker"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -5.6,
+                1.6,
+                -14.6
+              ],
+              "target": [
+                -9,
+                1.35,
+                -13.799999999999999
+              ]
+            },
+            "progress": {
+              "target": 1,
+              "current": 1
+            }
+          }
+        },
+        "finance-tracker": {
+          "png": "finance-tracker-pixel7.png",
+          "stats": {
+            "calls": 19,
+            "triangles": 19442,
+            "geometries": 92,
+            "textures": 25,
+            "programs": 22,
+            "textureMB": 11.6956418355306,
+            "frames": 40,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "projects",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "klarup",
+              "finance-tracker"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -5.6,
+                1.6,
+                -17.4
+              ],
+              "target": [
+                -9,
+                1.35,
+                -18.2
+              ]
+            },
+            "progress": {
+              "target": 2,
+              "current": 2
+            }
+          }
+        },
+        "mysa": {
+          "png": "mysa-pixel7.png",
+          "stats": {
+            "calls": 20,
+            "triangles": 9888,
+            "geometries": 103,
+            "textures": 29,
+            "programs": 22,
+            "textureMB": 16.9746945699056,
+            "frames": 46,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "wailo",
+              "klarup",
+              "finance-tracker",
+              "nsbe-mun"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -0.6000047703036397,
+                1.6,
+                -19.20028136866732
+              ],
+              "target": [
+                -2.399999922302655,
+                1.3500000084931831,
+                -22.000000107923853
+              ]
+            },
+            "progress": {
+              "target": 3.000037246722288,
+              "current": 3.000037246722288
+            }
+          }
+        },
+        "volunteer-door": {
+          "png": "volunteer-door-pixel7.png",
+          "stats": {
+            "calls": 22,
+            "triangles": 5274,
+            "geometries": 117,
+            "textures": 34,
+            "programs": 25,
+            "textureMB": 18.808027903238933,
+            "frames": 52,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "wailo",
+              "cfia",
+              "klarup",
+              "finance-tracker",
+              "nsbe-mun",
+              "sdsj"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0.00001672469388363771,
+                1.6,
+                -26.200162641282446
+              ],
+              "target": [
+                3.4999999007809084,
+                1.5000000033972731,
+                -28.00000014127113
+              ]
+            },
+            "progress": {
+              "target": 4.000037246722289,
+              "current": 4.000037246722289
+            }
+          }
+        },
+        "nsbe-mun": {
+          "png": "nsbe-mun-pixel7.png",
+          "stats": {
+            "calls": 21,
+            "triangles": 5234,
+            "geometries": 109,
+            "textures": 32,
+            "programs": 25,
+            "textureMB": 18.558027903238933,
+            "frames": 69,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "volunteer",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "wailo",
+              "cfia",
+              "klarup",
+              "nsbe-mun",
+              "sdsj"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                5.6,
+                1.6,
+                -29.4
+              ],
+              "target": [
+                9,
+                1.35,
+                -30.2
+              ]
+            },
+            "progress": {
+              "target": 1,
+              "current": 1
+            }
+          }
+        },
+        "sdsj": {
+          "png": "sdsj-pixel7.png",
+          "stats": {
+            "calls": 23,
+            "triangles": 5912,
+            "geometries": 92,
+            "textures": 27,
+            "programs": 23,
+            "textureMB": 16.724694569905598,
+            "frames": 72,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "volunteer",
+            "mounted": [
+              "mysa",
+              "wailo",
+              "cfia",
+              "nsbe-mun",
+              "sdsj"
+            ],
+            "exhibits": {
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                5.6,
+                1.6,
+                -26.6
+              ],
+              "target": [
+                9.000000000000002,
+                1.35,
+                -25.799999999999997
+              ]
+            },
+            "progress": {
+              "target": 2,
+              "current": 2
+            }
+          }
+        },
+        "wailo": {
+          "png": "wailo-pixel7.png",
+          "stats": {
+            "calls": 22,
+            "triangles": 7694,
+            "geometries": 103,
+            "textures": 29,
+            "programs": 23,
+            "textureMB": 16.974694569905598,
+            "frames": 78,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "mysa",
+              "wailo",
+              "cfia",
+              "nsbe-mun",
+              "sdsj",
+              "mun"
+            ],
+            "exhibits": {
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0.6000047315777634,
+                1.6,
+                -31.20047977900548
+              ],
+              "target": [
+                2.3999999194513317,
+                1.3500000084931831,
+                -34.000000107685814
+              ]
+            },
+            "progress": {
+              "target": 5.000037246722289,
+              "current": 5.000037246722289
+            }
+          }
+        },
+        "cfia": {
+          "png": "cfia-pixel7.png",
+          "stats": {
+            "calls": 27,
+            "triangles": 17020,
+            "geometries": 108,
+            "textures": 30,
+            "programs": 23,
+            "textureMB": 16.974694569905598,
+            "frames": 82,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "mysa",
+              "wailo",
+              "cfia",
+              "nsbe-mun",
+              "sdsj",
+              "mun",
+              "certifications"
+            ],
+            "exhibits": {
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              },
+              "certifications": {
+                "triangles": 4596,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -0.6000149808944105,
+                1.6,
+                -43.20041083906914
+              ],
+              "target": [
+                -2.399999947828551,
+                1.3500000084931831,
+                -46.00000010851077
+              ]
+            },
+            "progress": {
+              "target": 6.000037246722289,
+              "current": 6.000037246722289
+            }
+          }
+        },
+        "mun": {
+          "png": "mun-pixel7.png",
+          "stats": {
+            "calls": 29,
+            "triangles": 10932,
+            "geometries": 100,
+            "textures": 28,
+            "programs": 23,
+            "textureMB": 16.724694569905598,
+            "frames": 86,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "mysa",
+              "wailo",
+              "cfia",
+              "nsbe-mun",
+              "mun",
+              "certifications"
+            ],
+            "exhibits": {
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              },
+              "certifications": {
+                "triangles": 4596,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -0.29996872127604957,
+                1.6,
+                -54.40007474980399
+              ],
+              "target": [
+                -2.4999998505432552,
+                1.250000011890456,
+                -57.000000077039836
+              ]
+            },
+            "progress": {
+              "target": 7.000037246722289,
+              "current": 7.000037246722289
+            }
+          }
+        },
+        "certifications": {
+          "png": "certifications-pixel7.png",
+          "stats": {
+            "calls": 18,
+            "triangles": 8260,
+            "geometries": 87,
+            "textures": 23,
+            "programs": 23,
+            "textureMB": 11.4456418355306,
+            "frames": 90,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "wailo",
+              "cfia",
+              "mun",
+              "certifications"
+            ],
+            "exhibits": {
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              },
+              "certifications": {
+                "triangles": 4596,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                2.2000685707597665,
+                1.6,
+                -57.000292148643595
+              ],
+              "target": [
+                5.849999819307854,
+                1.6,
+                -57.00000019340289
+              ]
+            },
+            "progress": {
+              "target": 8.000037246722288,
+              "current": 8.000037246722288
+            }
+          }
+        },
+        "desk": {
+          "png": "desk-pixel7.png",
+          "stats": {
+            "calls": 18,
+            "triangles": 6672,
+            "geometries": 87,
+            "textures": 23,
+            "programs": 23,
+            "textureMB": 11.4456418355306,
+            "frames": 95,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "wailo",
+              "cfia",
+              "mun",
+              "certifications"
+            ],
+            "exhibits": {
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              },
+              "certifications": {
+                "triangles": 4596,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0,
+                1.6,
+                -64
+              ],
+              "target": [
+                0,
+                1.1,
+                -67.5
+              ]
+            },
+            "progress": {
+              "target": 9,
+              "current": 9
+            }
+          }
+        }
+      },
+      "dialogs": {
+        "verafin": {
+          "png": "verafin-dialog-pixel7.png"
+        },
+        "klarup": {
+          "png": "klarup-dialog-pixel7.png"
+        },
+        "finance-tracker": {
+          "png": "finance-tracker-dialog-pixel7.png"
+        },
+        "mysa": {
+          "png": "mysa-dialog-pixel7.png"
+        },
+        "nsbe-mun": {
+          "png": "nsbe-mun-dialog-pixel7.png"
+        },
+        "sdsj": {
+          "png": "sdsj-dialog-pixel7.png"
+        },
+        "wailo": {
+          "png": "wailo-dialog-pixel7.png"
+        },
+        "cfia": {
+          "png": "cfia-dialog-pixel7.png"
+        },
+        "mun": {
+          "png": "mun-dialog-pixel7.png"
+        },
+        "certifications": {
+          "png": "certifications-dialog-pixel7.png"
+        }
+      },
+      "axe": {
+        "lobby": [],
+        "verafin": [],
+        "dialog-verafin": [],
+        "projects-door": [],
+        "klarup": [],
+        "dialog-klarup": [],
+        "finance-tracker": [],
+        "dialog-finance-tracker": [],
+        "mysa": [],
+        "dialog-mysa": [],
+        "volunteer-door": [],
+        "nsbe-mun": [],
+        "dialog-nsbe-mun": [],
+        "sdsj": [],
+        "dialog-sdsj": [],
+        "wailo": [],
+        "dialog-wailo": [],
+        "cfia": [],
+        "dialog-cfia": [],
+        "mun": [],
+        "dialog-mun": [],
+        "certifications": [],
+        "dialog-certifications": [],
+        "desk": []
+      },
+      "errors": [],
+      "durationS": 46
+    },
+    "pixel7-landscape": {
+      "tier": "medium",
+      "size": {
+        "width": 863,
+        "height": 360,
+        "deviceScaleFactor": 2.625
+      },
+      "url": "/?test=1&mode=museum",
+      "load": {
+        "readyMs": 4218,
+        "firstLoadKB": 580,
+        "walkKB": 1116
+      },
+      "stops": {
+        "lobby": {
+          "png": "lobby-pixel7-landscape.png",
+          "stats": {
+            "calls": 55,
+            "triangles": 7700,
+            "geometries": 69,
+            "textures": 18,
+            "programs": 19,
+            "textureMB": 9.612308502197266,
+            "frames": 10,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "verafin"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0,
+                1.6,
+                4
+              ],
+              "target": [
+                0,
+                1.6,
+                -10
+              ]
+            },
+            "progress": {
+              "target": 0,
+              "current": 0
+            }
+          }
+        },
+        "verafin": {
+          "png": "verafin-pixel7-landscape.png",
+          "stats": {
+            "calls": 56,
+            "triangles": 12408,
+            "geometries": 90,
+            "textures": 22,
+            "programs": 21,
+            "textureMB": 11.4456418355306,
+            "frames": 15,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "klarup"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0.6000328936189143,
+                1.6,
+                -7.197937979987125
+              ],
+              "target": [
+                2.399999172558571,
+                1.3500000904015226,
+                -10.000001147840958
+              ]
+            },
+            "progress": {
+              "target": 0.9998263888888889,
+              "current": 0.9998263888888889
+            }
+          }
+        },
+        "projects-door": {
+          "png": "projects-door-pixel7-landscape.png",
+          "stats": {
+            "calls": 36,
+            "triangles": 31016,
+            "geometries": 98,
+            "textures": 25,
+            "programs": 22,
+            "textureMB": 11.6956418355306,
+            "frames": 49,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "klarup",
+              "finance-tracker"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0.0001451466600412843,
+                1.6,
+                -14.198588592492035
+              ],
+              "target": [
+                -3.4999989474818136,
+                1.500000036160609,
+                -16.000001503830852
+              ]
+            },
+            "progress": {
+              "target": 1.9998263888888888,
+              "current": 1.9998263888888888
+            }
+          }
+        },
+        "klarup": {
+          "png": "klarup-pixel7-landscape.png",
+          "stats": {
+            "calls": 28,
+            "triangles": 16658,
+            "geometries": 98,
+            "textures": 25,
+            "programs": 22,
+            "textureMB": 11.6956418355306,
+            "frames": 53,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "projects",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "klarup",
+              "finance-tracker"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -5.6,
+                1.6,
+                -14.6
+              ],
+              "target": [
+                -9,
+                1.35,
+                -13.799999999999999
+              ]
+            },
+            "progress": {
+              "target": 1,
+              "current": 1
+            }
+          }
+        },
+        "finance-tracker": {
+          "png": "finance-tracker-pixel7-landscape.png",
+          "stats": {
+            "calls": 22,
+            "triangles": 19460,
+            "geometries": 96,
+            "textures": 25,
+            "programs": 22,
+            "textureMB": 11.6956418355306,
+            "frames": 95,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "projects",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "klarup",
+              "finance-tracker"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -5.6,
+                1.6,
+                -17.4
+              ],
+              "target": [
+                -9,
+                1.35,
+                -18.2
+              ]
+            },
+            "progress": {
+              "target": 2,
+              "current": 2
+            }
+          }
+        },
+        "mysa": {
+          "png": "mysa-pixel7-landscape.png",
+          "stats": {
+            "calls": 38,
+            "triangles": 10294,
+            "geometries": 106,
+            "textures": 29,
+            "programs": 22,
+            "textureMB": 16.9746945699056,
+            "frames": 147,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "wailo",
+              "klarup",
+              "finance-tracker",
+              "nsbe-mun"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -0.5999864711268214,
+                1.6,
+                -19.19920383996302
+              ],
+              "target": [
+                -2.3999991730359267,
+                1.3500000904015226,
+                -22.000001148334153
+              ]
+            },
+            "progress": {
+              "target": 2.9998263888888888,
+              "current": 2.9998263888888888
+            }
+          }
+        },
+        "volunteer-door": {
+          "png": "volunteer-door-pixel7-landscape.png",
+          "stats": {
+            "calls": 44,
+            "triangles": 8744,
+            "geometries": 128,
+            "textures": 34,
+            "programs": 25,
+            "textureMB": 18.808027903238933,
+            "frames": 188,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "wailo",
+              "cfia",
+              "klarup",
+              "finance-tracker",
+              "nsbe-mun",
+              "sdsj"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "finance-tracker": {
+                "triangles": 14336,
+                "drawCalls": 5,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -0.00012836798659432436,
+                1.6,
+                -26.198751765575707
+              ],
+              "target": [
+                3.499998943935433,
+                1.500000036160609,
+                -28.00000150318302
+              ]
+            },
+            "progress": {
+              "target": 3.9998263888888888,
+              "current": 3.9998263888888888
+            }
+          }
+        },
+        "nsbe-mun": {
+          "png": "nsbe-mun-pixel7-landscape.png",
+          "stats": {
+            "calls": 22,
+            "triangles": 5292,
+            "geometries": 116,
+            "textures": 32,
+            "programs": 25,
+            "textureMB": 18.558027903238933,
+            "frames": 191,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "volunteer",
+            "mounted": [
+              "verafin",
+              "mysa",
+              "wailo",
+              "cfia",
+              "klarup",
+              "nsbe-mun",
+              "sdsj"
+            ],
+            "exhibits": {
+              "verafin": {
+                "triangles": 1912,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "klarup": {
+                "triangles": 11540,
+                "drawCalls": 13,
+                "inBounds": true
+              },
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                5.6,
+                1.6,
+                -29.4
+              ],
+              "target": [
+                9,
+                1.35,
+                -30.2
+              ]
+            },
+            "progress": {
+              "target": 1,
+              "current": 1
+            }
+          }
+        },
+        "sdsj": {
+          "png": "sdsj-pixel7-landscape.png",
+          "stats": {
+            "calls": 26,
+            "triangles": 5932,
+            "geometries": 98,
+            "textures": 27,
+            "programs": 23,
+            "textureMB": 16.724694569905598,
+            "frames": 238,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "volunteer",
+            "mounted": [
+              "mysa",
+              "wailo",
+              "cfia",
+              "nsbe-mun",
+              "sdsj"
+            ],
+            "exhibits": {
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                5.600001629171011,
+                1.6,
+                -26.602516779559643
+              ],
+              "target": [
+                9.000000000000002,
+                1.35,
+                -25.800008971753986
+              ]
+            },
+            "progress": {
+              "target": 1.9991753472222222,
+              "current": 1.9991753472222222
+            }
+          }
+        },
+        "wailo": {
+          "png": "wailo-pixel7-landscape.png",
+          "stats": {
+            "calls": 53,
+            "triangles": 19482,
+            "geometries": 112,
+            "textures": 30,
+            "programs": 23,
+            "textureMB": 16.974694569905598,
+            "frames": 287,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "mysa",
+              "wailo",
+              "cfia",
+              "nsbe-mun",
+              "sdsj",
+              "mun"
+            ],
+            "exhibits": {
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0.5999940215233407,
+                1.6,
+                -31.199396064662746
+              ],
+              "target": [
+                2.3999991427034235,
+                1.3500000904015226,
+                -34.000001145734174
+              ]
+            },
+            "progress": {
+              "target": 4.999826388888889,
+              "current": 4.999826388888889
+            }
+          }
+        },
+        "cfia": {
+          "png": "cfia-pixel7-landscape.png",
+          "stats": {
+            "calls": 43,
+            "triangles": 19950,
+            "geometries": 116,
+            "textures": 30,
+            "programs": 23,
+            "textureMB": 16.974694569905598,
+            "frames": 328,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "mysa",
+              "wailo",
+              "cfia",
+              "nsbe-mun",
+              "sdsj",
+              "mun",
+              "certifications"
+            ],
+            "exhibits": {
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "sdsj": {
+                "triangles": 792,
+                "drawCalls": 9,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              },
+              "certifications": {
+                "triangles": 4596,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -0.5999223400775113,
+                1.6,
+                -43.197872469288406
+              ],
+              "target": [
+                -2.399999444670418,
+                1.3500000904015224,
+                -46.000001154080934
+              ]
+            },
+            "progress": {
+              "target": 5.999826388888889,
+              "current": 5.999826388888889
+            }
+          }
+        },
+        "mun": {
+          "png": "mun-pixel7-landscape.png",
+          "stats": {
+            "calls": 32,
+            "triangles": 11146,
+            "geometries": 105,
+            "textures": 28,
+            "programs": 23,
+            "textureMB": 16.724694569905598,
+            "frames": 372,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "mysa",
+              "wailo",
+              "cfia",
+              "nsbe-mun",
+              "mun",
+              "certifications"
+            ],
+            "exhibits": {
+              "mysa": {
+                "triangles": 4820,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "nsbe-mun": {
+                "triangles": 158,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              },
+              "certifications": {
+                "triangles": 4596,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                -0.3007842558089264,
+                1.6,
+                -54.39812430590583
+              ],
+              "target": [
+                -2.4999984089550162,
+                1.2500001265621314,
+                -57.00000081929019
+              ]
+            },
+            "progress": {
+              "target": 6.999826388888889,
+              "current": 6.999826388888889
+            }
+          }
+        },
+        "certifications": {
+          "png": "certifications-pixel7-landscape.png",
+          "stats": {
+            "calls": 20,
+            "triangles": 8268,
+            "geometries": 90,
+            "textures": 23,
+            "programs": 23,
+            "textureMB": 11.4456418355306,
+            "frames": 418,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "wailo",
+              "cfia",
+              "mun",
+              "certifications"
+            ],
+            "exhibits": {
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              },
+              "certifications": {
+                "triangles": 4596,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                2.199888293656006,
+                1.6,
+                -56.999524665718646
+              ],
+              "target": [
+                5.849998076843847,
+                1.6,
+                -57.00000205827896
+              ]
+            },
+            "progress": {
+              "target": 7.999826388888889,
+              "current": 7.999826388888889
+            }
+          }
+        },
+        "desk": {
+          "png": "desk-pixel7-landscape.png",
+          "stats": {
+            "calls": 18,
+            "triangles": 6672,
+            "geometries": 90,
+            "textures": 23,
+            "programs": 23,
+            "textureMB": 11.4456418355306,
+            "frames": 467,
+            "dpr": 1,
+            "tier": "medium",
+            "track": "main",
+            "mounted": [
+              "wailo",
+              "cfia",
+              "mun",
+              "certifications"
+            ],
+            "exhibits": {
+              "wailo": {
+                "triangles": 2598,
+                "drawCalls": 7,
+                "inBounds": true
+              },
+              "cfia": {
+                "triangles": 8704,
+                "drawCalls": 4,
+                "inBounds": true
+              },
+              "mun": {
+                "triangles": 2676,
+                "drawCalls": 8,
+                "inBounds": true
+              },
+              "certifications": {
+                "triangles": 4596,
+                "drawCalls": 7,
+                "inBounds": true
+              }
+            },
+            "camera": {
+              "position": [
+                0.00269568562471445,
+                1.6,
+                -63.991467484189315
+              ],
+              "target": [
+                -0.000021451909366865685,
+                1.1000059712263457,
+                -67.50002645749083
+              ]
+            },
+            "progress": {
+              "target": 8.999001736111111,
+              "current": 8.999001736111111
+            }
+          }
+        }
+      },
+      "dialogs": {
+        "verafin": {
+          "png": "verafin-dialog-pixel7-landscape.png"
+        },
+        "klarup": {
+          "png": "klarup-dialog-pixel7-landscape.png"
+        },
+        "finance-tracker": {
+          "png": "finance-tracker-dialog-pixel7-landscape.png"
+        },
+        "mysa": {
+          "png": "mysa-dialog-pixel7-landscape.png"
+        },
+        "nsbe-mun": {
+          "png": "nsbe-mun-dialog-pixel7-landscape.png"
+        },
+        "sdsj": {
+          "png": "sdsj-dialog-pixel7-landscape.png"
+        },
+        "wailo": {
+          "png": "wailo-dialog-pixel7-landscape.png"
+        },
+        "cfia": {
+          "png": "cfia-dialog-pixel7-landscape.png"
+        },
+        "mun": {
+          "png": "mun-dialog-pixel7-landscape.png"
+        },
+        "certifications": {
+          "png": "certifications-dialog-pixel7-landscape.png"
+        }
+      },
+      "axe": {
+        "lobby": [],
+        "verafin": [],
+        "dialog-verafin": [],
+        "projects-door": [],
+        "klarup": [],
+        "dialog-klarup": [],
+        "finance-tracker": [],
+        "dialog-finance-tracker": [],
+        "mysa": [],
+        "dialog-mysa": [],
+        "volunteer-door": [],
+        "nsbe-mun": [],
+        "dialog-nsbe-mun": [],
+        "sdsj": [],
+        "dialog-sdsj": [],
+        "wailo": [],
+        "dialog-wailo": [],
+        "cfia": [],
+        "dialog-cfia": [],
+        "mun": [],
+        "dialog-mun": [],
+        "certifications": [],
+        "dialog-certifications": [],
+        "desk": []
+      },
+      "errors": [],
+      "durationS": 65
+    }
+  },
+  "lighthouse": {
+    "runs": 3,
+    "reports": ".lighthouseci/review/2026-12-11",
+    "formFactors": {
+      "mobile": [
+        {
+          "url": "/?test=1&mode=museum",
+          "scores": {
+            "performance": 0.61,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 1
+          },
+          "lcpMs": 2066.908,
+          "cls": 0,
+          "tbtMs": 8700.5
+        },
+        {
+          "url": "/exhibit/verafin/?test=1&mode=museum",
+          "scores": {
+            "performance": 0.67,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 1
+          },
+          "lcpMs": 2030.159,
+          "cls": 0,
+          "tbtMs": 8079.5
+        },
+        {
+          "url": "/resume/",
+          "scores": {
+            "performance": 1,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 1
+          },
+          "lcpMs": 1353.902,
+          "cls": 0,
+          "tbtMs": 0
+        }
+      ],
+      "desktop": [
+        {
+          "url": "/?test=1&mode=museum",
+          "scores": {
+            "performance": 0.63,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 1
+          },
+          "lcpMs": 423.456,
+          "cls": 0.001,
+          "tbtMs": 2479.5
+        },
+        {
+          "url": "/exhibit/verafin/?test=1&mode=museum",
+          "scores": {
+            "performance": 0.64,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 1
+          },
+          "lcpMs": 425.15,
+          "cls": 0.001,
+          "tbtMs": 3406.5
+        },
+        {
+          "url": "/resume/",
+          "scores": {
+            "performance": 1,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 1
+          },
+          "lcpMs": 326.039,
+          "cls": 0.003,
+          "tbtMs": 0
+        }
+      ]
+    },
+    "assertions": {
+      "mobile": "pass",
+      "desktop": "pass"
+    }
+  },
+  "durationS": 449
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^F-\\d{3}$",
+        "description": "F-### in the project-wide sequence"
+      },
+      "severity": {
+        "type": "string",
+        "enum": [
+          "P0",
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "description": "P0 broken or inaccessible, P1 visibly wrong or over budget, P2 polish, P3 idea"
+      },
+      "title": {
+        "description": "One line",
+        "type": "string",
+        "minLength": 1
+      },
+      "stop": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Stop id(s) or a description of the states affected"
+      },
+      "viewport": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Viewport(s), tier or CI project"
+      },
+      "path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Repo path most likely responsible, which scopes the F-### brief"
+      },
+      "evidence": {
+        "type": "string",
+        "minLength": 1,
+        "description": "What was seen, citing the screenshot or run that shows it"
+      },
+      "expected": {
+        "type": "string",
+        "minLength": 1,
+        "description": "What should be seen instead, citing the spec"
+      },
+      "check": {
+        "type": "string",
+        "minLength": 1,
+        "description": "How the fix is verified"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "open",
+          "fixed",
+          "verified",
+          "wontfix",
+          "withdrawn"
+        ],
+        "description": "open: filed; fixed: a fix(F-###) commit landed; verified: R11 re-checked it in a later round; wontfix: a ruling keeps it; withdrawn: the finding was wrong or its subject was removed"
+      },
+      "round": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991,
+        "description": "Review round that filed it (0: filed by R0 or a builder outside a round)"
+      },
+      "reopened": {
+        "description": "Times reopened after a fix; at 2 it becomes a taste call for Emeka",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "owner": {
+        "description": "Role that owns the fix, e.g. R8",
+        "type": "string",
+        "minLength": 1
+      },
+      "gate": {
+        "description": "Gate or milestone it was filed against",
+        "type": "string",
+        "minLength": 1
+      },
+      "resolution": {
+        "description": "How it was fixed, ruled or withdrawn",
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "id",
+      "severity",
+      "stop",
+      "viewport",
+      "path",
+      "evidence",
+      "expected",
+      "check",
+      "status",
+      "round"
+    ],
+    "additionalProperties": {}
+  },
+  "$id": "review/findings.schema.json",
+  "title": "Review findings (review/findings.json)",
+  "description": "Generated from scripts/review/findings.ts by `npx tsx scripts/review/findings.ts --write`; do not edit by hand. Ids are unique (checked by the zod schema and the unit test)."
+}

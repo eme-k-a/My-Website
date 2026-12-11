@@ -284,5 +284,13 @@ M6 is complete: `v1.0.0` is tagged on `main` at `34b80d2` and live at https://em
 | WP-35 | Content runbook and `new:exhibit` scaffold | session_019vLPzoCf2uxWJ29C8VjXoR | `claude/m7-wp-35` |
 | WP-36 | Weekly scheduled rebuild, link checker, maintenance checklist | session_019vLPzmrV4gCW3fTkHdGZup | `claude/m7-wp-36` |
 
-**Paused and restarted:** Emeka paused M7 on 2026-11-16 and 2026-11-18 (the first builders had pushed only partial work, `claude/m7-wp-35` and `claude/m7-wp-36`). Meanwhile the `v1.1`, `v1.2` and `v1.3` lines were built and v1.3.0 shipped on 2026-12-10 (RULINGS "v1.3.0 released"). On Emeka's "restart M7 once v1.3 is live", the integration branch took v1.3.0 and three fresh builders start from it (RULINGS "M7 restart"); their sessions are listed below once created.
+**Paused and restarted:** Emeka paused M7 on 2026-11-16 and 2026-11-18 (the first builders had pushed only partial work, `claude/m7-wp-35` and `claude/m7-wp-36`). Meanwhile the `v1.1`, `v1.2` and `v1.3` lines were built and v1.3.0 shipped on 2026-12-10 (RULINGS "v1.3.0 released"). On Emeka's "restart M7 once v1.3 is live", the integration branch took v1.3.0 and three fresh builders start from it (RULINGS "M7 restart"), created 2026-12-11 (Opus 5.5, high effort, tag `commit-history:M7`):
+
+| WP | Session | Branch | Port |
+|---|---|---|---|
+| WP-34 review automation (R8 + R11), plus F-064 | `session_019vLPzoxMLtPq9x6XKmMQ8C` | `claude/m7r-wp-34` | 4174 |
+| WP-35 content runbook (R1) | `session_019vLPzjQxb3ypi8wj45zR3q` | `claude/m7r-wp-35` | 4175 |
+| WP-36 scheduled maintenance (R10) | `session_019vLPzoi1skywwXVhZLgeX4` | `claude/m7r-wp-36` | 4176 |
+
+The first M7 sessions (`session_019vLPznsgH9Tsaujv6HnFCX`, `session_019vLPzoCf2uxWJ29C8VjXoR`, `session_019vLPzmrV4gCW3fTkHdGZup`) are archived; `claude/m7-wp-35` and `claude/m7-wp-36` stay as reference for the new WP-35 and WP-36 builders. R0 checks in every 90 minutes, merges each finished branch onto the integration branch after `npm run verify` and CI, and archives the session. The M7 PR to `main` waits for Emeka's go.
 

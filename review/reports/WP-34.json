@@ -9,7 +9,7 @@
     "9aebef8 feat(review): capture runner",
     "9483e36 fix(review): shoot each stop and dialog once the frame is still",
     "f7f775b test(e2e): center the inspector canvas after it draws (F-064)",
-    "(last) docs(review): first review packet and the WP-34 report"
+    "586dbb6 docs(review): first review packet and the WP-34 report"
   ],
   "changedFiles": [
     "scripts/review/capture.ts",

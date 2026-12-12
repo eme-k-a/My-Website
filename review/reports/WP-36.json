@@ -1,0 +1,85 @@
+{
+  "wp": "WP-36",
+  "role": "R10 DevOps & Release",
+  "status": "done",
+  "branch": "claude/m7r-wp-36 (from claude/intelligent-sagan-poq45q at ba5a561, v1.3.0; M7 restart)",
+  "commits": [
+    "f0913de feat(ci): external link checker (cherry-picked from claude/m7-wp-36 598ea06)",
+    "950e3fa ci: weekly rebuild and production checks (cherry-picked from eeaf593)",
+    "4472cce docs(maintenance): dated checklist (cherry-picked from 135c7c8)",
+    "2371c8c docs(report): WP-36 report (cherry-picked from 2f61325; superseded by this report)",
+    "a279dc7 ci: generic stale-tense hint and the v1.3 model checks in scheduled.yml",
+    "88ad525 docs(maintenance): mark the Verafin step done and add NSBE MUN"
+  ],
+  "changedFiles": [
+    ".github/workflows/scheduled.yml",
+    "scripts/check-links.ts",
+    "scripts/check-links.test.ts",
+    "docs/MAINTENANCE.md",
+    "review/reports/WP-36.json"
+  ],
+  "v13Recheck": "The four commits of claude/m7-wp-36 (started from v1.0) cherry-picked cleanly onto v1.3.0; their Claude-Session trailers were pointed at this session. Against v1.3.0: ci.yml and deploy.yml are unchanged since v1.0, so the reused patterns (Playwright version cache and install, netlify-cli@27.12.1 via npx with --no-build and --json parsed without printing, the secrets check, SITE_URL read from src/content/site.ts) still match. scripts/headers.ts now writes the /models/* cache rule and exact-path model/gltf-binary rules from postbuild; the .glb files are committed under public/models/, so the weekly release build needs no Blender or gltf-transform step. smoke.spec.ts gained an @smoke test for /models/klarup/klarup-foot.glb (Content-Type and cache rule), so the weekly local and production smoke cover the models with no workflow change. The built dist has 3 external links: github.com/eme-k-a, linkedin.com/in/emekanduka and the new https://nsbe-mun.ca/ (v1.3), all picked up by check-links.ts. Changes made: the issue body's stale-tense hint is generic (<id>, not verafin); MAINTENANCE.md marks the Verafin step done (v1.3.0) and lists both open volunteer roles (nsbe-mun, sdsj).",
+  "acceptance": [
+    {
+      "id": "A1",
+      "criterion": "Workflow valid",
+      "command": "python3 -c \"import yaml; yaml.safe_load(open('.github/workflows/scheduled.yml')); print('yaml ok')\"",
+      "result": "pass",
+      "evidence": "yaml ok on the final file. prettier --check clean. actionlint is not installed here. Triggers: schedule '23 9 * * 1' and workflow_dispatch; top-level permissions contents: read, issues: write. The report job's issue-body script was dry-run with a simulated build failure and printed the expected body."
+    },
+    {
+      "id": "A2",
+      "criterion": "Link checker fails on 404, warns on 999",
+      "command": "npx vitest run --project unit scripts/check-links.test.ts",
+      "result": "pass",
+      "evidence": "Run together with src/content/temporal.test.ts: 2 files, 21 tests passed. check-links.test.ts runs against a local fixture server: 404 fails, 999 warns, 503 retried once, a hang fails at the timeout, ECONNREFUSED fails, redirects followed, mailto:/tel:/relative/same-origin skipped, the CLI exits 0 on warnings only and 1 on a 404 naming the URL and page. Against the real v1.3.0 dist from this container: github.com/eme-k-a HTTP 200; linkedin.com and nsbe-mun.ca ENOTFOUND (this container cannot resolve them; in Actions LinkedIn should answer 999, a warning)."
+    },
+    {
+      "id": "A3",
+      "criterion": "Stale tense is caught (M7 restart: proven by the temporal unit test, since Verafin is past tense)",
+      "command": "npx vitest run --project unit src/content/temporal.test.ts",
+      "result": "pass",
+      "evidence": "'fails exactly once, naming the role, when an ended role is left in present tense' passes: a copy of the content with Verafin set back to tense 'present' gives [] at 2026-12-31 and exactly one error matching /^verafin: tense is 'present' but the role ended 2026-12\\./ at 2027-01-05. check-content.ts (first step of npm run build and so of the weekly rebuild job) runs the same checkTemporal and exits 1 on any error. With the real content, BUILD_DATE=2027-01-05 npx tsx scripts/check-content.ts prints 'content ok (10 entries, build date 2027-01-05)', and today's RELEASE=1 npm run build exits 0 (budgets ok, check-copy ok with dist, RELEASE=1)."
+    },
+    {
+      "id": "A4",
+      "criterion": "Scheduled run succeeds on main",
+      "command": "gh workflow run scheduled.yml --ref main && gh run list --workflow scheduled.yml --limit 1 --json conclusion,url",
+      "result": "skipped",
+      "evidence": "R0's, after the PR to main that Emeka asks for (M7 routing). Builders never trigger workflows."
+    },
+    {
+      "id": "A5",
+      "criterion": "Checklist has all dated items",
+      "command": "docs/MAINTENANCE.md",
+      "result": "pass",
+      "evidence": "Dated checklist rows: January 2027 Verafin past tense (done in v1.3.0, with the temporal test as the guard), May 2027 degree completed plus the copy check, after graduation the @mun.ca address, volunteer end date and past tense (nsbe-mun and sdsj), monthly npm run review round, quarterly 5 real-GPU screenshots from Emeka's laptop; plus what the weekly job does, how to read its scheduled-check issue, and reminders as scheduled tasks for R0. Steps link to CONTENT_UPDATE.md."
+    }
+  ],
+  "otherChecks": {
+    "verify": "npm run verify: lint, typecheck, 85 files and 959 tests passed",
+    "releaseBuild": "RELEASE=1 npm run build exit 0; entry 101.43 KB, museum 326.79 KB, every exhibit within 40 KB; budgets ok",
+    "pdf": "npm run test:pdf 10 passed, 1 skipped; pdfinfo dist/resume.pdf Pages: 1",
+    "localSmoke": "PORT=4176 npx playwright test --grep @smoke --project=desktop --workers=2: 21 passed, 2 failed. The two failures are guards.spec.ts 'is recorded by the csp guard' tests: the mapped Chromium 1243 (standing in for 1194) also logs each blocked CSP action as a console error. Same result as the first M7 run; CI installs the real 1194, where these pass. The new .glb smoke test passed locally.",
+    "copy": "No U+2014 in any owned file; check-copy ok"
+  },
+  "openQuestions": [
+    {
+      "question": "docs/CONTENT_UPDATE.md does not exist yet on the integration branch or on claude/m7-wp-35 (checked at a86c31e). MAINTENANCE.md links the file without section anchors and refers to its PDF section. Check both read consistently after WP-35 merges.",
+      "for": "R0",
+      "default": "Link to the file only; MAINTENANCE.md lists the brief's dated items, with the Verafin step marked done as the M7 restart ruling says."
+    },
+    {
+      "question": "Locally 2 of 23 @smoke tests (guards.spec.ts csp guard) fail only because the stand-in Chromium 1243 logs blocked CSP actions as console errors. tests/** is R8's, so nothing was changed.",
+      "for": "R8",
+      "default": "No change; recorded here."
+    },
+    {
+      "question": "The rebuild job uses environment 'production' like deploy.yml. If that environment ever gets required reviewers, the Monday run waits for approval.",
+      "for": "Emeka",
+      "default": "Same environment as deploy.yml, so the deploy history stays in one place."
+    }
+  ],
+  "depsRequest": [],
+  "notes": "A4 needs the workflow on main: after the merge, R0 dispatches it once (gh workflow run scheduled.yml --ref main) and checks gh run list. The first failing run creates the scheduled-check label itself (gh label create --force). The scheduled deploy does not share deploy.yml's concurrency group (a ci deploy joining it would cancel this run's tests); instead it deploys only if main still points at the commit it built and tested, so it never puts an older build back and only ever deploys a build it has just tested. The report job fires when any job result is 'failure'; a run cancelled by hand opens no issue. The workflow never commits. No package.json script was needed: the workflow calls npx tsx scripts/check-links.ts directly."
+}

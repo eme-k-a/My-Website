@@ -285,17 +285,20 @@ test.describe('quality', () => {
     await waitForMuseum(page);
     await goToStop(page, 'verafin');
     await page.mouse.move(100, 300);
+    // F-065: one SwiftShader frame can take 2 to 3 s on a loaded runner (F-M2), so a fixed 1 s
+    // wait could see no new frame although the canvas keeps rendering. Poll instead.
     const running = await frames(page);
-    await page.waitForTimeout(1_000);
-    expect(await frames(page)).toBeGreaterThan(running);
+    await expect
+      .poll(() => frames(page), { message: 'idle motion renders frames', timeout: 15_000 })
+      .toBeGreaterThan(running);
 
     // Open the story: on phones WP-14's sheet sets html[data-sheet="open"] while it is open
     // (ARCHITECTURE §8.5), and FrameDriver pauses on that flag plus the store's openId.
     await page.getByTestId(TEST_IDS.open('verafin')).click();
     await expect(page.getByTestId(TEST_IDS.dialog)).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('data-sheet', 'open');
-    await page.waitForTimeout(300); // a frame already requested may still land
-    const open = await frames(page);
+    // A frame requested before the pause may still land seconds later (F-M2): count from rest.
+    const open = await framesAtRest(page);
     for (let i = 0; i < 4; i++) {
       await page.mouse.move(120 + i * 10, 320);
       await page.waitForTimeout(500);

@@ -271,3 +271,28 @@ All five started at 05:44 UTC from `df5a730`. R0 polls them with an "M5 check-in
 **v1 merged and live (2026-11-15 20:33 UTC):** Emeka said "merge it"; after the first complete CI pass on `ebdb086` (runs 191, 192) R0 merged PR 1 as `613842c`. Netlify published production deploy `6afa1730` (context production) at 20:33 UTC, so https://emeka-nduka-nwagbo.netlify.app serves v1. The deploy job's smoke then failed (F-062): it tested the deploy permalink, where Netlify's feedback toolbar script trips the CSP guards. Fix on this branch: production smoke-tests the site url. Next: Emeka's go for a small PR to `main` with that fix, a green deploy job, the production checks, then the `v1.0.0` tag.
 
 **F-062 merged, F-063 found (2026-11-16 00:04 UTC):** PR 8 merged as `d43f3a5`; ci run 203 passed every job and the smoke ran at the site address, then failed on Netlify's free-plan badge script, which the host adds to every production page and our CSP blocks (F-063, P1, test-side). Fix on this branch: on a deployed site the guards and the shell script checks leave out exactly that badge. Next: Emeka's go for PR 9 to `main`, a green deploy job, the production checks, then the `v1.0.0` tag.
+
+**v1.0.0 live, M6 complete but for the tag (2026-11-16 01:08 UTC):** PR 9 merged as `34b80d2` at Emeka's "go"; ci run 207 passed every job and the production smoke passed 22 of 22 at https://emeka-nduka-nwagbo.netlify.app (`review/reports/WP-33.json`). The `v1.0.0` tag push is refused by this session's git proxy (HTTP 403), so Emeka creates the tag in GitHub's release form (tag `v1.0.0`, target `main` at `34b80d2`); R0 verifies with `git ls-remote --tags origin v1.0.0`. Next: M7 (WP-34 review harness, WP-35 content-update runbook, WP-36).
+
+## 14. M7 (started 2026-11-16)
+
+M6 is complete: `v1.0.0` is tagged on `main` at `34b80d2` and live at https://emeka-nduka-nwagbo.netlify.app. Emeka said "go" for M7. Three builders run as separate cloud sessions (tag `commit-history:M7`), each pushing only to its own branch; R0 polls them about every 90 minutes with an "M7 check-in" message, merges by cherry-pick onto the integration branch, then asks Emeka before a PR to `main` (needed for WP-36's A4). Routing is in RULINGS ("M7 routing").
+
+| WP | Work | Session | Branch |
+|---|---|---|---|
+| WP-34 | Review automation (`npm run review`, scorecard, findings schema) | session_019vLPznsgH9Tsaujv6HnFCX | `claude/m7-wp-34` |
+| WP-35 | Content runbook and `new:exhibit` scaffold | session_019vLPzoCf2uxWJ29C8VjXoR | `claude/m7-wp-35` |
+| WP-36 | Weekly scheduled rebuild, link checker, maintenance checklist | session_019vLPzmrV4gCW3fTkHdGZup | `claude/m7-wp-36` |
+
+**Paused and restarted:** Emeka paused M7 on 2026-11-16 and 2026-11-18 (the first builders had pushed only partial work, `claude/m7-wp-35` and `claude/m7-wp-36`). Meanwhile the `v1.1`, `v1.2` and `v1.3` lines were built and v1.3.0 shipped on 2026-12-10 (RULINGS "v1.3.0 released"). On Emeka's "restart M7 once v1.3 is live", the integration branch took v1.3.0 and three fresh builders start from it (RULINGS "M7 restart"), created 2026-12-11 (Opus 5.5, high effort, tag `commit-history:M7`):
+
+| WP | Session | Branch | Port |
+|---|---|---|---|
+| WP-34 review automation (R8 + R11), plus F-064 | `session_019vLPzoxMLtPq9x6XKmMQ8C` | `claude/m7r-wp-34` | 4174 |
+| WP-35 content runbook (R1) | `session_019vLPzjQxb3ypi8wj45zR3q` | `claude/m7r-wp-35` | 4175 |
+| WP-36 scheduled maintenance (R10) | `session_019vLPzoi1skywwXVhZLgeX4` | `claude/m7r-wp-36` | 4176 |
+
+The first M7 sessions (`session_019vLPznsgH9Tsaujv6HnFCX`, `session_019vLPzoCf2uxWJ29C8VjXoR`, `session_019vLPzmrV4gCW3fTkHdGZup`) are archived; `claude/m7-wp-35` and `claude/m7-wp-36` stay as reference for the new WP-35 and WP-36 builders. R0 checks in every 90 minutes, merges each finished branch onto the integration branch after `npm run verify` and CI, and archives the session. The M7 PR to `main` waits for Emeka's go.
+
+All three were merged on 2026-12-11 (WP-36 `eeba6f0`, WP-35 `b01a768`, WP-34 `ab8227f`) and their sessions archived; see RULINGS "M7 restart merges". WP-35's A2 was accepted by ruling, with the test decoupling moved to FUTURE_IMPROVEMENTS. Left: the PR to `main` on Emeka's go, then one `scheduled.yml` dispatch on `main` (WP-36 A4).
+

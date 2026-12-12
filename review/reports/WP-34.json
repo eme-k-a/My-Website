@@ -1,0 +1,104 @@
+{
+  "wp": "WP-34",
+  "role": "R8 QA & Test Automation (capture runner, tests) with R11 Experience Reviewer (scorecard format, findings schema, loop protocol)",
+  "status": "done",
+  "branch": "claude/m7r-wp-34",
+  "base": "ba5a561 (claude/intelligent-sagan-poq45q, v1.3.0 plus the M7 restart ruling)",
+  "commits": [
+    "ae47c55 docs(review): scorecard template, findings schema and loop protocol",
+    "9aebef8 feat(review): capture runner",
+    "9483e36 fix(review): shoot each stop and dialog once the frame is still",
+    "f7f775b test(e2e): center the inspector canvas after it draws (F-064)",
+    "586dbb6 docs(review): first review packet and the WP-34 report"
+  ],
+  "changedFiles": [
+    "scripts/review/capture.ts",
+    "scripts/review/config.ts",
+    "scripts/review/browser.ts",
+    "scripts/review/lighthouse.ts",
+    "scripts/review/summary.ts",
+    "scripts/review/scorecard.ts",
+    "scripts/review/check.ts",
+    "scripts/review/findings.ts",
+    "scripts/review/summary.test.ts",
+    "scripts/review/scorecard.test.ts",
+    "scripts/review/findings.test.ts",
+    "review/TEMPLATE_SCORECARD.md",
+    "review/findings.schema.json",
+    "review/rubric.md",
+    "review/findings.json",
+    "review/runs/2026-12-11/summary.json",
+    "review/runs/2026-12-11/scorecard.md",
+    "tests/e2e/inspection-touch.spec.ts",
+    "review/reports/WP-34.json"
+  ],
+  "acceptance": [
+    {
+      "id": "A1",
+      "criterion": "One command, no manual steps: exit 0 in under 15 minutes",
+      "command": "time npm run review (PLAYWRIGHT_BROWSERS_PATH = a scratch folder mapping the container's Chromium 1243 under the 1194 names; nothing else set)",
+      "result": "pass",
+      "evidence": "real 7m30.1s, exit 0, on a clean tree at f7f775b (summary.json dirty: false). Build 5 s; viewports, 2 at a time: desktop 88 s, laptop 72 s, pixel7 46 s, pixel7-landscape 65 s; Lighthouse 3 runs per URL: mobile 129 s, desktop 160 s. Printed review/runs/2026-12-11. An earlier full run (before the still-frame fix) took 7m15.7s, also exit 0."
+    },
+    {
+      "id": "A2",
+      "criterion": "Complete packet: 4 viewports, every stop and dialog each, stats and axe per state, Lighthouse scores",
+      "command": "the brief's node -e check on review/runs/2026-12-11/, and npx tsx scripts/review/check.ts review/runs/2026-12-11",
+      "result": "pass",
+      "evidence": "node -e: 'summary ok'. check.ts: 'summary ok (4 viewports, 14 stops and 10 dialogs each, Lighthouse mobile and desktop)', counts read from src/content/ids.ts (EXHIBIT_IDS plus STOP_ONLY_IDS, and EXHIBIT_IDS) per the M7 restart ruling. 24 axe states per viewport, 0 violations; 0 console or page errors; 110 PNGs (56 stops, 40 dialogs, 14 D6 thumbnails). Lighthouse (median of 3): accessibility, best practices and SEO 100 on all six URL and form-factor pairs; performance 61 to 67 on the museum URLs (SwiftShader noise), 100 on /resume/; lhci assert passes for mobile and desktop. Note: the brief's `ls -d review/runs/*/ | sort | tail -1` picks review/runs/v1.1-visitor-pilot/ (non-date folders sort after dates), so the check was pointed at the run folder; check.ts with no argument picks the newest folder that has a summary.json."
+    },
+    {
+      "id": "A3",
+      "criterion": "Scorecard and findings formats exist; the schema validates the current review/findings.json",
+      "command": "npx vitest run --project unit scripts/review; npx tsx scripts/review/findings.ts",
+      "result": "pass",
+      "evidence": "21 tests passed (summary writer shape and completeness check, template rendering, reference stills, schema in sync, findings.json valid under the zod schema and under z.fromJSONSchema of the committed review/findings.schema.json, six malformed variants and a duplicate id rejected). findings.ts: 'findings ok (44)'. review/TEMPLATE_SCORECARD.md and review/runs/2026-12-11/scorecard.md exist."
+    },
+    {
+      "id": "F-064",
+      "criterion": "inspection-touch.spec.ts:4 hardened; check: 20 repeats under CPU throttling pass, CI stays green",
+      "command": "npx playwright test <spec copy with CDP Emulation.setCPUThrottlingRate after boot> --project=pixel7 --repeat-each=20 --workers=2, with four busy-loop processes on the 4 cores; then the committed spec --repeat-each=20 --workers=2",
+      "result": "pass",
+      "evidence": "Old spec, 6x throttle plus load: 5 of 20 failed with the CI symptom (scroll received 0). Root cause found with a new precondition: the sheet was at scrollTop 0 because scrollIntoView ran while the canvas was still hidden. Hardened spec: 20 of 20 at 6x, 20 of 20 at 10x, 20 of 20 unthrottled (pixel7; 60 other-project repeats skip as designed). Without throttling the old spec passed 20 of 20 under host load alone. --workers=2 instead of the check's 3, per this session's instructions. The throttled copy was a scratch file, not committed. 'CI stays green' is for R0 to watch after the merge."
+    },
+    {
+      "id": "verify",
+      "criterion": "npm run verify green",
+      "command": "npm run verify",
+      "result": "pass",
+      "evidence": "eslint and prettier clean, both typechecks clean, 87 files and 963 tests passed, 3 skipped."
+    }
+  ],
+  "measurements": {
+    "runtime": "npm run review 7m30s locally (4 cores, 2 viewport workers, Lighthouse 3 runs per URL); --lh-runs=1 cuts Lighthouse to about 95 s for a quick rerun",
+    "firstRunFolder": "review/runs/2026-12-11 (summary.json 104 KB and scorecard.md committed; PNGs gitignored)",
+    "determinism": "Two captures of one commit (desktop and pixel7): 52 of 62 PNGs byte-identical; the other 10 (desktop dialog shots) differ by one level in under 0.01% of pixels (SwiftShader rounding). Before 9483e36, klarup-pixel7 and nsbe-mun-pixel7 differed in 16% and 2.6% of pixels because the shot was taken while light fades were still easing after `settled`; the runner now waits until stats().frames stops changing.",
+    "loadPerViewport": "ready 4.1 to 7.8 s under SwiftShader; first load 580 KB; whole walk 1116 to 1183 KB (folded in from scripts/experiments/perf-probe.mjs)"
+  },
+  "requests": [],
+  "openQuestions": [
+    {
+      "question": "The brief's A2 command `D=$(ls -d review/runs/*/ | sort | tail -1)` picks review/runs/v1.1-visitor-pilot/ today, because folders without a date prefix sort after the dated ones. Update the brief to name the folder npm run review prints, or to use `npx tsx scripts/review/check.ts` (newest folder with a summary.json, counts from ids.ts)?",
+      "for": "R0",
+      "default": "Ran the check on the printed folder and added check.ts; the brief is unchanged (R0 owns docs/wp/**)."
+    },
+    {
+      "question": "The findings `status` enum adds `withdrawn` to the brief's open, fixed, verified and wontfix, because F-029 (Safe Sip, removed) already uses it. Keep it?",
+      "for": "R0",
+      "default": "Kept, documented in review/rubric.md."
+    },
+    {
+      "question": "tests/e2e/capture.spec.ts (the @capture tool used until now) is superseded by npm run review. Remove it, or keep it for one-off captures of a single stop and project?",
+      "for": "R0",
+      "default": "Kept unchanged; review/rubric.md describes it as the pre-WP-34 tool, and the runner still reads that format for previous-round comparisons."
+    },
+    {
+      "question": "scripts/experiments/perf-probe.mjs and perf-compare.mjs: their numbers are now in the packet (load and bytes per viewport in summary.json, draw calls, triangles and texture MB against the previous round in scorecard.md). Delete the experiment scripts?",
+      "for": "R0",
+      "default": "Left untouched (outside the WP-34 globs)."
+    }
+  ],
+  "depsRequest": [],
+  "ciRunUrls": [],
+  "notes": "Local runs used the container's Chromium 1243 mapped under the 1194 folder names in a scratch PLAYWRIGHT_BROWSERS_PATH (nothing installed, no version changed); lhci used the same binary through lighthouserc.cjs's chromium.executablePath(). npm run review is local and on demand; it is not a CI job. The scorecard for review/runs/2026-12-11 is the filled template only: no round was scored here (R11 scores a round when R0 calls one). After merging, R0 should watch CI for F-064's last clause (the pixel7 shard that runs inspection-touch.spec.ts). Options for reruns: --no-build, --no-lighthouse, --viewports=, --stops=, --label=, --lh-runs=, --workers=, --port= (documented in scripts/review/capture.ts)."
+}

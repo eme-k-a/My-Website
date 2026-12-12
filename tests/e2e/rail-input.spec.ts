@@ -196,7 +196,10 @@ test.describe('rail input', () => {
   // The 18-arrival walks of (f) set the limit. CI run 31 (F-014 rig, two workers): a keyboard
   // arrival took 10.9 s on average and 12.8 s at most, so (f) needs about 220 s with its load;
   // before F-014 an arrival took about 19 frames and these walks ran past 180 s. 300 s.
-  test.describe.configure({ timeout: 300_000 });
+  // F-066: PR 51's run 48724674852 drew a runner where an arrival took 16.0 s on average and
+  // 19.7 s at most, so the 18 arrivals of (f) alone needed about 290 s and both walks timed out.
+  // 480 s keeps (f) inside the limit on such a runner with room to spare.
+  test.describe.configure({ timeout: 480_000 });
   test.beforeEach(() => {
     arrivals.length = 0;
   });

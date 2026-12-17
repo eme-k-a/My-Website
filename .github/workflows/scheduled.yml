@@ -55,14 +55,14 @@ jobs:
       smoke: ${{ steps.smoke.outcome }}
       deploy: ${{ steps.deploy.outcome }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           persist-credentials: false
       - name: Record the commit
         id: sha
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -72,7 +72,7 @@ jobs:
         id: playwright
         run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
       - name: Cache Playwright browsers
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
@@ -88,7 +88,7 @@ jobs:
       - name: Smoke test the local build
         id: smoke
         run: npx playwright test --grep @smoke --project=desktop
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist-scheduled
           path: dist
@@ -171,7 +171,7 @@ jobs:
             if [ -n "$REASON" ]; then echo "- Deploy skipped: $REASON"; fi
           } >> "$GITHUB_STEP_SUMMARY"
       - if: ${{ failure() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: scheduled-local-smoke-report
           path: |
@@ -193,16 +193,16 @@ jobs:
       links: ${{ steps.links.outcome }}
     steps:
       # The specs and scripts of the commit that was just built and deployed.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.rebuild.outputs.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dist-scheduled
           path: dist
@@ -213,7 +213,7 @@ jobs:
         id: playwright
         run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
       - name: Cache Playwright browsers
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
@@ -243,7 +243,7 @@ jobs:
           SITE_URL: ${{ steps.site.outputs.url }}
         run: npx tsx scripts/check-links.ts --base "$SITE_URL"
       - if: ${{ failure() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: scheduled-production-smoke-report
           path: |
